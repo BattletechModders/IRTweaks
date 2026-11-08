@@ -253,6 +253,7 @@ namespace IRTweaks
         public bool EventRequirementsScopeFix = true;
         public bool FactionReputationFixes = true;
         public bool FactionValueFix = true;
+        public bool MonthlyContractRefresh = false;
         public bool MultiTargetStat = true;
         public bool RandomStartByDifficulty = true;
         public bool ReduceSaveCompression = true;
@@ -319,6 +320,7 @@ namespace IRTweaks
             Mod.Log.Info?.Log($"  FactionReputationFixes:             {this.Fixes.FactionReputationFixes}");
             Mod.Log.Info?.Log($"  FlexibleSensorLock:                 {this.Fixes.FlexibleSensorLock}");
             Mod.Log.Info?.Log($"  MaxArmorMaxesArmor:                 {this.Fixes.MaxArmorMaxesArmor}");
+            Mod.Log.Info?.Log($"  MonthlyContractRefresh:             {this.Fixes.MonthlyContractRefresh}");
             Mod.Log.Info?.Log($"  MechbayLayout:                      {this.Fixes.MechbayLayout}");
             Mod.Log.Info?.Log($"  MechbayLayoutDisableStore:          {this.Fixes.MechbayLayoutDisableStore}");
             Mod.Log.Info?.Log($"  OnWeaponFireFix:                    {this.Fixes.OnWeaponFireFix}");
