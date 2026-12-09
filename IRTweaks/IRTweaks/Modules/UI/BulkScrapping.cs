@@ -42,16 +42,16 @@ namespace IRTweaks.Modules.UI
             foreach (ChassisCount item in filteredChassis)
             {
 
-                Mod.Log.Debug?.Write($"Scrapping chassis: {item.ChassisDef.Description.Name}");
+                Mod.Log.Debug?.Log($"Scrapping chassis: {item.ChassisDef.Description.Name}");
                 for (int i = 0; i < item.ChassisQty; i++)
                 {
                     mechBayPanel.Sim.ScrapInactiveMech(item.ChassisDef.Description.Id, pay: true);
-                    Mod.Log.Debug?.Write($"  -- scrapped one full mech");
+                    Mod.Log.Debug?.Log($"  -- scrapped one full mech");
                 }
 
                 for (int i = 0; i < item.PartsCount; i++)
                 {
-                    Mod.Log.Debug?.Write($"  -- scrapped one mech part");
+                    Mod.Log.Debug?.Log($"  -- scrapped one mech part");
                     mechBayPanel.Sim.ScrapMechPart(item.ChassisDef.Description.Id, 1f, item.ChassisDef.MechPartMax, pay: true);
                 }
 
@@ -66,29 +66,29 @@ namespace IRTweaks.Modules.UI
             foreach (ChassisCount item in filteredChassis)
             {
 
-                Mod.Log.Debug?.Write($"Calculating scrap for chassis: {item.ChassisDef.Description.Name}");
+                Mod.Log.Debug?.Log($"Calculating scrap for chassis: {item.ChassisDef.Description.Name}");
                 float scrapMulti = 0;
 
-                Mod.Log.Debug?.Write($"  -- adding {item.ChassisQty} full chassis.");
+                Mod.Log.Debug?.Log($"  -- adding {item.ChassisQty} full chassis.");
                 scrapMulti += item.ChassisQty;
 
                 if (item.PartsCount > 0)
                 {
                     float partsFrac = (float)item.PartsCount / (float)item.PartsMax;
                     scrapMulti += partsFrac;
-                    Mod.Log.Debug?.Write($"  -- adding {partsFrac} fraction for {item.PartsCount} / {item.PartsMax} parts");
+                    Mod.Log.Debug?.Log($"  -- adding {partsFrac} fraction for {item.PartsCount} / {item.PartsMax} parts");
                 }
 
                 float scrapPricePerChassis = Mathf.RoundToInt((float)item.ChassisDef.Description.Cost * scrapPartModifier);
-                Mod.Log.Debug?.Write($" -- scrapPricePerChassis: {scrapPricePerChassis} = chassisCost: {item.ChassisDef.Description.Cost} x scrapPartModifier: {scrapPartModifier}");
+                Mod.Log.Debug?.Log($" -- scrapPricePerChassis: {scrapPricePerChassis} = chassisCost: {item.ChassisDef.Description.Cost} x scrapPartModifier: {scrapPartModifier}");
 
                 int scrapValue = (int)Math.Floor(scrapMulti * scrapPricePerChassis);
-                Mod.Log.Debug?.Write($" -- scrapPricePerChassis: {scrapPricePerChassis} x scrapMulti: {scrapMulti} => scrapValue: {scrapValue}");
+                Mod.Log.Debug?.Log($" -- scrapPricePerChassis: {scrapPricePerChassis} x scrapMulti: {scrapMulti} => scrapValue: {scrapValue}");
 
                 total += scrapValue;
             }
 
-            Mod.Log.Info?.Write($"Calculated totalScrap value: {total}");
+            Mod.Log.Info?.Log($"Calculated totalScrap value: {total}");
             int cbills = (int)Math.Ceiling(total);
 
             return cbills;
@@ -97,7 +97,7 @@ namespace IRTweaks.Modules.UI
         public static ChassisCount MapChassisUnitElement(MechBayChassisUnitElement mbcue, SimGameState sgs)
         {
             int chassisQty = sgs.GetItemCount(mbcue.ChassisDef.Description.Id, typeof(MechDef), SimGameState.ItemCountType.UNDAMAGED_ONLY);
-            Mod.Log.Info?.Write($"Part : {mbcue.ChassisDef.Description.Name} has chassisQty: {chassisQty}  " +
+            Mod.Log.Info?.Log($"Part : {mbcue.ChassisDef.Description.Name} has chassisQty: {chassisQty}  " +
                 $"partsCount: {mbcue.PartsCount} partsMax: {mbcue.PartsMax}");
 
             return new ChassisCount()
@@ -124,7 +124,7 @@ namespace IRTweaks.Modules.UI
             // Components tab isn't selected, skip
             if (!__instance.gameObject.activeInHierarchy) return;
 
-            Mod.Log.Info?.Write("MBMSW:F_WA FIRED");
+            Mod.Log.Info?.Log("MBMSW:F_WA FIRED");
             if (__instance.inventory != null && __instance.inventory.Count > 0 &&
                 Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt))
             {

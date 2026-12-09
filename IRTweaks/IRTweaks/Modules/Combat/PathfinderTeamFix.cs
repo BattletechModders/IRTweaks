@@ -12,7 +12,7 @@ namespace IRTweaks.Modules.Combat
 
             if (__instance.team == null)
             {
-                Mod.Log.Info?.Write($"WARNING - could not find team for actor: {CombatantUtils.Label(__instance)} to determine hostility vs: {CombatantUtils.Label(target)}. Returning not friendly!");
+                Mod.Log.Info?.Log($"WARNING - could not find team for actor: {CombatantUtils.Label(__instance)} to determine hostility vs: {CombatantUtils.Label(target)}. Returning not friendly!");
                 __result = false;
                 __runOriginal = false;
             }

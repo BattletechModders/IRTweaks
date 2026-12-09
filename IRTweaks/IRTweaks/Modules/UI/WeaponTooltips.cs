@@ -17,7 +17,7 @@ namespace IRTweaks.Modules.UI
 
         static void Postfix(TooltipPrefab_Weapon __instance, object data)
         {
-            Mod.Log.Debug?.Write("TP_W:SD entered.");
+            Mod.Log.Debug?.Log("TP_W:SD entered.");
 
             __instance.rangeType.enabled = false;
             Transform rangeLabelT = __instance.rangeType.gameObject.transform.parent;
@@ -30,15 +30,15 @@ namespace IRTweaks.Modules.UI
             WeaponDef weaponDef = (WeaponDef)data;
             if (weaponDef != null)
             {
-                Mod.Log.Debug?.Write($"  Updating tooltip for weapon: {weaponDef.Description.UIName}");
+                Mod.Log.Debug?.Log($"  Updating tooltip for weapon: {weaponDef.Description.UIName}");
                 if (CustomAmmoCategories.isRegistredWeapon(weaponDef.Description.Id))
                 {
                     // Is a CAC weapon, use HasShells
                     ExtWeaponDef extDef = CustomAmmoCategories.getExtWeaponDef(weaponDef.Description.Id);
-                    Mod.Log.Debug?.Write($" Found CAC extension for weapon.");
+                    Mod.Log.Debug?.Log($" Found CAC extension for weapon.");
                     if (extDef == null)
                     {
-                        Mod.Log.Warn?.Write($"Failed to load CAC ExtWeaponDef for {weaponDef.Description.Id}, but it was registered!");
+                        Mod.Log.Warning?.Log($"Failed to load CAC ExtWeaponDef for {weaponDef.Description.Id}, but it was registered!");
                         return;
                     }
 
@@ -71,7 +71,7 @@ namespace IRTweaks.Modules.UI
                         if (weaponDef.ShotsWhenFired != 1)
                         {
                             string localText = $"{weaponDef.Damage} x {weaponDef.ShotsWhenFired} = {totalDamage}";
-                            Mod.Log.Debug?.Write($"ImprovedBallistic weapon damage set to: {localText}<page>");
+                            Mod.Log.Debug?.Log($"ImprovedBallistic weapon damage set to: {localText}<page>");
                             __instance.damage.SetText(localText);
                         }
 
@@ -82,14 +82,14 @@ namespace IRTweaks.Modules.UI
                                 // damage x shots = total
                                 totalDamage = weaponDef.Damage * weaponDef.ShotsWhenFired;
                                 string localText = $"{weaponDef.Damage} x {weaponDef.ShotsWhenFired} = {totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + HasShells || !BallisticDamagePerPallet weapon damage set to: {localText}; ShotsWhenFired != 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + HasShells || !BallisticDamagePerPallet weapon damage set to: {localText}; ShotsWhenFired != 1");
                                 __instance.damage.SetText(localText);
                             }
                             else
                             {
                                 totalDamage = weaponDef.Damage * weaponDef.ShotsWhenFired;
                                 string localText = $"{totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + HasShells || !BallisticDamagePerPallet weapon damage set to: {localText}; ShotsWhenFired == 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + HasShells || !BallisticDamagePerPallet weapon damage set to: {localText}; ShotsWhenFired == 1");
                                 __instance.damage.SetText(localText);
                             }
 
@@ -101,14 +101,14 @@ namespace IRTweaks.Modules.UI
                             {
                                 totalDamage = weaponDef.Damage * weaponDef.ProjectilesPerShot * weaponDef.ShotsWhenFired;
                                 string localText = $"{weaponDef.Damage} x {weaponDef.ProjectilesPerShot} x {weaponDef.ShotsWhenFired} = {totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + BallisticDamagePerPallet + DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot != 1 AND ShotsWhenFired != 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + BallisticDamagePerPallet + DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot != 1 AND ShotsWhenFired != 1");
                                 __instance.damage.SetText(localText);
                             }
                             else if (weaponDef.ShotsWhenFired == 1 && weaponDef.ProjectilesPerShot != 1)
                             {
                                 totalDamage = weaponDef.Damage * weaponDef.ProjectilesPerShot * weaponDef.ShotsWhenFired;
                                 string localText = $"{weaponDef.Damage} x {weaponDef.ProjectilesPerShot}= {totalDamage}";
-                                Mod.Log.Debug?.Write(
+                                Mod.Log.Debug?.Log(
                                     $"ImprovedBallistic + BallisticDamagePerPallet + DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot != 1 BUT ShotsWhenFired == 1");
                                 __instance.damage.SetText(localText);
                             }
@@ -116,14 +116,14 @@ namespace IRTweaks.Modules.UI
                             {
                                 totalDamage = weaponDef.Damage * weaponDef.ProjectilesPerShot * weaponDef.ShotsWhenFired;
                                 string localText = $"{weaponDef.Damage} x {weaponDef.ShotsWhenFired} = {totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + BallisticDamagePerPallet + DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot == 1 BUT ShotsWhenFired != 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + BallisticDamagePerPallet + DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot == 1 BUT ShotsWhenFired != 1");
                                 __instance.damage.SetText(localText);
                             }
                             else
                             {
                                 totalDamage = weaponDef.Damage * weaponDef.ProjectilesPerShot * weaponDef.ShotsWhenFired;
                                 string localText = $"{totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + HasShells || !BallisticDamagePerPallet weapon damage set to: {localText}; ShotsWhenFired AND ProjectilesPerShot == 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + HasShells || !BallisticDamagePerPallet weapon damage set to: {localText}; ShotsWhenFired AND ProjectilesPerShot == 1");
                                 __instance.damage.SetText(localText);
                             }
 
@@ -136,7 +136,7 @@ namespace IRTweaks.Modules.UI
                                 float damagePerPellet = weaponDef.Damage / weaponDef.ProjectilesPerShot;
                                 totalDamage = damagePerPellet * weaponDef.ShotsWhenFired * weaponDef.ProjectilesPerShot;
                                 string localText = $"{damagePerPellet} x {weaponDef.ShotsWhenFired} x {weaponDef.ProjectilesPerShot} = {totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot != 1 AND ShotsWhenFired != 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot != 1 AND ShotsWhenFired != 1");
                                 __instance.damage.SetText(localText);
                             }
                             else if (weaponDef.ShotsWhenFired == 1 && weaponDef.ProjectilesPerShot != 1)
@@ -144,7 +144,7 @@ namespace IRTweaks.Modules.UI
                                 float damagePerPellet = weaponDef.Damage / weaponDef.ProjectilesPerShot;
                                 totalDamage = damagePerPellet * weaponDef.ShotsWhenFired * weaponDef.ProjectilesPerShot;
                                 string localText = $"{damagePerPellet} x {weaponDef.ProjectilesPerShot} = {totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot != 1 BUT ShotsWhenFired == 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot != 1 BUT ShotsWhenFired == 1");
                                 __instance.damage.SetText(localText);
                             }
                             else if (weaponDef.ShotsWhenFired != 1 && weaponDef.ProjectilesPerShot == 1)
@@ -152,7 +152,7 @@ namespace IRTweaks.Modules.UI
                                 float damagePerPellet = weaponDef.Damage / weaponDef.ProjectilesPerShot;
                                 totalDamage = damagePerPellet * weaponDef.ShotsWhenFired * weaponDef.ProjectilesPerShot;
                                 string localText = $"{damagePerPellet} x {weaponDef.ShotsWhenFired} = {totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot == 1 BUT ShotsWhenFired != 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot == 1 BUT ShotsWhenFired != 1");
                                 __instance.damage.SetText(localText);
                             }
                             else
@@ -160,7 +160,7 @@ namespace IRTweaks.Modules.UI
                                 float damagePerPellet = weaponDef.Damage / weaponDef.ProjectilesPerShot;
                                 totalDamage = damagePerPellet * weaponDef.ShotsWhenFired * weaponDef.ProjectilesPerShot;
                                 string localText = $"{totalDamage}";
-                                Mod.Log.Debug?.Write($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot == 1 AND ShotsWhenFired == 1");
+                                Mod.Log.Debug?.Log($"ImprovedBallistic + BallisticDamagePerPallet + !DamageNotDivided weapon damage set to: {localText}; ProjectilesPerShot == 1 AND ShotsWhenFired == 1");
                                 __instance.damage.SetText(localText);
                             }
 
@@ -174,13 +174,13 @@ namespace IRTweaks.Modules.UI
                         if (weaponDef.ShotsWhenFired != 1)
                         {
                             string localText = $"{weaponDef.Damage} x {weaponDef.ShotsWhenFired} shots = {totalDamage}";
-                            Mod.Log.Debug?.Write($"Vanilla + ShotsWhenFire > 1 weapon damage set to: {localText}");
+                            Mod.Log.Debug?.Log($"Vanilla + ShotsWhenFire > 1 weapon damage set to: {localText}");
                             __instance.damage.SetText(localText);
                         }
                         else
                         {
                             string localText = $"{weaponDef.Damage}";
-                            Mod.Log.Debug?.Write($"Vanilla + 1 ShotsWhenFired weapon damage set to: {localText}");
+                            Mod.Log.Debug?.Log($"Vanilla + 1 ShotsWhenFired weapon damage set to: {localText}");
                             __instance.damage.SetText(localText);
                         }
                     }
@@ -205,13 +205,13 @@ namespace IRTweaks.Modules.UI
                     if (weaponDef.ShotsWhenFired != 1)
                     {
                         string localText = $"{weaponDef.Damage} x {weaponDef.ShotsWhenFired} shots = {totalDamage}";
-                        Mod.Log.Debug?.Write($"Vanilla + ShotsWhenFire > 1 weapon damage set to: {localText}");
+                        Mod.Log.Debug?.Log($"Vanilla + ShotsWhenFire > 1 weapon damage set to: {localText}");
                         __instance.damage.SetText(localText);
                     }
                     else
                     {
                         string localText = $"{weaponDef.Damage}";
-                        Mod.Log.Debug?.Write($"Vanilla + 1 ShotsWhenFired weapon damage set to: {localText}");
+                        Mod.Log.Debug?.Log($"Vanilla + 1 ShotsWhenFired weapon damage set to: {localText}");
                         __instance.damage.SetText(localText);
                     }
                 }

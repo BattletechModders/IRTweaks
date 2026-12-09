@@ -18,7 +18,7 @@ namespace IRTweaks.Modules.Combat
         }
         public static void Postfix(CustomMech __instance)
         {
-            Mod.Log.Debug?.Write($"[BracedLastRound] Processing BracedLastRound for {__instance.DisplayName} {__instance.GUID}.");
+            Mod.Log.Debug?.Log($"[BracedLastRound] Processing BracedLastRound for {__instance.DisplayName} {__instance.GUID}.");
             if (!ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(__instance.GUID))
             {
                 ModState.DidActorBraceLastRoundBeforeFiring.Add(__instance.GUID, true);
@@ -37,7 +37,7 @@ namespace IRTweaks.Modules.Combat
         }
         public static void Postfix(Mech __instance)
         {
-            Mod.Log.Debug?.Write($"[BracedLastRound] Processing BracedLastRound for {__instance.DisplayName} {__instance.GUID}.");
+            Mod.Log.Debug?.Log($"[BracedLastRound] Processing BracedLastRound for {__instance.DisplayName} {__instance.GUID}.");
             if (!ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(__instance.GUID))
             {
                 ModState.DidActorBraceLastRoundBeforeFiring.Add(__instance.GUID, true);
@@ -103,7 +103,7 @@ namespace IRTweaks.Modules.Combat
                     }
                 }
             }
-            Mod.Log.Trace?.Write($"[ProcessOnFiredFloatieEffects] Dumping tags: {__instance.parent.GetTags().ToJSON()}.");
+            Mod.Log.Trace?.Log($"[ProcessOnFiredFloatieEffects] Dumping tags: {__instance.parent.GetTags().ToJSON()}.");
             if (__instance.parent is Mech mech && mech.isHasStability())
             {
                 if (!mech.GetTags().Contains(Mod.Config.Combat.OnWeaponFireOpts.IgnoreSelfKnockdownTag))
@@ -144,7 +144,7 @@ namespace IRTweaks.Modules.Combat
             if (attackSequence == null) return;
             if (__instance.id != hitInfo.attackSequenceId || __instance.id != attackSequence.id || attackSequence.id != hitInfo.attackSequenceId)
             {
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"[OnAttackSequenceResolveDamage] ERROR!!! attackSequence IDs did not match!\r\n__instance {__instance.id}\r\nfetched attacksequence {attackSequence.id}\r\n hitInfo{hitInfo.attackSequenceId}.");
                 return;
             }
@@ -195,7 +195,7 @@ namespace IRTweaks.Modules.Combat
                     if (!aoeMech.IsDead && !ModState.AttackShouldCheckActorsForShutdown.Contains(aoeMech.GUID))
                     {
                         ModState.AttackShouldCheckActorsForShutdown.Add(aoeMech.GUID);
-                        Mod.Log.Info?.Write(
+                        Mod.Log.Info?.Log(
                             $"[OnAttackSequenceResolveDamage] Added {aoeMech.DisplayName} to state for AOE shutdown check.");
                     }
                 }
@@ -226,14 +226,14 @@ namespace IRTweaks.Modules.Combat
                     var attacker = attackSequence.attacker;
                     if (attacker is Mech mech && attacker.isHasStability())
                     {
-                        Mod.Log.Info?.Write(
+                        Mod.Log.Info?.Log(
                             $"[OnAttackComplete] Processing OnWeaponFire self-instability check for {attacker.DisplayName}.");
 
                         var selfInstability =
                             attacker.StatCollection.GetValue<float>(
                                 Mod.Config.Combat.OnWeaponFireOpts.SelfInstabilityStatName);
                         var fromBraced = 0f;
-                        Mod.Log.Trace?.Write($"[OnAttackComplete] TRACE {attacker.DisplayName} {attacker.GUID} Actor braced last round? {ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(attacker.GUID)}. DistMovedThisRound: {attacker.DistMovedThisRound}");
+                        Mod.Log.Trace?.Log($"[OnAttackComplete] TRACE {attacker.DisplayName} {attacker.GUID} Actor braced last round? {ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(attacker.GUID)}. DistMovedThisRound: {attacker.DistMovedThisRound}");
                         if (ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(attacker.GUID) &&
                             attacker.DistMovedThisRound <= 20f)
                         {
@@ -261,7 +261,7 @@ namespace IRTweaks.Modules.Combat
 
                         if (finalInstability > 0)
                         {
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 $"[OnAttackComplete] Final self-instability added: {finalInstability} from weapon effects {selfInstability} - (braced state: {fromBraced} + piloting factor {fromPiloting} + tonnage factor {fromTonnage}).");
                             mech.AddAbsoluteInstability(finalInstability, StabilityChangeSource.Effect, mech.GUID);
                             if (mech.NeedsInstabilityCheck)
@@ -286,14 +286,14 @@ namespace IRTweaks.Modules.Combat
                     var attacker = attackSequence.attacker;
                     if (attacker.isHasStability())
                     {
-                        Mod.Log.Info?.Write(
+                        Mod.Log.Info?.Log(
                             $"[OnAttackComplete] Processing OnWeaponFire self-knockdown check for {attacker.DisplayName}.");
 
                         var knockdownChance =
                             attacker.StatCollection.GetValue<float>(
                                 Mod.Config.Combat.OnWeaponFireOpts.SelfKnockdownCheckStatName);
                         var fromBraced = 0f;
-                        Mod.Log.Trace?.Write($"[OnAttackComplete] TRACE {attacker.DisplayName} {attacker.GUID} Actor braced last round? {ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(attacker.GUID)}. DistMovedThisRound: {attacker.DistMovedThisRound}");
+                        Mod.Log.Trace?.Log($"[OnAttackComplete] TRACE {attacker.DisplayName} {attacker.GUID} Actor braced last round? {ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(attacker.GUID)}. DistMovedThisRound: {attacker.DistMovedThisRound}");
                         if (ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(attacker.GUID) &&
                             attacker.DistMovedThisRound <= 20f)
                         {
@@ -321,7 +321,7 @@ namespace IRTweaks.Modules.Combat
                         var finalChance = knockdownChance - (fromBraced + fromPiloting + fromTonnage);
                         var roll = Mod.Random.NextDouble();
 
-                        Mod.Log.Info?.Write(
+                        Mod.Log.Info?.Log(
                             $"[OnAttackComplete] Final self-knockdown chance: {finalChance} from weapon effects {knockdownChance} - (braced state: {fromBraced} + piloting factor {fromPiloting} + tonnage factor {fromTonnage}) VS roll {roll}.");
                         if (roll <= finalChance)
                         {
@@ -331,13 +331,13 @@ namespace IRTweaks.Modules.Combat
                                 attacker.HandleKnockdown(-1,
                                     $"{attacker.DisplayName}_{Mod.Config.Combat.OnWeaponFireOpts.SelfKnockdownCheckStatName}",
                                     attacker.CurrentPosition, null);
-                                Mod.Log.Info?.Write(
+                                Mod.Log.Info?.Log(
                                     $"[AttackDirector.OnAttackComplete] Found knockdown flag at OnAttackComplete, knocking down {attacker.DisplayName}.");
 
                                 if (attacker is Mech mech)
                                 {
                                     mech.GenerateAndPublishHeatSequence(-1, true, false, mech.GUID);
-                                    Mod.Log.Debug?.Write(
+                                    Mod.Log.Debug?.Log(
                                         $"Generated and Published Heat Sequence for {mech.Description.UIName}.");
                                 }
 
@@ -352,12 +352,12 @@ namespace IRTweaks.Modules.Combat
                 {
                     foreach (var targetActorID in ModState.AttackShouldCheckActorsForShutdown)
                     {
-                        Mod.Log.Info?.Write(
+                        Mod.Log.Info?.Log(
                             $"[OnAttackComplete] Processing OnHit forced shutdown check for {targetActorID}.");
                         var targetActor = __instance.Combat.FindActorByGUID(targetActorID);
                         if (targetActor is Mech mech)
                         {
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 $"[OnAttackComplete] Processing OnHit forced shutdown check for {mech.DisplayName}.");
                             var shutdownChance =
                                 mech.StatCollection.GetValue<float>(
@@ -368,7 +368,7 @@ namespace IRTweaks.Modules.Combat
                             var finalChance = shutdownChance - fromGuts;
                             var roll = Mod.Random.NextDouble();
 
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 $"[OnAttackComplete] Final shutdown on hit chance: {finalChance} from weapon effects {shutdownChance} - guts factor {fromGuts}) VS roll {roll}.");
                             if (roll <= finalChance)
                             {

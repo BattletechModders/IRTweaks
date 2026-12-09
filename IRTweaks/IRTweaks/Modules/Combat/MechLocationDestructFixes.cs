@@ -54,7 +54,7 @@ namespace IRTweaks.Modules.Combat
                 {
                     if (__instance.StatCollection.GetValue<bool>(Mod.Config.Combat.TorsoMountStatName))
                     {
-                        Mod.Log.Info?.Write($"Head destroyed, but unit is Torso Mount! Not flagging for death!");
+                        Mod.Log.Info?.Log($"Head destroyed, but unit is Torso Mount! Not flagging for death!");
                         __runOriginal = false;
                     }
                 }
@@ -80,7 +80,7 @@ namespace IRTweaks.Modules.Combat
                         return;
                     var pilot = __instance.GetPilot();
                     pilot.MaxInjurePilot(__instance.Combat.Constants, hitInfo.attackerId, hitInfo.stackItemUID, damageType, null, __instance.Combat.FindActorByGUID(hitInfo.attackerId));
-                    Mod.Log.Info?.Write($"CT Destroyed! Calling MaxInjurePilot on {pilot.Name}");
+                    Mod.Log.Info?.Log($"CT Destroyed! Calling MaxInjurePilot on {pilot.Name}");
                 }
             }
         }

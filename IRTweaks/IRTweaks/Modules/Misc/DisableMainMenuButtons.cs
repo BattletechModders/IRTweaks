@@ -17,7 +17,7 @@ namespace IRTweaks.Modules.Misc
 
             if (Mod.Config.Fixes.DisableCampaign)
             {
-                Mod.Log.Info?.Write($"Disabling the campaign button on the main menu.");
+                Mod.Log.Info?.Log($"Disabling the campaign button on the main menu.");
                 try
                 {
                     foreach (HBSButton button in __instance.topLevelMenu.RadioButtons)
@@ -30,8 +30,8 @@ namespace IRTweaks.Modules.Misc
                 }
                 catch (Exception e)
                 {
-                    Mod.Log.Error?.Write("Failed to disable the campaign!");
-                    Mod.Log.Error?.Write(e);
+                    Mod.Log.Error?.Log("Failed to disable the campaign!");
+                    Mod.Log.Error?.Log(e);
                 }
             }
         }
@@ -40,7 +40,7 @@ namespace IRTweaks.Modules.Misc
         {
             if (Mod.Config.Fixes.DisableDebug)
             {
-                Mod.Log.Info?.Write($"Disabling the debug buttons in the main menu.");
+                Mod.Log.Info?.Log($"Disabling the debug buttons in the main menu.");
                 try
                 {
                     GameObject[] array = __instance.enableInDevelopmentbuildsOnly;
@@ -51,8 +51,8 @@ namespace IRTweaks.Modules.Misc
                 }
                 catch (Exception e)
                 {
-                    Mod.Log.Error?.Write("Failed to disable debug buttons!");
-                    Mod.Log.Error?.Write(e);
+                    Mod.Log.Error?.Log("Failed to disable debug buttons!");
+                    Mod.Log.Error?.Log(e);
                 }
             }
         }

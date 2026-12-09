@@ -10,7 +10,7 @@ namespace IRTweaks.Modules.Misc
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Info?.Write($"Skipping Low Funds warning.");
+            Mod.Log.Info?.Log($"Skipping Low Funds warning.");
             __runOriginal = false;
         }
     }

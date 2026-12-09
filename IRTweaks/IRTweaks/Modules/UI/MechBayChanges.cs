@@ -56,29 +56,29 @@ namespace IRTweaks.Modules.UI
             try
             {
                 // Change the label on the confirm button
-                Mod.Log.Info?.Write($"MLP:SD - walking transforms of GO: {__instance.gameObject.name}");
+                Mod.Log.Info?.Log($"MLP:SD - walking transforms of GO: {__instance.gameObject.name}");
 
                 Transform cancelConfirmT = __instance.gameObject.transform.Find("Representation/OBJ_cancelconfirm");
-                if (cancelConfirmT == null) Mod.Log.Error?.Write("Failed to find OBJ_cancelconfirm!");
+                if (cancelConfirmT == null) Mod.Log.Error?.Log("Failed to find OBJ_cancelconfirm!");
 
                 Transform readyTextT = cancelConfirmT.Find("uixPrfBttn_BASE_button2-MANAGED-confirm/bttn2_contentLayout/ready_Text-optional");
-                if (readyTextT == null) Mod.Log.Error?.Write("Failed to find ready_Text-optional!");
+                if (readyTextT == null) Mod.Log.Error?.Log("Failed to find ready_Text-optional!");
 
                 LocalizableText buttonText = readyTextT.gameObject.GetComponent<LocalizableText>();
-                if (buttonText == null) Mod.Log.Error?.Write("Failed to find LocalizableText!");
+                if (buttonText == null) Mod.Log.Error?.Log("Failed to find LocalizableText!");
                 buttonText.SetText("VALIDATE");
 
                 // Disable the store button
                 if (Mod.Config.Fixes.MechbayLayoutDisableStore)
                 {
                     Transform storeButtonT = __instance.gameObject.transform.Find("Representation/OBJGROUP_LEFT/OBJ_inventoryLong/OBJ_storeButton");
-                    if (storeButtonT == null) Mod.Log.Error?.Write("Failed to find OBJ_storeButton!");
+                    if (storeButtonT == null) Mod.Log.Error?.Log("Failed to find OBJ_storeButton!");
                     storeButtonT.gameObject.SetActive(false);
                 }
             }
             catch (Exception e)
             {
-                Mod.Log.Warn?.Write(e, $"Failed to set MechLab confirm button to new text");
+                Mod.Log.Warning?.Log($"Failed to set MechLab confirm button to new text", e);
             }
 
 

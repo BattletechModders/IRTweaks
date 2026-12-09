@@ -18,7 +18,7 @@ namespace IRTweaks.Modules.Misc
                 var factionValue = FactionEnumeration.GetFactionByID(factionID2);
                 if (!factionValue.IsCareerIgnoredContractTarget)
                 {
-                    Mod.Log.Info?.Write($"FactionValueFix: {factionValue.Name} is no longer IsCareerIgnoredContractTarget = true, removing from ignoredContractTargets.");
+                    Mod.Log.Info?.Log($"FactionValueFix: {factionValue.Name} is no longer IsCareerIgnoredContractTarget = true, removing from ignoredContractTargets.");
                     __instance.ignoredContractTargets.RemoveAll(x => x == factionValue.Name);
                 }
             }

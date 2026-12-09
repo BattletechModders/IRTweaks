@@ -19,29 +19,29 @@ namespace IRTweaks.Modules.Combat
             // 1st check for skirmish mode
             if (SharedState.Combat.ActiveContract.ContractTypeValue.IsSkirmish)
             {
-                Mod.Log.Info?.Write($"Skirmish Mode found, using default value: {Mod.Config.Combat.ScaledStructure.DefaultScale}");
+                Mod.Log.Info?.Log($"Skirmish Mode found, using default value: {Mod.Config.Combat.ScaledStructure.DefaultScale}");
                 ModState.ActiveContractBuildingScaling = Mod.Config.Combat.ScaledStructure.DefaultScale;
                 return;
             }
-            Mod.Log.Info?.Write("Checking contract for contract-specific building scaling:");
+            Mod.Log.Info?.Log("Checking contract for contract-specific building scaling:");
 
             //Next check if contract is story contract
             if (Mod.Config.Combat.ScaledStructure.UseStoryScale && (SharedState.Combat.ActiveContract.IsStoryContract || SharedState.Combat.ActiveContract.IsRestorationContract))
             {
-                Mod.Log.Info?.Write($"Story mission found, using story value: {Mod.Config.Combat.ScaledStructure.StoryScale}");
+                Mod.Log.Info?.Log($"Story mission found, using story value: {Mod.Config.Combat.ScaledStructure.StoryScale}");
                 ModState.ActiveContractBuildingScaling = Mod.Config.Combat.ScaledStructure.StoryScale;
                 return;
             }
             // Next check if contract ID is defined in ContractScaling
             if (Mod.Config.Combat.ScaledStructure.ContractScaling.ContainsKey(SharedState.Combat.ActiveContract.Override.ID))
             {
-                Mod.Log.Info?.Write($"Building scaling set to: {Mod.Config.Combat.ScaledStructure.ContractScaling[SharedState.Combat.ActiveContract.Override.ID]}");
+                Mod.Log.Info?.Log($"Building scaling set to: {Mod.Config.Combat.ScaledStructure.ContractScaling[SharedState.Combat.ActiveContract.Override.ID]}");
                 ModState.ActiveContractBuildingScaling = Mod.Config.Combat.ScaledStructure.ContractScaling[SharedState.Combat.ActiveContract.Override.ID];
                 return;
             }
             // Determine scale, if any
-            Mod.Log.Info?.Write("Checking contract for objective building scaling:");
-            Mod.Log.Info?.Write($"  -- contract has " +
+            Mod.Log.Info?.Log("Checking contract for objective building scaling:");
+            Mod.Log.Info?.Log($"  -- contract has " +
                 $"difficulty: {SharedState.Combat.ActiveContract?.Override?.difficulty} and " +
                 $"finalDifficulty: {SharedState.Combat.ActiveContract.Override.finalDifficulty}");
 
@@ -59,12 +59,12 @@ namespace IRTweaks.Modules.Combat
                 bool foundScaling = Mod.Config.Combat.ScaledStructure.DifficultyScaling.TryGetValue(SharedState.Combat.ActiveContract.Override.finalDifficulty, out scale);
                 if (!foundScaling)
                 {
-                    Mod.Log.Warn?.Write("Difficulty not found, but within the bounds of min and max. This is a configuration error, using default value!");
+                    Mod.Log.Warning?.Log("Difficulty not found, but within the bounds of min and max. This is a configuration error, using default value!");
                     scale = Mod.Config.Combat.ScaledStructure.DefaultScale;
                 }
                 ModState.ActiveContractBuildingScaling = scale;
             }
-            Mod.Log.Info?.Write($"Building scaling set to: {ModState.ActiveContractBuildingScaling}");
+            Mod.Log.Info?.Log($"Building scaling set to: {ModState.ActiveContractBuildingScaling}");
         }
     }
 
@@ -82,7 +82,7 @@ namespace IRTweaks.Modules.Combat
             }
             else
             {
-                Mod.Log.Info?.Write($" -- building: {__instance.DistinctId()} was already scaled, skipping");
+                Mod.Log.Info?.Log($" -- building: {__instance.DistinctId()} was already scaled, skipping");
             }
         }
     }
@@ -94,14 +94,14 @@ namespace IRTweaks.Modules.Combat
 
         static void Postfix(TurnDirector __instance, MessageCenterMessage message)
         {
-            Mod.Log.Trace?.Write("TD:OICC - entered.");
+            Mod.Log.Trace?.Log("TD:OICC - entered.");
 
             // Iterate contract objectives
             List<ITaggedItem> objectsOfType = SharedState.Combat.ItemRegistry.GetObjectsOfType(TaggedObjectType.Objective);
             List<ObjectiveGameLogic> objectives = objectsOfType.ConvertAll((ITaggedItem x) => x as ObjectiveGameLogic);
             foreach (ObjectiveGameLogic ogl in objectives)
             {
-                Mod.Log.Debug?.Write($" -- objective: {ogl.DisplayName} has: {ogl.GetTargetUnits().Count} targets");
+                Mod.Log.Debug?.Log($" -- objective: {ogl.DisplayName} has: {ogl.GetTargetUnits().Count} targets");
                 foreach (ICombatant combatant in ogl.GetTargetUnits())
                 {
                     if (combatant is BattleTech.Building building)
@@ -114,7 +114,7 @@ namespace IRTweaks.Modules.Combat
                         }
                         else
                         {
-                            Mod.Log.Debug?.Write($" -- building: {building.DistinctId()} was already scaled, skipping");
+                            Mod.Log.Debug?.Log($" -- building: {building.DistinctId()} was already scaled, skipping");
                         }
                     }
                 }
@@ -128,11 +128,11 @@ namespace IRTweaks.Modules.Combat
         public static void ScaleHealth(this BattleTech.Building building)
         {
 
-            Mod.Log.Info?.Write($"Scaling health for building: {building.DistinctId()}" +
+            Mod.Log.Info?.Log($"Scaling health for building: {building.DistinctId()}" +
                 $" =>  currentStructure: {building.CurrentStructure}  startingStructure: {building.StartingStructure}  ratio: {building.HealthAsRatio}");
 
             float adjustedStruct = (float)Math.Floor((building.CurrentStructure * ModState.ActiveContractBuildingScaling.Multi) + ModState.ActiveContractBuildingScaling.Mod);
-            Mod.Log.Info?.Write($" -- adjustedStructure: {adjustedStruct} = ( currentStruct: {building.CurrentStructure} " +
+            Mod.Log.Info?.Log($" -- adjustedStructure: {adjustedStruct} = ( currentStruct: {building.CurrentStructure} " +
                 $"x scaleMulti: {ModState.ActiveContractBuildingScaling.Multi} ) + scaleMod: {ModState.ActiveContractBuildingScaling.Mod}");
 
             // Update Structure stat and StartingStructure value
@@ -144,7 +144,7 @@ namespace IRTweaks.Modules.Combat
                 building.DestructibleObjectGroup.health = adjustedStruct;
                 building.DestructibleObjectGroup.fullHealth = adjustedStruct;
 
-                Mod.Log.Debug?.Write($"  -- new stats for destructibleObjectGroup =>  health: {building.DestructibleObjectGroup.health}  fullHealth: {building.DestructibleObjectGroup.fullHealth}");
+                Mod.Log.Debug?.Log($"  -- new stats for destructibleObjectGroup =>  health: {building.DestructibleObjectGroup.health}  fullHealth: {building.DestructibleObjectGroup.fullHealth}");
             }
         }
     }

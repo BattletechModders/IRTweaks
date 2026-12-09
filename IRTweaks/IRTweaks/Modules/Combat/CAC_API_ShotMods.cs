@@ -23,15 +23,15 @@ namespace IRTweaks.Modules.Combat
             {
                 if (damageType == DamageType.DFASelf)
 
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] Processing dmg floaties for {weapon.Name} uid {weapon.uid}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] Processing dmg floaties for {weapon.Name} uid {weapon.uid}");
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId))
                 {
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
                 }
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StabDmgMods[hitInfo.attackerId].Count > 0 && ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StabDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StabDmgMods[hitInfo.attackerId].Count; i++)
@@ -44,19 +44,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StabDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.HeatDmgMods.ContainsKey(hitInfo.attackerId) && ModState.HeatDmgMods[hitInfo.attackerId].Count > 0 && ModState.HeatDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.HeatDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.HeatDmgMods[hitInfo.attackerId].Count; i++)
@@ -69,19 +69,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.HeatDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.APDmgMods.ContainsKey(hitInfo.attackerId) && ModState.APDmgMods[hitInfo.attackerId].Count > 0 && ModState.APDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.APDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.APDmgMods[hitInfo.attackerId].Count; i++)
@@ -94,19 +94,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.APDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.StdDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StdDmgMods[hitInfo.attackerId].Count > 0 && ModState.StdDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StdDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StdDmgMods[hitInfo.attackerId].Count; i++)
@@ -119,12 +119,12 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Mech.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StdDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
             }
@@ -139,17 +139,17 @@ namespace IRTweaks.Modules.Combat
 
             static void Postfix(Vehicle __instance, WeaponHitInfo hitInfo, int hitLocation, Weapon weapon, float damageAmount, float directStructureDamage, int hitIndex, DamageType damageType)
             {
-                Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.StabDmgMods.Keys)}");
+                Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.StabDmgMods.Keys)}");
 
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId))
                 {
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
                 }
 
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StabDmgMods[hitInfo.attackerId].Count > 0 && ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StabDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StabDmgMods[hitInfo.attackerId].Count; i++)
@@ -162,26 +162,26 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StabDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
-                Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.HeatDmgMods.Keys)}");
+                Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.HeatDmgMods.Keys)}");
 
                 if (ModState.HeatDmgMods.ContainsKey(hitInfo.attackerId))
                 {
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.HeatDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.HeatDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.HeatDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.HeatDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
                 }
 
                 if (ModState.HeatDmgMods.ContainsKey(hitInfo.attackerId) && ModState.HeatDmgMods[hitInfo.attackerId].Count > 0 && ModState.HeatDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.HeatDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.HeatDmgMods[hitInfo.attackerId].Count; i++)
@@ -194,26 +194,26 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.HeatDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
-                Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.APDmgMods.Keys)}");
+                Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.APDmgMods.Keys)}");
 
                 if (ModState.APDmgMods.ContainsKey(hitInfo.attackerId))
                 {
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.APDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.APDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.APDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.APDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
                 }
 
                 if (ModState.APDmgMods.ContainsKey(hitInfo.attackerId) && ModState.APDmgMods[hitInfo.attackerId].Count > 0 && ModState.APDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.APDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.APDmgMods[hitInfo.attackerId].Count; i++)
@@ -226,26 +226,26 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.APDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
-                Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.StdDmgMods.Keys)}");
+                Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Processing dmg floaties for {weapon.Name}, uid {weapon.uid}. AttackerID: {hitInfo.attackerId}. {string.Join("; ", ModState.StdDmgMods.Keys)}");
 
                 if (ModState.StdDmgMods.ContainsKey(hitInfo.attackerId))
                 {
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.StdDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StdDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] containskey true. count: {ModState.StdDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StdDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
                 }
 
                 if (ModState.StdDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StdDmgMods[hitInfo.attackerId].Count > 0 && ModState.StdDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StdDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StdDmgMods[hitInfo.attackerId].Count; i++)
@@ -258,12 +258,12 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Vehicle.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StdDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
             }
@@ -278,15 +278,15 @@ namespace IRTweaks.Modules.Combat
 
             static void Postfix(Turret __instance, WeaponHitInfo hitInfo, int hitLocation, Weapon weapon, float damageAmount, float directStructureDamage, int hitIndex, DamageType damageType)
             {
-                Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] Processing dmg floaties for {weapon.Name} uid {weapon.uid}");
+                Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] Processing dmg floaties for {weapon.Name} uid {weapon.uid}");
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId))
                 {
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
                 }
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StabDmgMods[hitInfo.attackerId].Count > 0 && ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StabDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StabDmgMods[hitInfo.attackerId].Count; i++)
@@ -299,19 +299,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StabDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.HeatDmgMods.ContainsKey(hitInfo.attackerId) && ModState.HeatDmgMods[hitInfo.attackerId].Count > 0 && ModState.HeatDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.HeatDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.HeatDmgMods[hitInfo.attackerId].Count; i++)
@@ -324,19 +324,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.HeatDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.APDmgMods.ContainsKey(hitInfo.attackerId) && ModState.APDmgMods[hitInfo.attackerId].Count > 0 && ModState.APDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.APDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.APDmgMods[hitInfo.attackerId].Count; i++)
@@ -349,19 +349,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.APDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.StdDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StdDmgMods[hitInfo.attackerId].Count > 0 && ModState.StdDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StdDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StdDmgMods[hitInfo.attackerId].Count; i++)
@@ -374,12 +374,12 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Turret.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StdDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
             }
@@ -395,15 +395,15 @@ namespace IRTweaks.Modules.Combat
 
             static void Postfix(BattleTech.Building __instance, WeaponHitInfo hitInfo, int hitLocation, Weapon weapon, float damageAmount, float directStructureDamage, int hitIndex, DamageType damageType)
             {
-                Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] Processing dmg floaties for {weapon.Name} uid {weapon.uid}");
+                Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] Processing dmg floaties for {weapon.Name} uid {weapon.uid}");
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId))
                 {
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] containskey true. count: {ModState.StabDmgMods[hitInfo.attackerId].Count}, matching guid? {ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid)}.");
                 }
                 if (ModState.StabDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StabDmgMods[hitInfo.attackerId].Count > 0 && ModState.StabDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StabDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StabDmgMods[hitInfo.attackerId].Count; i++)
@@ -416,19 +416,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StabDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StabDmgMods[hitInfo.attackerId][idx].Type} {ModState.StabDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StabDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.HeatDmgMods.ContainsKey(hitInfo.attackerId) && ModState.HeatDmgMods[hitInfo.attackerId].Count > 0 && ModState.HeatDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.HeatDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.HeatDmgMods[hitInfo.attackerId].Count; i++)
@@ -441,19 +441,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.HeatDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.HeatDmgMods[hitInfo.attackerId][idx].Type} {ModState.HeatDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.HeatDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.APDmgMods.ContainsKey(hitInfo.attackerId) && ModState.APDmgMods[hitInfo.attackerId].Count > 0 && ModState.APDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.APDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.APDmgMods[hitInfo.attackerId].Count; i++)
@@ -466,19 +466,19 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.APDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.APDmgMods[hitInfo.attackerId][idx].Type} {ModState.APDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.APDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
 
                 if (ModState.StdDmgMods.ContainsKey(hitInfo.attackerId) && ModState.StdDmgMods[hitInfo.attackerId].Count > 0 && ModState.StdDmgMods[hitInfo.attackerId].Any(x => x?.WeaponGUID == weapon.uid))
                 {
                     var list = ModState.StdDmgMods[hitInfo.attackerId];
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] OUTPOT LIST #: {list.Count}");
 
                     var idx = 0;
                     for (int i = 0; i < ModState.StdDmgMods[hitInfo.attackerId].Count; i++)
@@ -491,12 +491,12 @@ namespace IRTweaks.Modules.Combat
                                 new AddSequenceToStackMessage(new ShowActorInfoSequence(attacker,
                                     txt,
                                     FloatieMessage.MessageNature.Buff, false)));
-                            Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
+                            Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] HERE WE SHOULD SEE FLOATIE for {weapon.Name} with GUID {weapon.uid}, stored GUID was {ModState.StdDmgMods[hitInfo.attackerId][i]?.WeaponGUID}. AGI:{hitInfo.attackGroupIndex}, AWI:{hitInfo.attackWeaponIndex}");
                             idx = i;
                             break;
                         }
                     }
-                    Mod.Log.Trace?.Write($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
+                    Mod.Log.Trace?.Log($"[Building.TakeWeaponDamage] Removing idx {idx} from list: {ModState.StdDmgMods[hitInfo.attackerId][idx].Type} {ModState.StdDmgMods[hitInfo.attackerId][idx].Txt}");
                     ModState.StdDmgMods[hitInfo.attackerId].RemoveAt(idx);
                 }
             }
@@ -524,7 +524,7 @@ namespace IRTweaks.Modules.Combat
                         if (ModState.DidActorBraceLastRoundBeforeFiring.ContainsKey(__instance.GUID))
                         {
                             ModState.DidActorBraceLastRoundBeforeFiring.Remove(__instance.GUID);
-                            Mod.Log.Debug?.Write($"[AbstractActor.OnActivationEnd] {__instance.DisplayName} is not BracedLastRound, removing DidActorBraceLastRoundBeforeFiring state");
+                            Mod.Log.Debug?.Log($"[AbstractActor.OnActivationEnd] {__instance.DisplayName} is not BracedLastRound, removing DidActorBraceLastRoundBeforeFiring state");
                         }
                     }
                 }
@@ -532,22 +532,22 @@ namespace IRTweaks.Modules.Combat
                 if (ModState.StabDmgMods.ContainsKey(__instance.GUID))
                 {
                     ModState.StabDmgMods.Remove(__instance.GUID);
-                    Mod.Log.Trace?.Write($"[AbstractActor.OnActivationEnd] End of turn StabDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
+                    Mod.Log.Trace?.Log($"[AbstractActor.OnActivationEnd] End of turn StabDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
                 }
                 if (ModState.HeatDmgMods.ContainsKey(__instance.GUID))
                 {
                     ModState.HeatDmgMods.Remove(__instance.GUID);
-                    Mod.Log.Trace?.Write($"[AbstractActor.OnActivationEnd] End of turn HeatDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
+                    Mod.Log.Trace?.Log($"[AbstractActor.OnActivationEnd] End of turn HeatDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
                 }
                 if (ModState.APDmgMods.ContainsKey(__instance.GUID))
                 {
                     ModState.APDmgMods.Remove(__instance.GUID);
-                    Mod.Log.Trace?.Write($"[AbstractActor.OnActivationEnd] End of turn APDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
+                    Mod.Log.Trace?.Log($"[AbstractActor.OnActivationEnd] End of turn APDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
                 }
                 if (ModState.StdDmgMods.ContainsKey(__instance.GUID))
                 {
                     ModState.StdDmgMods.Remove(__instance.GUID);
-                    Mod.Log.Trace?.Write($"[AbstractActor.OnActivationEnd] End of turn StdDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
+                    Mod.Log.Trace?.Log($"[AbstractActor.OnActivationEnd] End of turn StdDmgMods cleanup for {__instance.DisplayName} - {__instance.GUID}");
                 }
             }
         }
@@ -562,14 +562,14 @@ namespace IRTweaks.Modules.Combat
                 foreach (var weaponToHitMod in Mod.Config.Combat.ToHitStatMods.WeaponToHitMods)
                 {
                     __instance.StatCollection.AddStatistic<float>(weaponToHitMod.SourceStatName, 0f);
-                    Mod.Log.Trace?.Write($"Added weaponToHitMod stat {weaponToHitMod.SourceStatName} at value 0.");
+                    Mod.Log.Trace?.Log($"Added weaponToHitMod stat {weaponToHitMod.SourceStatName} at value 0.");
                     if (__instance.componentDef.statusEffects.FirstOrDefault(x =>
                             x.effectType == EffectType.StatisticEffect &&
                             x?.statisticData?.statName == weaponToHitMod.SourceStatName) is EffectData effect)
                     {
                         var parsed = float.Parse(effect.statisticData.modValue, CultureInfo.InvariantCulture);
                         __instance.StatCollection.ModifyStat("IRT_THM", -1, weaponToHitMod.SourceStatName, StatCollection.StatOperation.Set, parsed);
-                        Mod.Log.Trace?.Write($"weaponToHitMod stat {weaponToHitMod.SourceStatName} parsed and changed to {parsed}.");
+                        Mod.Log.Trace?.Log($"weaponToHitMod stat {weaponToHitMod.SourceStatName} parsed and changed to {parsed}.");
                     }
                 }
             }
@@ -586,21 +586,21 @@ namespace IRTweaks.Modules.Combat
                 {
                     __instance.StatCollection.AddStatistic<float>(
                         Mod.Config.Combat.OnWeaponFireOpts.SelfKnockdownCheckStatName, 0f);
-                    Mod.Log.Trace?.Write($"Added SelfKnockdownCheckEffectID source stat {Mod.Config.Combat.OnWeaponFireOpts.SelfKnockdownCheckStatName} at value 0f.");
+                    Mod.Log.Trace?.Log($"Added SelfKnockdownCheckEffectID source stat {Mod.Config.Combat.OnWeaponFireOpts.SelfKnockdownCheckStatName} at value 0f.");
                 }
 
                 if (!string.IsNullOrEmpty(Mod.Config.Combat.OnWeaponFireOpts.SelfInstabilityStatName))
                 {
                     __instance.StatCollection.AddStatistic<float>(
                         Mod.Config.Combat.OnWeaponFireOpts.SelfInstabilityStatName, 0f);
-                    Mod.Log.Trace?.Write($"Added SelfInstabilityCheckEffectID source stat {Mod.Config.Combat.OnWeaponFireOpts.SelfInstabilityStatName} at value 0f.");
+                    Mod.Log.Trace?.Log($"Added SelfInstabilityCheckEffectID source stat {Mod.Config.Combat.OnWeaponFireOpts.SelfInstabilityStatName} at value 0f.");
                 }
 
                 if (!string.IsNullOrEmpty(Mod.Config.Combat.OnWeaponHitOpts.ForceShutdownOnHitStat))
                 {
                     __instance.StatCollection.AddStatistic<float>(
                         Mod.Config.Combat.OnWeaponHitOpts.ForceShutdownOnHitStat, 0f);
-                    Mod.Log.Trace?.Write($"Added ForceShutdownOnHitStat source stat {Mod.Config.Combat.OnWeaponHitOpts.ForceShutdownOnHitStat} at value 0f.");
+                    Mod.Log.Trace?.Log($"Added ForceShutdownOnHitStat source stat {Mod.Config.Combat.OnWeaponHitOpts.ForceShutdownOnHitStat} at value 0f.");
                 }
 
                 if (Mod.Config.Combat.ToHitStatMods.ActorToHitMods.Count > 0)
@@ -608,9 +608,9 @@ namespace IRTweaks.Modules.Combat
                     foreach (var toHitMod in Mod.Config.Combat.ToHitStatMods.ActorToHitMods)
                     {
                         __instance.StatCollection.AddStatistic<float>(toHitMod.SourceStatName, 0f);
-                        Mod.Log.Trace?.Write($"Added toHitMod source stat {toHitMod.SourceStatName} at value 0.");
+                        Mod.Log.Trace?.Log($"Added toHitMod source stat {toHitMod.SourceStatName} at value 0.");
                         __instance.StatCollection.AddStatistic<bool>(toHitMod.TargetStatName, false);
-                        Mod.Log.Trace?.Write($"Added toHitMod target stat {toHitMod.TargetStatName} at value false.");
+                        Mod.Log.Trace?.Log($"Added toHitMod target stat {toHitMod.TargetStatName} at value false.");
                     }
                 }
 
@@ -619,7 +619,7 @@ namespace IRTweaks.Modules.Combat
                     foreach (var heatMod in Mod.Config.Combat.DamageModsBySkill.HeatMods)
                     {
                         __instance.StatCollection.AddStatistic<bool>(heatMod.StatName, false);
-                        Mod.Log.Trace?.Write($"Added heatMod stat {heatMod.StatName}.");
+                        Mod.Log.Trace?.Log($"Added heatMod stat {heatMod.StatName}.");
                     }
                 }
 
@@ -628,7 +628,7 @@ namespace IRTweaks.Modules.Combat
                     foreach (var stabMod in Mod.Config.Combat.DamageModsBySkill.StabilityMods)
                     {
                         __instance.StatCollection.AddStatistic<bool>(stabMod.StatName, false);
-                        Mod.Log.Trace?.Write($"Added stabMod stat {stabMod.StatName}.");
+                        Mod.Log.Trace?.Log($"Added stabMod stat {stabMod.StatName}.");
                     }
                 }
 
@@ -637,7 +637,7 @@ namespace IRTweaks.Modules.Combat
                     foreach (var apDmgMod in Mod.Config.Combat.DamageModsBySkill.APDmgMods)
                     {
                         __instance.StatCollection.AddStatistic<bool>(apDmgMod.StatName, false);
-                        Mod.Log.Trace?.Write($"Added apDmgMod stat {apDmgMod.StatName}.");
+                        Mod.Log.Trace?.Log($"Added apDmgMod stat {apDmgMod.StatName}.");
                     }
                 }
 
@@ -646,7 +646,7 @@ namespace IRTweaks.Modules.Combat
                     foreach (var stdDmgMod in Mod.Config.Combat.DamageModsBySkill.StdDmgMods)
                     {
                         __instance.StatCollection.AddStatistic<bool>(stdDmgMod.StatName, false);
-                        Mod.Log.Trace?.Write($"Added stdDmgMod stat {stdDmgMod.StatName}.");
+                        Mod.Log.Trace?.Log($"Added stdDmgMod stat {stdDmgMod.StatName}.");
                     }
                 }
             }
@@ -696,7 +696,7 @@ namespace IRTweaks.Modules.Combat
                     }
                 }
             }
-            Mod.Log.Trace?.Write($"[IRT_CAC_ToHitProneMod] Final prone ToHit mod: {mod}");
+            Mod.Log.Trace?.Log($"[IRT_CAC_ToHitProneMod] Final prone ToHit mod: {mod}");
             return mod;
         }
         public static string IRT_CAC_ToHitProneModName(ToHit toHit, AbstractActor attacker, Weapon weapon, ICombatant target,
@@ -729,26 +729,26 @@ namespace IRTweaks.Modules.Combat
             var currentEvasive = toHit.GetTargetSpeedModifier(target, weapon);
             foreach (var weaponToHitMod in Mod.Config.Combat.ToHitStatMods.WeaponToHitMods)
             {
-                Mod.Log.Trace?.Write($"Checking for source stat {weaponToHitMod.SourceStatName}; result: {weapon.StatCollection.ContainsStatistic(weaponToHitMod.SourceStatName)}.");
+                Mod.Log.Trace?.Log($"Checking for source stat {weaponToHitMod.SourceStatName}; result: {weapon.StatCollection.ContainsStatistic(weaponToHitMod.SourceStatName)}.");
                 var weaponStatVal = weapon.StatCollection.GetValue<float>(weaponToHitMod.SourceStatName);
                 if (weaponStatVal != 0)
                 {
-                    Mod.Log.Trace?.Write($"Checking for target stat {weaponToHitMod.TargetStatName}; result: {weapon.StatCollection.ContainsStatistic(weaponToHitMod.TargetStatName)}.");
+                    Mod.Log.Trace?.Log($"Checking for target stat {weaponToHitMod.TargetStatName}; result: {weapon.StatCollection.ContainsStatistic(weaponToHitMod.TargetStatName)}.");
                     if (target.StatCollection.GetValue<bool>(weaponToHitMod.TargetStatName)) // like IsAerialUnit or whatever
                     {
-                        Mod.Log.Trace?.Write($"[IRT_CAC_ToHitMod] found stat {weaponToHitMod.TargetStatName} on target, processing weapon statvalue {weaponStatVal}");
+                        Mod.Log.Trace?.Log($"[IRT_CAC_ToHitMod] found stat {weaponToHitMod.TargetStatName} on target, processing weapon statvalue {weaponStatVal}");
                         if (weaponToHitMod.Multi)
                         {
                             if (weaponToHitMod.Type == "ABSOLUTE")
                             {
-                                Mod.Log.Error?.Write($"ERROR: toHitMod.Multi on stat {weaponToHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
+                                Mod.Log.Error?.Log($"ERROR: toHitMod.Multi on stat {weaponToHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
                             }
                             else if (weaponToHitMod.Type == "DEFENSE" && currentDefense > 0f)
                             {
                                 var defenseMod = currentDefense * weaponStatVal;
                                 defenseModTotal += defenseMod;
                                 mod += defenseMod;
-                                Mod.Log.Trace?.Write($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. defenseMod {defenseMod}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. defenseMod {defenseMod}, total mod {mod}");
                             }
                             else if (weaponToHitMod.Type == "EVASIVE" && evasiveModTotal > 0f)
                             {
@@ -756,7 +756,7 @@ namespace IRTweaks.Modules.Combat
                                 var evasiveMod = currentEvasive * weaponStatVal;
                                 evasiveModTotal += evasiveMod;
                                 mod += evasiveMod;
-                                Mod.Log.Trace?.Write($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. evasiveMod {evasiveMod}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. evasiveMod {evasiveMod}, total mod {mod}");
                             }
                         }
                         else if (!weaponToHitMod.Multi)
@@ -764,7 +764,7 @@ namespace IRTweaks.Modules.Combat
                             if (weaponToHitMod.Type == "ABSOLUTE")
                             {
                                 mod += weaponStatVal;
-                                Mod.Log.Trace?.Write($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. absolute mod {weaponStatVal}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. absolute mod {weaponStatVal}, total mod {mod}");
                             }
                             else if (weaponToHitMod.Type == "DEFENSE" && currentDefense > 0f)
                             {
@@ -773,7 +773,7 @@ namespace IRTweaks.Modules.Combat
                                 //if (defenseNet <= 0) finalVal = 0;
                                 defenseModTotal += weaponStatVal;
                                 mod += weaponStatVal;
-                                Mod.Log.Trace?.Write($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. defenseMod {weaponStatVal}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. defenseMod {weaponStatVal}, total mod {mod}");
                             }
                             else if (weaponToHitMod.Type == "EVASIVE" && evasiveModTotal > 0f)
                             {
@@ -782,7 +782,7 @@ namespace IRTweaks.Modules.Combat
                                 //if (evasiveNet <= 0) finalVal = 0;
                                 evasiveModTotal += weaponStatVal;
                                 mod += weaponStatVal;
-                                Mod.Log.Trace?.Write($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. evasiveMod {weaponStatVal}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {weaponToHitMod.TargetStatName} on target {target?.DisplayName}, processing source weaponstat {attacker?.DisplayName} {weapon?.UIName} statvalue {weaponStatVal}. evasiveMod {weaponStatVal}, total mod {mod}");
                             }
                         }
                     }
@@ -791,32 +791,32 @@ namespace IRTweaks.Modules.Combat
 
             foreach (var toHitMod in Mod.Config.Combat.ToHitStatMods.ActorToHitMods)
             {
-                Mod.Log.Trace?.Write($"Checking for source stat {toHitMod.SourceStatName}; result: {attacker.StatCollection.ContainsStatistic(toHitMod.SourceStatName)}.");
+                Mod.Log.Trace?.Log($"Checking for source stat {toHitMod.SourceStatName}; result: {attacker.StatCollection.ContainsStatistic(toHitMod.SourceStatName)}.");
                 var statVal = attacker.StatCollection.GetValue<float>(toHitMod.SourceStatName);
                 if (statVal != 0f)
                 {
-                    Mod.Log.Trace?.Write($"Checking for target stat {toHitMod.TargetStatName}; result: {attacker.StatCollection.ContainsStatistic(toHitMod.TargetStatName)}.");
+                    Mod.Log.Trace?.Log($"Checking for target stat {toHitMod.TargetStatName}; result: {attacker.StatCollection.ContainsStatistic(toHitMod.TargetStatName)}.");
                     if (target.StatCollection.GetValue<bool>(toHitMod.TargetStatName)) // like IsAerialUnit or whatever
                     {
                         if (toHitMod.Multi)
                         {
                             if (toHitMod.Type == "ABSOLUTE")
                             {
-                                Mod.Log.Error?.Write($"ERROR: toHitMod.Multi on stat {toHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
+                                Mod.Log.Error?.Log($"ERROR: toHitMod.Multi on stat {toHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
                             }
                             else if (toHitMod.Type == "DEFENSE" && currentDefense > 0f)
                             {
                                 var defenseMod = currentDefense * statVal;
                                 defenseModTotal += defenseMod;
                                 mod += defenseMod;
-                                Mod.Log.Trace?.Write($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. defenseMod {defenseMod}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. defenseMod {defenseMod}, total mod {mod}");
                             }
                             else if (toHitMod.Type == "EVASIVE" && evasiveModTotal > 0f)
                             {
                                 var evasiveMod = currentEvasive * statVal;
                                 evasiveModTotal += evasiveMod;
                                 mod += evasiveMod;
-                                Mod.Log.Trace?.Write($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. evasiveMod {evasiveMod}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. evasiveMod {evasiveMod}, total mod {mod}");
                             }
                         }
                         else if (!toHitMod.Multi)
@@ -824,7 +824,7 @@ namespace IRTweaks.Modules.Combat
                             if (toHitMod.Type == "ABSOLUTE")
                             {
                                 mod += statVal;
-                                Mod.Log.Trace?.Write($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. absolute mod {statVal}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. absolute mod {statVal}, total mod {mod}");
                             }
                             else if (toHitMod.Type == "DEFENSE" && currentDefense > 0f)
                             {
@@ -833,7 +833,7 @@ namespace IRTweaks.Modules.Combat
                                 //if (defenseNet <= 0) finalVal = 0;
                                 defenseModTotal += statVal;
                                 mod += statVal;
-                                Mod.Log.Trace?.Write($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. defenseMod {statVal}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. defenseMod {statVal}, total mod {mod}");
                             }
                             else if (toHitMod.Type == "EVASIVE" && evasiveModTotal > 0f)
                             {
@@ -842,7 +842,7 @@ namespace IRTweaks.Modules.Combat
                                 //if (evasiveNet <= 0) finalVal = 0;
                                 evasiveModTotal += statVal;
                                 mod += statVal;
-                                Mod.Log.Trace?.Write($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. evasiveMod {statVal}, total mod {mod}");
+                                Mod.Log.Trace?.Log($"found stat {toHitMod.TargetStatName} on target {target?.DisplayName}, processing source {attacker?.DisplayName} statvalue {statVal}. evasiveMod {statVal}, total mod {mod}");
                             }
                         }
                     }
@@ -850,21 +850,21 @@ namespace IRTweaks.Modules.Combat
             }
 
             var defenseNetFinal = currentDefense + defenseModTotal;
-            Mod.Log.Trace?.Write($"[IRT_CAC_ToHitMod] Final mod summary: defenseNetFinal {defenseNetFinal} from (cur defense {currentDefense} + modTotal {defenseModTotal}), mod {mod}");
+            Mod.Log.Trace?.Log($"[IRT_CAC_ToHitMod] Final mod summary: defenseNetFinal {defenseNetFinal} from (cur defense {currentDefense} + modTotal {defenseModTotal}), mod {mod}");
             if (currentDefense > 0 && defenseNetFinal < 0)
             {
                 mod -= defenseNetFinal;
-                Mod.Log.Trace?.Write($"[IRT_CAC_ToHitMod] defenseNetFinal was negative, need to offset. Subtracting defenseNetFinal {defenseNetFinal} from mod. new mod: {mod}");
+                Mod.Log.Trace?.Log($"[IRT_CAC_ToHitMod] defenseNetFinal was negative, need to offset. Subtracting defenseNetFinal {defenseNetFinal} from mod. new mod: {mod}");
             }
 
             var evasiveNetFinal = currentEvasive + evasiveModTotal;
-            Mod.Log.Trace?.Write($"[IRT_CAC_ToHitMod] Final mod summary: evasiveNetFinal {evasiveNetFinal} from (cur evasive {currentEvasive} + modTotal{evasiveModTotal}), mod {mod}");
+            Mod.Log.Trace?.Log($"[IRT_CAC_ToHitMod] Final mod summary: evasiveNetFinal {evasiveNetFinal} from (cur evasive {currentEvasive} + modTotal{evasiveModTotal}), mod {mod}");
             if (currentEvasive > 0 && evasiveNetFinal < 0)
             {
                 mod -= -evasiveNetFinal;
-                Mod.Log.Trace?.Write($"[IRT_CAC_ToHitMod] evasiveNetFinal was negative, need to offset? Subtracting evasiveNetFinal {evasiveNetFinal} from mod. new mod: {mod}");
+                Mod.Log.Trace?.Log($"[IRT_CAC_ToHitMod] evasiveNetFinal was negative, need to offset? Subtracting evasiveNetFinal {evasiveNetFinal} from mod. new mod: {mod}");
             }
-            Mod.Log.Trace?.Write($"[IRT_CAC_ToHitMod] Final mod: {mod}");
+            Mod.Log.Trace?.Log($"[IRT_CAC_ToHitMod] Final mod: {mod}");
 
             return mod;
         }
@@ -887,7 +887,7 @@ namespace IRTweaks.Modules.Combat
                         {
                             if (weaponToHitMod.Type == "ABSOLUTE")
                             {
-                                Mod.Log.Error?.Write($"ERROR: toHitMod.Multi on stat {weaponToHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
+                                Mod.Log.Error?.Log($"ERROR: toHitMod.Multi on stat {weaponToHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
                             }
                             else if (weaponToHitMod.Type == "DEFENSE")
                             {
@@ -934,7 +934,7 @@ namespace IRTweaks.Modules.Combat
                         {
                             if (toHitMod.Type == "ABSOLUTE")
                             {
-                                Mod.Log.Error?.Write($"ERROR: toHitMod.Multi on stat {toHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
+                                Mod.Log.Error?.Log($"ERROR: toHitMod.Multi on stat {toHitMod.SourceStatName} not allowed with toHitMod.Type 'ABSOLUTE'. Doing nothing!");
                             }
                             else if (toHitMod.Type == "DEFENSE")
                             {
@@ -981,13 +981,13 @@ namespace IRTweaks.Modules.Combat
 
             foreach (var statmod in Mod.Config.Combat.DamageModsBySkill.StabilityMods)
             {
-                Mod.Log.Trace?.Write($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)}.");
+                Mod.Log.Trace?.Log($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)}.");
                 if (weapon.parent.StatCollection.GetValue<bool>(statmod.StatName))
                 {
-                    Mod.Log.Info?.Write($"Found StabilityMod stat, rolling vs {statmod.Probability}.");
+                    Mod.Log.Info?.Log($"Found StabilityMod stat, rolling vs {statmod.Probability}.");
                     if (Mod.Random.NextDouble() <= statmod.Probability)
                     {
-                        Mod.Log.Info?.Write($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
+                        Mod.Log.Info?.Log($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
                         mult *= statmod.Multiplier;
                     }
                 }
@@ -1006,7 +1006,7 @@ namespace IRTweaks.Modules.Combat
                 //var msg = new ShowActorInfoSequence(weapon.parent, txt, FloatieMessage.MessageNature.Buff, false);
 
                 var activeDmgMod = new ActiveDmgMod(weapon.uid, DmgModType.Stability, mult, txt);
-                Mod.Log.Trace?.Write($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
+                Mod.Log.Trace?.Log($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
                 if (!ModState.StabDmgMods.ContainsKey(weapon.parent.GUID))
                 {
                     ModState.StabDmgMods.Add(weapon.parent.GUID, new List<ActiveDmgMod> { activeDmgMod });
@@ -1032,13 +1032,13 @@ namespace IRTweaks.Modules.Combat
 
             foreach (var statmod in Mod.Config.Combat.DamageModsBySkill.HeatMods)
             {
-                Mod.Log.Trace?.Write($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)} for weapon {weapon.Name}.");
+                Mod.Log.Trace?.Log($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)} for weapon {weapon.Name}.");
                 if (weapon.parent.StatCollection.GetValue<bool>(statmod.StatName))
                 {
-                    Mod.Log.Info?.Write($"Found HeatMod stat, rolling vs {statmod.Probability}.");
+                    Mod.Log.Info?.Log($"Found HeatMod stat, rolling vs {statmod.Probability}.");
                     if (Mod.Random.NextDouble() <= statmod.Probability)
                     {
-                        Mod.Log.Info?.Write($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
+                        Mod.Log.Info?.Log($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
                         mult *= statmod.Multiplier;
                     }
                 }
@@ -1057,7 +1057,7 @@ namespace IRTweaks.Modules.Combat
                 //var msg = new ShowActorInfoSequence(weapon.parent, txt, FloatieMessage.MessageNature.Buff, false);
 
                 var activeDmgMod = new ActiveDmgMod(weapon.uid, DmgModType.Heat, mult, txt);
-                Mod.Log.Trace?.Write($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
+                Mod.Log.Trace?.Log($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
                 if (!ModState.HeatDmgMods.ContainsKey(weapon.parent.GUID))
                 {
                     ModState.HeatDmgMods.Add(weapon.parent.GUID, new List<ActiveDmgMod> { activeDmgMod });
@@ -1083,13 +1083,13 @@ namespace IRTweaks.Modules.Combat
 
             foreach (var statmod in Mod.Config.Combat.DamageModsBySkill.APDmgMods)
             {
-                Mod.Log.Trace?.Write($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)} for weapon {weapon.Name}.");
+                Mod.Log.Trace?.Log($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)} for weapon {weapon.Name}.");
                 if (weapon.parent.StatCollection.GetValue<bool>(statmod.StatName))
                 {
-                    Mod.Log.Info?.Write($"Found APDmgMod stat, rolling vs {statmod.Probability}.");
+                    Mod.Log.Info?.Log($"Found APDmgMod stat, rolling vs {statmod.Probability}.");
                     if (Mod.Random.NextDouble() <= statmod.Probability)
                     {
-                        Mod.Log.Info?.Write($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
+                        Mod.Log.Info?.Log($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
                         mult *= statmod.Multiplier;
                     }
                 }
@@ -1108,7 +1108,7 @@ namespace IRTweaks.Modules.Combat
                 //var msg = new ShowActorInfoSequence(weapon.parent, txt, FloatieMessage.MessageNature.Buff, false);
 
                 var activeDmgMod = new ActiveDmgMod(weapon.uid, DmgModType.AP, mult, txt);
-                Mod.Log.Trace?.Write($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
+                Mod.Log.Trace?.Log($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
                 if (!ModState.APDmgMods.ContainsKey(weapon.parent.GUID))
                 {
                     ModState.APDmgMods.Add(weapon.parent.GUID, new List<ActiveDmgMod> { activeDmgMod });
@@ -1134,13 +1134,13 @@ namespace IRTweaks.Modules.Combat
 
             foreach (var statmod in Mod.Config.Combat.DamageModsBySkill.StdDmgMods)
             {
-                Mod.Log.Trace?.Write($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)} for weapon {weapon.Name}.");
+                Mod.Log.Trace?.Log($"Checking for stat {statmod.StatName}; result: {weapon.parent.StatCollection.ContainsStatistic(statmod.StatName)} for weapon {weapon.Name}.");
                 if (weapon.parent.StatCollection.GetValue<bool>(statmod.StatName))
                 {
-                    Mod.Log.Info?.Write($"Found StdDmgMod stat, rolling vs {statmod.Probability}.");
+                    Mod.Log.Info?.Log($"Found StdDmgMod stat, rolling vs {statmod.Probability}.");
                     if (Mod.Random.NextDouble() <= statmod.Probability)
                     {
-                        Mod.Log.Info?.Write($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
+                        Mod.Log.Info?.Log($"Roll succeeded, multiplying {mult} by {statmod.Multiplier}.");
                         mult *= statmod.Multiplier;
                     }
                 }
@@ -1159,7 +1159,7 @@ namespace IRTweaks.Modules.Combat
                 //var msg = new ShowActorInfoSequence(weapon.parent, txt, FloatieMessage.MessageNature.Buff, false);
 
                 var activeDmgMod = new ActiveDmgMod(weapon.uid, DmgModType.Standard, mult, txt);
-                Mod.Log.Trace?.Write($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
+                Mod.Log.Trace?.Log($"Created msg for floatie, but hsouldnt be firing it yet. actorKey: {weapon.parent.GUID} Type Weapon {weapon.Name} GUID:{activeDmgMod?.WeaponGUID}, type: {activeDmgMod.Type}");
                 if (!ModState.StdDmgMods.ContainsKey(weapon.parent.GUID))
                 {
                     ModState.StdDmgMods.Add(weapon.parent.GUID, new List<ActiveDmgMod> { activeDmgMod });

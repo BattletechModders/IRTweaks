@@ -16,11 +16,11 @@ namespace IRTweaks.Modules.UI
             CombatGameState combatGameState = SharedState.Combat;
             if (combatGameState != null && !combatGameState.TurnDirector.IsMissionOver && combatGameState.TurnDirector.GameHasBegun)
             {
-                Mod.Log.Trace?.Write("SGOM:CS - in combat.");
+                Mod.Log.Trace?.Log("SGOM:CS - in combat.");
 
                 if (Mod.Config.Fixes.DisableCombatRestarts)
                 {
-                    Mod.Log.Trace?.Write("Disabling combat restarts.");
+                    Mod.Log.Trace?.Log("Disabling combat restarts.");
                     __instance.restartMission.SetState(ButtonState.Disabled);
 
                     string title = new Text(Mod.LocalizedText.Tooltips[ModText.TT_CombatRestartMission_Title]).ToString();
@@ -31,7 +31,7 @@ namespace IRTweaks.Modules.UI
 
                 if (Mod.Config.Fixes.DisableCombatSaves && __instance.saveGame.State != ButtonState.Disabled)
                 {
-                    Mod.Log.Trace?.Write("Disabling combat saves.");
+                    Mod.Log.Trace?.Log("Disabling combat saves.");
                     __instance.saveGame.SetState(ButtonState.Disabled);
 
                     string title = new Text(Mod.LocalizedText.Tooltips[ModText.TT_CombatSave_Title]).ToString();
@@ -55,7 +55,7 @@ namespace IRTweaks.Modules.UI
             CombatGameState combatGameState = SharedState.Combat;
             if (combatGameState != null && !combatGameState.TurnDirector.IsMissionOver && combatGameState.TurnDirector.GameHasBegun)
             {
-                Mod.Log.Trace?.Write("SGOM:CS - in combat.");
+                Mod.Log.Trace?.Log("SGOM:CS - in combat.");
 
                 string text = Strings.T("Are you sure you want to quit?");
                 string body = Strings.T("You will lose all unsaved progress since your last manual save or autosave");
@@ -89,7 +89,7 @@ namespace IRTweaks.Modules.UI
             if (__instance.NeedsStoryMissionStartSave)
             {
                 __instance.NeedsStoryMissionStartSave = false;
-                Mod.Log.Info?.Write("[CombatGameState_TriggerAutoSaving] Skipping combat autosave.");
+                Mod.Log.Info?.Log("[CombatGameState_TriggerAutoSaving] Skipping combat autosave.");
             }
         }
     }

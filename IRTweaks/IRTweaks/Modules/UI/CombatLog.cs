@@ -68,7 +68,7 @@ namespace IRTweaks.Modules.UI
             [HarmonyPostfix]
             public static void Postfix(CombatHUD __instance, CombatGameState Combat)
             {
-                Mod.Log.Trace?.Write("CHUD:I:post - entered.");
+                Mod.Log.Trace?.Log("CHUD:I:post - entered.");
 
                 CombatLog.infoSidePanel = LazySingletonBehavior<UIManager>.Instance.GetOrCreateUIModule<CombatHUDInfoSidePanel>("", true);
                 infoSidePanel.Init();
@@ -78,7 +78,7 @@ namespace IRTweaks.Modules.UI
                 CombatLog.combatChatModule = LazySingletonBehavior<UIManager>.Instance.GetOrCreateUIModule<CombatChatModule>("", true);
                 if (CombatLog.combatChatModule == null)
                 {
-                    Mod.Log.Error?.Write("Error creating combat chat module");
+                    Mod.Log.Error?.Log("Error creating combat chat module");
                 }
                 else
                 {
@@ -89,8 +89,8 @@ namespace IRTweaks.Modules.UI
                     _views = (IViewDataSource<ChatListViewItem>)typeof(ActiveChatListView).BaseType.GetField("_views", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(_activeChatList);
                 }
 
-                Mod.Log.Info?.Write($"CombatChatModule pos: {CombatLog.combatChatModule.gameObject.transform.position}");
-                Mod.Log.Info?.Write($"RetreatEscMenu pos: {__instance.RetreatEscMenu.gameObject.transform.position}");
+                Mod.Log.Info?.Log($"CombatChatModule pos: {CombatLog.combatChatModule.gameObject.transform.position}");
+                Mod.Log.Info?.Log($"RetreatEscMenu pos: {__instance.RetreatEscMenu.gameObject.transform.position}");
 
                 Vector3 newPos = CombatLog.combatChatModule.gameObject.transform.position;
                 newPos.x = __instance.RetreatEscMenu.gameObject.transform.position.x * 1.25f;
@@ -98,11 +98,11 @@ namespace IRTweaks.Modules.UI
                 //newPos.z = __instance.WeaponPanel.gameObject.transform.position.z;
 
                 CombatLog.combatChatModule.gameObject.transform.position = newPos;
-                Mod.Log.Info?.Write($"new CombatChatModule pos: {newPos}");
+                Mod.Log.Info?.Log($"new CombatChatModule pos: {newPos}");
 
                 // Move the chat button into the menu
                 Transform chatBtnT = CombatLog.combatChatModule.gameObject.transform.Find("Representation/chat_panel/uixPrf_chatButton");
-                Mod.Log.Info?.Write($"ChatButton base  pos: {newPos}");
+                Mod.Log.Info?.Log($"ChatButton base  pos: {newPos}");
                 if (chatBtnT != null)
                 {
                     if (__instance.Combat.BattleTechGame.Simulation == null)
@@ -115,11 +115,11 @@ namespace IRTweaks.Modules.UI
                     }
                     newPos.y += 80f;
                     chatBtnT.position = newPos;
-                    Mod.Log.Info?.Write($"ChatButton new  pos: {newPos}");
+                    Mod.Log.Info?.Log($"ChatButton new  pos: {newPos}");
                 }
                 else
                 {
-                    Mod.Log.Info?.Write("Could not find chatButton to change position!");
+                    Mod.Log.Info?.Log("Could not find chatButton to change position!");
                 }
 
                 combat = Combat;
@@ -135,7 +135,7 @@ namespace IRTweaks.Modules.UI
             [HarmonyPostfix]
             public static void Postfix()
             {
-                Mod.Log.Info?.Write("Combat game destroyed, cleaning up");
+                Mod.Log.Info?.Log("Combat game destroyed, cleaning up");
                 combat = null;
                 messageCenter = null;
                 _activeChatList = null;
@@ -188,7 +188,7 @@ namespace IRTweaks.Modules.UI
                 }
                 else
                 {
-                    Mod.Log.Info?.Write("Could not find send button to disable!");
+                    Mod.Log.Info?.Log("Could not find send button to disable!");
                 }
 
                 // Set the scroll spacing to 0
@@ -200,7 +200,7 @@ namespace IRTweaks.Modules.UI
                 }
                 else
                 {
-                    Mod.Log.Info?.Write("Could not find scrollList to change spacing!");
+                    Mod.Log.Info?.Log("Could not find scrollList to change spacing!");
                 }
 
                 // Resize the image background
@@ -209,7 +209,7 @@ namespace IRTweaks.Modules.UI
                 {
                     RectTransform imageBackgroundRT = imageBackgroundT.gameObject.GetComponent<RectTransform>();
                     Rect ibRect = imageBackgroundRT.rect;
-                    Mod.Log.Info?.Write($"Background image size: {ibRect.height}h x {ibRect.width}");
+                    Mod.Log.Info?.Log($"Background image size: {ibRect.height}h x {ibRect.width}");
                     Vector3 newPos = imageBackgroundRT.position;
                     newPos.y += 20f;
                     imageBackgroundRT.position = newPos;
@@ -218,7 +218,7 @@ namespace IRTweaks.Modules.UI
                 }
                 else
                 {
-                    Mod.Log.Info?.Write("Could not find imageBackground to change size!");
+                    Mod.Log.Info?.Log("Could not find imageBackground to change size!");
                 }
             }
         }
@@ -249,7 +249,7 @@ namespace IRTweaks.Modules.UI
             {
                 if (!__runOriginal) return;
 
-                //Mod.Log.Info?.Write(" -- CCM:Update:pre invoked");
+                //Mod.Log.Info?.Log(" -- CCM:Update:pre invoked");
                 // Invoke base.Update()
                 CombatChatModule_UIModule_Update.Invoke(__instance);
 
@@ -262,7 +262,7 @@ namespace IRTweaks.Modules.UI
                 }
                 else
                 {
-                    Mod.Log.Info?.Write("Could not find chat button");
+                    Mod.Log.Info?.Log("Could not find chat button");
                 }
 
                 __runOriginal = false;
@@ -318,7 +318,7 @@ namespace IRTweaks.Modules.UI
                     bool hadKey = __instance.messageTable.TryGetValue(GUID, out list);
                     if (hadKey)
                     {
-                        Mod.Log.Info?.Write($"MCMT subscription list is size: {list.Count}");
+                        Mod.Log.Info?.Log($"MCMT subscription list is size: {list.Count}");
                     }
                 }
             }
@@ -351,7 +351,7 @@ namespace IRTweaks.Modules.UI
                 MethodInfo onFloatieMI = AccessTools.Method(typeof(CombatHUDActorInfo), "OnFloatie", new Type[] { typeof(MessageCenterMessage) }, null);
                 Delegate onFloatieDelegate = onFloatieMI.CreateDelegate(typeof(ReceiveMessageCenterMessage), __instance);
 
-                Mod.Log.Info?.Write("Unsubscribing from CombatHUDActorInfo:OnFloatie messages.");
+                Mod.Log.Info?.Log("Unsubscribing from CombatHUDActorInfo:OnFloatie messages.");
                 __instance.Combat.MessageCenter.RemoveSubscriber(MessageCenterMessageType.FloatieMessage, (ReceiveMessageCenterMessage)onFloatieDelegate);
             }
         }
@@ -407,7 +407,7 @@ namespace IRTweaks.Modules.UI
                 string sender = GetLogSenderString(target);
                 if (sender.StartsWith("DEPLOY - Deploy")) return;
                 string senderWithColor = $"&lt;{senderColor}&gt;{sender}&lt;/color&gt;";
-                Mod.Log.Debug?.Write($"ChatMessage senderWithColor: '{senderWithColor}'");
+                Mod.Log.Debug?.Log($"ChatMessage senderWithColor: '{senderWithColor}'");
 
                 string logMessage = floatieMessage.text.ToString();
                 switch (floatieMessage.nature)
@@ -424,7 +424,7 @@ namespace IRTweaks.Modules.UI
 
 
                 ChatMessage chatMessage = new ChatMessage(senderWithColor, logMessage, false);
-                Mod.Log.Debug?.Write($"Chat message is: '{chatMessage.Message}'");
+                Mod.Log.Debug?.Log($"Chat message is: '{chatMessage.Message}'");
                 try
                 {
                     int i = clog_count++;
@@ -449,14 +449,14 @@ namespace IRTweaks.Modules.UI
                 }
                 catch (Exception e)
                 {
-                    Mod.Log.Error?.Write($"Failed to send a message:{e.Message}");
-                    Mod.Log.Error?.Write($"{e.StackTrace}");
+                    Mod.Log.Error?.Log($"Failed to send a message:{e.Message}");
+                    Mod.Log.Error?.Log($"{e.StackTrace}");
                 }
             }
             catch (Exception e)
             {
-                Mod.Log.Error?.Write($"Failed to send floatieMessage: {floatieMessage}");
-                Mod.Log.Error?.Write(e);
+                Mod.Log.Error?.Log($"Failed to send floatieMessage: {floatieMessage}");
+                Mod.Log.Error?.Log(e);
             }
         }
 
@@ -466,13 +466,13 @@ namespace IRTweaks.Modules.UI
             string expandedSender = message.SenderName.Replace("&gt;", ">");
             expandedSender = expandedSender.Replace("&lt;", "<");
             string senderText = $"{expandedSender}";
-            Mod.Log.Debug?.Write($"Message senderName: '{message.SenderName}'  expandedSender: '{expandedSender}'  senderText: '{senderText}'");
+            Mod.Log.Debug?.Log($"Message senderName: '{message.SenderName}'  expandedSender: '{expandedSender}'  senderText: '{senderText}'");
 
             string messageColor = "#" + ColorUtility.ToHtmlStringRGBA(LazySingletonBehavior<UIManager>.Instance.UIColorRefs.whiteHalf);
             string expandedMessage = message.Message.Replace("&gt;", ">");
             expandedMessage = expandedMessage.Replace("&lt;", "<");
             string messageText = $"<{messageColor}>{expandedMessage}</color>";
-            Mod.Log.Debug?.Write($"Message text: '{expandedMessage}'");
+            Mod.Log.Debug?.Log($"Message text: '{expandedMessage}'");
 
             Localize.Text translatedText = new Localize.Text("<size=-3>" + senderText + " " + messageText + "</size>");
             __instance._chatMessage.text = translatedText.ToString();

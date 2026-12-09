@@ -45,7 +45,7 @@ namespace IRTweaks.Modules.Misc
 
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write($"SimGameState_Rehydrate_Allies: spamming save contents:");
+                Mod.Log.Trace?.Log($"SimGameState_Rehydrate_Allies: spamming save contents:");
 
                 SimGameSave save = gameInstanceSave.SimGameSave;
                 SerializableReferenceContainer globalReferences = gameInstanceSave.GlobalReferences;
@@ -53,11 +53,11 @@ namespace IRTweaks.Modules.Misc
                 save.SimGameContext.Rehydrate(__instance, save, globalReferences);
                 foreach (var saveAlly in save.AlliedFactions)
                 {
-                    Mod.Log.Trace?.Write($"SimGameState_Rehydrate_Allies: {saveAlly} present in SAVE AlliedFactions");
+                    Mod.Log.Trace?.Log($"SimGameState_Rehydrate_Allies: {saveAlly} present in SAVE AlliedFactions");
                 }
                 foreach (var saveCareerEndAlly in save.CareerModeEndAlliedFactions)
                 {
-                    Mod.Log.Trace?.Write($"SimGameState_Rehydrate_Allies: {saveCareerEndAlly} present in SAVE CareerModeEndAlliedFactions");
+                    Mod.Log.Trace?.Log($"SimGameState_Rehydrate_Allies: {saveCareerEndAlly} present in SAVE CareerModeEndAlliedFactions");
                 }
             }
 
@@ -69,17 +69,17 @@ namespace IRTweaks.Modules.Misc
                     var alliedFaction = __instance.AlliedFactions[index];
                     var alliedFactionTag = $"ALLIED_FACTION_{alliedFaction}";
 
-                    Mod.Log.Trace?.Write($"SimGameState_Rehydrate_Allies: {alliedFaction} present in AlliedFactions");
+                    Mod.Log.Trace?.Log($"SimGameState_Rehydrate_Allies: {alliedFaction} present in AlliedFactions");
                     if (!__instance.CompanyTags.Contains(alliedFactionTag))
                     {
                         toRemove.Add(alliedFaction);
-                        Mod.Log.Info?.Write($"SimGameState_Rehydrate_Allies: {alliedFaction} present in AlliedFactions but not Company Tags. probably from career end");
+                        Mod.Log.Info?.Log($"SimGameState_Rehydrate_Allies: {alliedFaction} present in AlliedFactions but not Company Tags. probably from career end");
                     }
                 }
 
                 foreach (var careerEndAlly in __instance.CareerModeEndAlliedFactions)
                 {
-                    Mod.Log.Trace?.Write($"SimGameState_Rehydrate_Allies: {careerEndAlly} present in CareerModeEndAlliedFactions");
+                    Mod.Log.Trace?.Log($"SimGameState_Rehydrate_Allies: {careerEndAlly} present in CareerModeEndAlliedFactions");
                 }
 
                 foreach (var removeAlly in toRemove)
@@ -88,7 +88,7 @@ namespace IRTweaks.Modules.Misc
                     if (factionByName != null)
                     {
                         __instance.RemoveAllyFaction(factionByName);
-                        Mod.Log.Info?.Write($"SimGameState_Rehydrate_Allies: Processed removal of {removeAlly} due to missing Company Tags");
+                        Mod.Log.Info?.Log($"SimGameState_Rehydrate_Allies: Processed removal of {removeAlly} due to missing Company Tags");
                     }
                 }
             }

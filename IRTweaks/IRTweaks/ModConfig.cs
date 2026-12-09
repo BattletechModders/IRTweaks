@@ -1,8 +1,22 @@
-﻿using System.Collections.Generic;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace IRTweaks
 {
+
+    // TODO: Move these into custom types, their configuration is quite complex
+    public class BraceEffectOpts
+    {
+        public string ID = "";
+        public string Name = "";
+        public string Description = "";
+
+        [JsonIgnore]
+        public List<EffectData> effects = [];
+        public List<JObject> effectDataJO = [];
+    }
 
     public class AbilityOpts
     {
@@ -10,7 +24,7 @@ namespace IRTweaks
         public string JuggernautId = "AbilityDefGu8";
         public string MultiTargetId = "AbilityDefG5";
 
-        public BraceEffects BraceEffectConfig = new BraceEffects();
+        public BraceEffectOpts BraceEffectConfig = new();
     }
 
     public class StoreOpts
@@ -28,7 +42,7 @@ namespace IRTweaks
 
     public class MiscOpts
     {
-        public DifficultyUIScalingOpts DifficultyUIScaling = new DifficultyUIScalingOpts();
+        public DifficultyUIScalingOpts DifficultyUIScaling = new();
         public class DifficultyUIScalingOpts
         {
             public float StartOnlyScalar = 40f;
@@ -36,19 +50,19 @@ namespace IRTweaks
             public float RegularPositionY = 40f;
         }
 
-        public MechLabRefitReqOpts MechLabRefitReqs = new MechLabRefitReqOpts();
+        public MechLabRefitReqOpts MechLabRefitReqs = new();
         public class MechLabRefitReqOpts
         {
-            public Dictionary<string, string> MechLabRefitReqs = new Dictionary<string, string>();
+            public Dictionary<string, string> MechLabRefitReqs = [];
         }
     }
 
     public class CombatOpts
     {
         public int PilotAttributesMax = 13;
-        public List<string> DisableCTMaxInjureTags = new List<string>();
+        public List<string> DisableCTMaxInjureTags = [];
         public string TorsoMountStatName = "";
-        public CalledShotOpts CalledShot = new CalledShotOpts();
+        public CalledShotOpts CalledShot = new();
         public class CalledShotOpts
         {
             public bool DisableAllLocations = true;
@@ -56,35 +70,35 @@ namespace IRTweaks
             public bool EnableTacticsModifier = true;
 
             public int BaseModifier = 6;
-            public Dictionary<string, int> PilotTags = new Dictionary<string, int>();
+            public Dictionary<string, int> PilotTags = [];
         }
 
-        public TTProneToHitOpts ToHitProneMods = new TTProneToHitOpts();
+        public TTProneToHitOpts ToHitProneMods = new();
         public class TTProneToHitOpts
         {
-            public List<float> ProneToHitBrackets = new List<float>();
-            public List<float> ProneToHitMods = new List<float>();
+            public List<float> ProneToHitBrackets = [];
+            public List<float> ProneToHitMods = [];
         }
 
-        public ToHitStatModOpts ToHitStatMods = new ToHitStatModOpts();
+        public ToHitStatModOpts ToHitStatMods = new();
         public class ToHitStatModOpts
         {
-            public List<ToHitMod> WeaponToHitMods = new List<ToHitMod>();
-            public List<ToHitMod> ActorToHitMods = new List<ToHitMod>();
+            public List<ToHitMod> WeaponToHitMods = [];
+            public List<ToHitMod> ActorToHitMods = [];
         }
 
-        public DamageModsBySkillOpts DamageModsBySkill = new DamageModsBySkillOpts();
+        public DamageModsBySkillOpts DamageModsBySkill = new();
 
         public class DamageModsBySkillOpts
         {
             public bool DisplayFloatiesOnTrigger = false;
-            public List<StabilityMod> StabilityMods = new List<StabilityMod>();
-            public List<HeatMod> HeatMods = new List<HeatMod>();
-            public List<APDmgMod> APDmgMods = new List<APDmgMod>();
-            public List<StdDmgMod> StdDmgMods = new List<StdDmgMod>();
+            public List<StabilityMod> StabilityMods = [];
+            public List<HeatMod> HeatMods = [];
+            public List<APDmgMod> APDmgMods = [];
+            public List<StdDmgMod> StdDmgMods = [];
         }
 
-        public FlexibleSensorLockOptions FlexibleSensorLock = new FlexibleSensorLockOptions();
+        public FlexibleSensorLockOptions FlexibleSensorLock = new();
         public class FlexibleSensorLockOptions
         {
             public bool FreeActionWithAbility = false;
@@ -93,17 +107,17 @@ namespace IRTweaks
             public bool AlsoAppliesToActiveProbe = false;
         }
 
-        public ObstructionTweakOpts ObstructionTweaks = new ObstructionTweakOpts();
+        public ObstructionTweakOpts ObstructionTweaks = new();
         public class ObstructionTweakOpts
         {
-            public List<ArmorLocation> DRMechLocs = new List<ArmorLocation>();
-            public List<VehicleChassisLocations> DRVehicleLocs = new List<VehicleChassisLocations>();
-            public List<string> QuadTags = new List<string>();
-            public Dictionary<string, float> ObstructionDRByTags = new Dictionary<string, float>();
+            public List<ArmorLocation> DRMechLocs = [];
+            public List<VehicleChassisLocations> DRVehicleLocs = [];
+            public List<string> QuadTags = [];
+            public Dictionary<string, float> ObstructionDRByTags = [];
 
         }
 
-        public OnWeaponFireSpecialEffectOpts OnWeaponFireOpts = new OnWeaponFireSpecialEffectOpts();
+        public OnWeaponFireSpecialEffectOpts OnWeaponFireOpts = new();
         public class OnWeaponFireSpecialEffectOpts
         {
             public string SelfKnockdownCheckStatName = ""; // stat NAME will be this", should be float, and is base chance of resisting self-knockdown
@@ -123,7 +137,7 @@ namespace IRTweaks
             public string IgnoreSelfInstabilityTag = "";
         }
 
-        public OnWeaponHitSpecialEffectOpts OnWeaponHitOpts = new OnWeaponHitSpecialEffectOpts();
+        public OnWeaponHitSpecialEffectOpts OnWeaponHitOpts = new();
         public class OnWeaponHitSpecialEffectOpts
         {
             public string ForceShutdownOnHitStat = ""; // stat NAME will be this", should be float, and is base chance of resisting self-knockdown
@@ -131,7 +145,7 @@ namespace IRTweaks
             public string IgnoreShutdownTag = "";
         }
 
-        public PainToleranceOpts PainTolerance = new PainToleranceOpts();
+        public PainToleranceOpts PainTolerance = new();
         public class PainToleranceOpts
         {
             public float ResistPerGuts = 10.0f;
@@ -150,11 +164,17 @@ namespace IRTweaks
 
         }
 
-        public ScaledStructureOpts ScaledStructure = new ScaledStructureOpts();
+        public ScaledStructureOpts ScaledStructure = new();
         public class ScaledStructureOpts
         {
-            public Dictionary<string, StructureScale> ContractScaling = new Dictionary<string, StructureScale>();
-            public Dictionary<int, StructureScale> DifficultyScaling = new Dictionary<int, StructureScale>()
+            public StructureScale DefaultScale = new() { Mod = 0, Multi = 1f };
+            public Dictionary<string, StructureScale> ContractScaling = [];
+            public bool UseStoryScale = false;
+            public StructureScale StoryScale = new() { Mod = 0, Multi = 1f };
+
+            public int MinDifficulty = 1;
+            public int MaxDifficulty = 10;
+            public Dictionary<int, StructureScale> DifficultyScaling = new()
             {
                 {  1, new StructureScale() { Mod = 0, Multi = 1f } },
                 {  2, new StructureScale() { Mod = 0, Multi = 1.25f } },
@@ -167,13 +187,6 @@ namespace IRTweaks
                 {  9, new StructureScale() { Mod = 0, Multi = 4.5f } },
                 { 10, new StructureScale() { Mod = 0, Multi = 5f } }
             };
-
-            public StructureScale DefaultScale = new StructureScale() { Mod = 0, Multi = 1f };
-            public StructureScale StoryScale = new StructureScale() { Mod = 0, Multi = 1f };
-            public bool UseStoryScale = false;
-
-            public int MinDifficulty = 1;
-            public int MaxDifficulty = 10;
         }
 
         public class StructureScale
@@ -182,7 +195,7 @@ namespace IRTweaks
             public float Multi = 1f;
         }
 
-        public SpawnProtectionOpts SpawnProtection = new SpawnProtectionOpts();
+        public SpawnProtectionOpts SpawnProtection = new();
         public class SpawnProtectionOpts
         {
             public bool ApplyGuard = true;
@@ -196,7 +209,7 @@ namespace IRTweaks
             public bool ApplyToReinforcements = false;
         }
 
-        public TurretArmorAndStructureOpts TurretArmorAndStructure = new TurretArmorAndStructureOpts();
+        public TurretArmorAndStructureOpts TurretArmorAndStructure = new();
 
         public class TurretArmorAndStructureOpts
         {
@@ -270,131 +283,124 @@ namespace IRTweaks
 
     public class ModConfig
     {
+        public FixesFlags Fixes = new();
 
-        // If true, many logs will be printed
-        public bool Debug = false;
-        // If true, all logs will be printed
-        public bool Trace = false;
-
-        public FixesFlags Fixes = new FixesFlags();
-
-        public AbilityOpts Abilities = new AbilityOpts();
-        public CheatOpts CheatDetection = new CheatOpts();
-        public MiscOpts Misc = new MiscOpts();
-        public CombatOpts Combat = new CombatOpts();
-        public StoreOpts Store = new StoreOpts();
+        public AbilityOpts Abilities = new();
+        public CheatOpts CheatDetection = new();
+        public MiscOpts Misc = new();
+        public CombatOpts Combat = new();
+        public StoreOpts Store = new();
 
         public void LogConfig()
         {
-            Mod.Log.Info?.Write("=== MOD CONFIG BEGIN ===");
-            Mod.Log.Info?.Write($"  DEBUG: {this.Debug} Trace: {this.Trace}");
+            Mod.Log.Info?.Log("=== MOD CONFIG BEGIN ===");
 
-            Mod.Log.Info?.Write("  -- Fixes --");
-            Mod.Log.Info?.Write($"  AbilityResourceFix:                 {this.Fixes.AbilityResourceFix}");
-            Mod.Log.Info?.Write($"  AlternateMechNamingStyle:           {this.Fixes.AlternateMechNamingStyle}");
-            Mod.Log.Info?.Write($"  BuildingDamageColorChange:          {this.Fixes.BuildingDamageColorChange}");
-            Mod.Log.Info?.Write($"  BraceOnMeleeWithJuggernaut:         {this.Fixes.BraceOnMeleeWithJuggernaut}");
-            Mod.Log.Info?.Write($"  BreachingShotIgnoresAllDR:          {this.Fixes.BreachingShotIgnoresAllDR}");
-            Mod.Log.Info?.Write($"  BulkPurchasing:                     {this.Fixes.BulkPurchasing}");
-            Mod.Log.Info?.Write($"  BulkScrapping:                      {this.Fixes.BulkScrapping}");
-            Mod.Log.Info?.Write($"  CalledShotTweaks:                   {this.Fixes.CalledShotTweaks}");
-            Mod.Log.Info?.Write($"  CombatLog:                          {this.Fixes.CombatLog}");
-            Mod.Log.Info?.Write($"  DifficultyModsFromStats:            {this.Fixes.DifficultyModsFromStats}");
-            Mod.Log.Info?.Write($"  DisableCampaign:                    {this.Fixes.DisableCampaign}");
-            Mod.Log.Info?.Write($"  DisableDebug:                       {this.Fixes.DisableDebug}");
-            Mod.Log.Info?.Write($"  DisableCombatRestarts:              {this.Fixes.DisableCombatRestarts}");
-            Mod.Log.Info?.Write($"  DisableCombatSaves:                 {this.Fixes.DisableCombatSaves}");
-            Mod.Log.Info?.Write($"  DisableMPHashCalculation:           {this.Fixes.DisableMPHashCalculation}");
-            Mod.Log.Info?.Write($"  DisableFiringStat:                  {this.Fixes.DisableFiringStat}");
-            Mod.Log.Info?.Write($"  DisableLowFundsNotification:        {this.Fixes.DisableLowFundsNotification}");
-            Mod.Log.Info?.Write($"  ExplodingBuildingFix:               {this.Fixes.ExplodingBuildingFix}");
-            Mod.Log.Info?.Write($"  EventRequirementsScopeFix:          {this.Fixes.EventRequirementsScopeFix}");
-            Mod.Log.Info?.Write($"  ExtendedStats:                      {this.Fixes.ExtendedStats}");
-            Mod.Log.Info?.Write($"  FactionReputationFixes:             {this.Fixes.FactionReputationFixes}");
-            Mod.Log.Info?.Write($"  FlexibleSensorLock:                 {this.Fixes.FlexibleSensorLock}");
-            Mod.Log.Info?.Write($"  MaxArmorMaxesArmor:                 {this.Fixes.MaxArmorMaxesArmor}");
-            Mod.Log.Info?.Write($"  MechbayLayout:                      {this.Fixes.MechbayLayout}");
-            Mod.Log.Info?.Write($"  MechbayLayoutDisableStore:          {this.Fixes.MechbayLayoutDisableStore}");
-            Mod.Log.Info?.Write($"  OnWeaponFireFix:                    {this.Fixes.OnWeaponFireFix}");
-            Mod.Log.Info?.Write($"  PainTolerance:                      {this.Fixes.PainTolerance}");
-            Mod.Log.Info?.Write($"  PathfinderTeamFix:                  {this.Fixes.PathfinderTeamFix}");
-            Mod.Log.Info?.Write($"  RandomStartByDifficulty:            {this.Fixes.RandomStartByDifficulty}");
-            Mod.Log.Info?.Write($"  ReduceSaveCompression:              {this.Fixes.ReduceSaveCompression}");
-            Mod.Log.Info?.Write($"  ScaleObjectiveBuildingStructure:    {this.Fixes.ScaleObjectiveBuildingStructure}");
-            Mod.Log.Info?.Write($"  ShowAllArgoUpgrades:                {this.Fixes.ShowAllArgoUpgrades}");
-            Mod.Log.Info?.Write($"  SkipDeleteSavePopup:                {this.Fixes.SkipDeleteSavePopup}");
-            Mod.Log.Info?.Write($"  SkirmishAlwaysUnlimited:            {this.Fixes.SkirmishAlwaysUnlimited}");
-            Mod.Log.Info?.Write($"  SkirmishReset:                      {this.Fixes.SkirmishReset}");
-            Mod.Log.Info?.Write($"  SimGameDifficultyLabelsReplacer:    {this.Fixes.SimGameDifficultyLabelsReplacer}");
-            Mod.Log.Info?.Write($"  SpawnProtection:                    {this.Fixes.SpawnProtection}");
-            Mod.Log.Info?.Write($"  StreamlinedMainMenu:                {this.Fixes.StreamlinedMainMenu}");
-            Mod.Log.Info?.Write($"  TurnDirectorStartFirstRoundFix:     {this.Fixes.TurnDirectorStartFirstRoundFix}");
-            Mod.Log.Info?.Write($"  TgtComputerTonnageDisplay:          {this.Fixes.TgtComputerTonnageDisplay}");
-            Mod.Log.Info?.Write($"  UrbanExplosionsFix:                 {this.Fixes.UrbanExplosionsFix}");
-            Mod.Log.Info?.Write($"  WeaponTooltips:                     {this.Fixes.WeaponTooltip}");
-            Mod.Log.Info?.Write($"  DamageReductionInCombatHud:         {this.Fixes.DamageReductionInCombatHud}");
-            Mod.Log.Info?.Write($"  DeathChanceStat:                    {this.Fixes.DeathChanceStat}");
+            Mod.Log.Info?.Log("  -- Fixes --");
+            Mod.Log.Info?.Log($"  AbilityResourceFix:                 {this.Fixes.AbilityResourceFix}");
+            Mod.Log.Info?.Log($"  AlternateMechNamingStyle:           {this.Fixes.AlternateMechNamingStyle}");
+            Mod.Log.Info?.Log($"  BuildingDamageColorChange:          {this.Fixes.BuildingDamageColorChange}");
+            Mod.Log.Info?.Log($"  BraceOnMeleeWithJuggernaut:         {this.Fixes.BraceOnMeleeWithJuggernaut}");
+            Mod.Log.Info?.Log($"  BreachingShotIgnoresAllDR:          {this.Fixes.BreachingShotIgnoresAllDR}");
+            Mod.Log.Info?.Log($"  BulkPurchasing:                     {this.Fixes.BulkPurchasing}");
+            Mod.Log.Info?.Log($"  BulkScrapping:                      {this.Fixes.BulkScrapping}");
+            Mod.Log.Info?.Log($"  CalledShotTweaks:                   {this.Fixes.CalledShotTweaks}");
+            Mod.Log.Info?.Log($"  CombatLog:                          {this.Fixes.CombatLog}");
+            Mod.Log.Info?.Log($"  DifficultyModsFromStats:            {this.Fixes.DifficultyModsFromStats}");
+            Mod.Log.Info?.Log($"  DisableCampaign:                    {this.Fixes.DisableCampaign}");
+            Mod.Log.Info?.Log($"  DisableDebug:                       {this.Fixes.DisableDebug}");
+            Mod.Log.Info?.Log($"  DisableCombatRestarts:              {this.Fixes.DisableCombatRestarts}");
+            Mod.Log.Info?.Log($"  DisableCombatSaves:                 {this.Fixes.DisableCombatSaves}");
+            Mod.Log.Info?.Log($"  DisableMPHashCalculation:           {this.Fixes.DisableMPHashCalculation}");
+            Mod.Log.Info?.Log($"  DisableFiringStat:                  {this.Fixes.DisableFiringStat}");
+            Mod.Log.Info?.Log($"  DisableLowFundsNotification:        {this.Fixes.DisableLowFundsNotification}");
+            Mod.Log.Info?.Log($"  ExplodingBuildingFix:               {this.Fixes.ExplodingBuildingFix}");
+            Mod.Log.Info?.Log($"  EventRequirementsScopeFix:          {this.Fixes.EventRequirementsScopeFix}");
+            Mod.Log.Info?.Log($"  ExtendedStats:                      {this.Fixes.ExtendedStats}");
+            Mod.Log.Info?.Log($"  FactionReputationFixes:             {this.Fixes.FactionReputationFixes}");
+            Mod.Log.Info?.Log($"  FlexibleSensorLock:                 {this.Fixes.FlexibleSensorLock}");
+            Mod.Log.Info?.Log($"  MaxArmorMaxesArmor:                 {this.Fixes.MaxArmorMaxesArmor}");
+            Mod.Log.Info?.Log($"  MechbayLayout:                      {this.Fixes.MechbayLayout}");
+            Mod.Log.Info?.Log($"  MechbayLayoutDisableStore:          {this.Fixes.MechbayLayoutDisableStore}");
+            Mod.Log.Info?.Log($"  OnWeaponFireFix:                    {this.Fixes.OnWeaponFireFix}");
+            Mod.Log.Info?.Log($"  PainTolerance:                      {this.Fixes.PainTolerance}");
+            Mod.Log.Info?.Log($"  PathfinderTeamFix:                  {this.Fixes.PathfinderTeamFix}");
+            Mod.Log.Info?.Log($"  RandomStartByDifficulty:            {this.Fixes.RandomStartByDifficulty}");
+            Mod.Log.Info?.Log($"  ReduceSaveCompression:              {this.Fixes.ReduceSaveCompression}");
+            Mod.Log.Info?.Log($"  ScaleObjectiveBuildingStructure:    {this.Fixes.ScaleObjectiveBuildingStructure}");
+            Mod.Log.Info?.Log($"  ShowAllArgoUpgrades:                {this.Fixes.ShowAllArgoUpgrades}");
+            Mod.Log.Info?.Log($"  SkipDeleteSavePopup:                {this.Fixes.SkipDeleteSavePopup}");
+            Mod.Log.Info?.Log($"  SkirmishAlwaysUnlimited:            {this.Fixes.SkirmishAlwaysUnlimited}");
+            Mod.Log.Info?.Log($"  SkirmishReset:                      {this.Fixes.SkirmishReset}");
+            Mod.Log.Info?.Log($"  SimGameDifficultyLabelsReplacer:    {this.Fixes.SimGameDifficultyLabelsReplacer}");
+            Mod.Log.Info?.Log($"  SpawnProtection:                    {this.Fixes.SpawnProtection}");
+            Mod.Log.Info?.Log($"  StreamlinedMainMenu:                {this.Fixes.StreamlinedMainMenu}");
+            Mod.Log.Info?.Log($"  TurnDirectorStartFirstRoundFix:     {this.Fixes.TurnDirectorStartFirstRoundFix}");
+            Mod.Log.Info?.Log($"  TgtComputerTonnageDisplay:          {this.Fixes.TgtComputerTonnageDisplay}");
+            Mod.Log.Info?.Log($"  UrbanExplosionsFix:                 {this.Fixes.UrbanExplosionsFix}");
+            Mod.Log.Info?.Log($"  WeaponTooltips:                     {this.Fixes.WeaponTooltip}");
+            Mod.Log.Info?.Log($"  DamageReductionInCombatHud:         {this.Fixes.DamageReductionInCombatHud}");
+            Mod.Log.Info?.Log($"  DeathChanceStat:                    {this.Fixes.DeathChanceStat}");
 
-            Mod.Log.Info?.Write($"  DisableCTMaxInjureTags:                     {this.Combat.DisableCTMaxInjureTags}");
-            Mod.Log.Info?.Write($"  TorsoMountStatName:                     {this.Combat.TorsoMountStatName}");
-            Mod.Log.Info?.Write("  -- Called Shot --");
-            Mod.Log.Info?.Write($"   Disable => AllLocations: {Combat.CalledShot.DisableAllLocations}  Headshots: {Combat.CalledShot.DisableHeadshots}");
-            Mod.Log.Info?.Write($"   Enable => ComplexTacticsModifier: {Combat.CalledShot.EnableTacticsModifier}");
-            Mod.Log.Info?.Write($"   BaseModifier:{Combat.CalledShot.BaseModifier}");
+            Mod.Log.Info?.Log($"  DisableCTMaxInjureTags:                     {this.Combat.DisableCTMaxInjureTags}");
+            Mod.Log.Info?.Log($"  TorsoMountStatName:                     {this.Combat.TorsoMountStatName}");
+            Mod.Log.Info?.Log("  -- Called Shot --");
+            Mod.Log.Info?.Log($"   Disable => AllLocations: {Combat.CalledShot.DisableAllLocations}  Headshots: {Combat.CalledShot.DisableHeadshots}");
+            Mod.Log.Info?.Log($"   Enable => ComplexTacticsModifier: {Combat.CalledShot.EnableTacticsModifier}");
+            Mod.Log.Info?.Log($"   BaseModifier:{Combat.CalledShot.BaseModifier}");
             foreach (KeyValuePair<string, int> kvp in Combat.CalledShot.PilotTags)
             {
-                Mod.Log.Info?.Write($"   CalledShotPilotModifier - tag:{kvp.Key} modifier:{kvp.Value}");
+                Mod.Log.Info?.Log($"   CalledShotPilotModifier - tag:{kvp.Key} modifier:{kvp.Value}");
             }
-            Mod.Log.Info?.Write($"   CalledShotDefaultMod:{Combat.CalledShot.BaseModifier}");
+            Mod.Log.Info?.Log($"   CalledShotDefaultMod:{Combat.CalledShot.BaseModifier}");
 
-            Mod.Log.Info?.Write("  -- Spawn Protection --");
-            Mod.Log.Info?.Write($"   ApplyGuard:{Combat.SpawnProtection.ApplyGuard}  EvasionPips:{Combat.SpawnProtection.EvasionPips}");
-            Mod.Log.Info?.Write($"   ApplyToEnemies:{Combat.SpawnProtection.ApplyToEnemies}  ApplyToAllies:{Combat.SpawnProtection.ApplyToAllies}  ApplyToNeutrals:{Combat.SpawnProtection.ApplyToNeutrals}  ");
-            Mod.Log.Info?.Write($"   ApplyToReinforcements:{Combat.SpawnProtection.ApplyToReinforcements}");
+            Mod.Log.Info?.Log("  -- Spawn Protection --");
+            Mod.Log.Info?.Log($"   ApplyGuard:{Combat.SpawnProtection.ApplyGuard}  EvasionPips:{Combat.SpawnProtection.EvasionPips}");
+            Mod.Log.Info?.Log($"   ApplyToEnemies:{Combat.SpawnProtection.ApplyToEnemies}  ApplyToAllies:{Combat.SpawnProtection.ApplyToAllies}  ApplyToNeutrals:{Combat.SpawnProtection.ApplyToNeutrals}  ");
+            Mod.Log.Info?.Log($"   ApplyToReinforcements:{Combat.SpawnProtection.ApplyToReinforcements}");
 
-            Mod.Log.Info?.Write("  -- Cheat Detection --");
-            Mod.Log.Info?.Write($"   CheatDetection:{CheatDetection.CheatDetection}");
-            Mod.Log.Info?.Write($"   CheatDetectionNotify:{CheatDetection.CheatDetectionNotify}");
-            Mod.Log.Info?.Write($"   CheatDetectionStat:{CheatDetection.CheatDetectionStat}");
+            Mod.Log.Info?.Log("  -- Cheat Detection --");
+            Mod.Log.Info?.Log($"   CheatDetection:{CheatDetection.CheatDetection}");
+            Mod.Log.Info?.Log($"   CheatDetectionNotify:{CheatDetection.CheatDetectionNotify}");
+            Mod.Log.Info?.Log($"   CheatDetectionStat:{CheatDetection.CheatDetectionStat}");
 
-            Mod.Log.Info?.Write("  -- ObstructionTweaks --");
-            Mod.Log.Info?.Write($"   DRMechLocs:{Combat.ObstructionTweaks.DRMechLocs}");
-            Mod.Log.Info?.Write($"   DRVehicleLocs:{Combat.ObstructionTweaks.DRVehicleLocs}");
-            Mod.Log.Info?.Write($"   QuadTags:{Combat.ObstructionTweaks.QuadTags}");
-            Mod.Log.Info?.Write($"   ObstructionDRByTags:{Combat.ObstructionTweaks.ObstructionDRByTags}");
+            Mod.Log.Info?.Log("  -- ObstructionTweaks --");
+            Mod.Log.Info?.Log($"   DRMechLocs:{Combat.ObstructionTweaks.DRMechLocs}");
+            Mod.Log.Info?.Log($"   DRVehicleLocs:{Combat.ObstructionTweaks.DRVehicleLocs}");
+            Mod.Log.Info?.Log($"   QuadTags:{Combat.ObstructionTweaks.QuadTags}");
+            Mod.Log.Info?.Log($"   ObstructionDRByTags:{Combat.ObstructionTweaks.ObstructionDRByTags}");
 
-            Mod.Log.Info?.Write("  -- Store --");
-            Mod.Log.Info?.Write($"   QuantityOnShift:{Store.QuantityOnShift}  QuantityOnControl:{Store.QuantityOnControl}");
+            Mod.Log.Info?.Log("  -- Store --");
+            Mod.Log.Info?.Log($"   QuantityOnShift:{Store.QuantityOnShift}  QuantityOnControl:{Store.QuantityOnControl}");
 
-            Mod.Log.Info?.Write("  -- Flexible Sensor Lock Options --");
-            Mod.Log.Info?.Write($"   FreeActionWithAbility:{this.Combat.FlexibleSensorLock.FreeActionWithAbility}  AbilityId:{this.Abilities.FlexibleSensorLockId}");
+            Mod.Log.Info?.Log("  -- Flexible Sensor Lock Options --");
+            Mod.Log.Info?.Log($"   FreeActionWithAbility:{this.Combat.FlexibleSensorLock.FreeActionWithAbility}  AbilityId:{this.Abilities.FlexibleSensorLockId}");
 
-            Mod.Log.Info?.Write("=== MOD CONFIG END ===");
+            Mod.Log.Info?.Log("=== MOD CONFIG END ===");
         }
 
         public void Init()
         {
 
-            Mod.Log.Info?.Write("== Mod Config Initialization Started == ");
+            Mod.Log.Info?.Log("== Mod Config Initialization Started == ");
 
             // Iterate scaled structure, setting max and min
             if (Mod.Config.Fixes.ScaleObjectiveBuildingStructure)
             {
                 if (Combat.ScaledStructure.DifficultyScaling.Keys.Count <= 0)
-                    Mod.Log.Warn?.Write($"ScaleObjectiveBuildingStructure enabled but configuration is empty!");
+                    Mod.Log.Warning?.Log($"ScaleObjectiveBuildingStructure enabled but configuration is empty!");
 
                 if (Combat.ScaledStructure.DifficultyScaling.Keys.Count > 0)
                 {
-                    List<int> keys = Combat.ScaledStructure.DifficultyScaling.Keys.ToList<int>();
+                    List<int> keys = [.. Combat.ScaledStructure.DifficultyScaling.Keys];
                     keys.Sort();
                     Combat.ScaledStructure.MinDifficulty = keys[0];
                     Combat.ScaledStructure.MaxDifficulty = keys[keys.Count - 1];
-                    Mod.Log.Info?.Write($"ScaleObjectiveBuildingStructure has difficulties between {Combat.ScaledStructure.MinDifficulty} and {Combat.ScaledStructure.MaxDifficulty}");
+                    Mod.Log.Info?.Log($"ScaleObjectiveBuildingStructure has difficulties between {Combat.ScaledStructure.MinDifficulty} and {Combat.ScaledStructure.MaxDifficulty}");
                 }
 
             }
 
-            Mod.Log.Info?.Write("== Mod Config Initialization Complete == ");
+            Mod.Log.Info?.Log("== Mod Config Initialization Complete == ");
         }
     }
 }

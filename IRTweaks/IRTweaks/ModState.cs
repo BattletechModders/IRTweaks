@@ -46,7 +46,7 @@ namespace IRTweaks
         public static Dictionary<string, int> PilotCurrentFreeXP = new Dictionary<string, int>();
         public static Dictionary<string, int> PilotDefCurrentFreeXP = new Dictionary<string, int>();
         public static Dictionary<string, int> SimGameFunds = new Dictionary<string, int>();
-        public static BraceEffects BraceEffectsInit = new BraceEffects();
+        public static BraceEffectOpts BraceEffectsInit = new BraceEffectOpts();
 
         public static bool ShouldGetReducedDamageIgnoreDR = false;
         public static bool AttackShouldCheckForKnockDown = false;
@@ -70,15 +70,15 @@ namespace IRTweaks
 
         public static void InitializeEffects()
         {
-            BraceEffectsInit = new BraceEffects();
+            BraceEffectsInit = new BraceEffectOpts();
 
-            Mod.Log.Info?.Write($"[InitializeEffects] Initializing effects for Brace Effects");
+            Mod.Log.Info?.Log($"[InitializeEffects] Initializing effects for Brace Effects");
             foreach (var jObject in Mod.Config.Abilities.BraceEffectConfig.effectDataJO)
             {
                 var effectData = new EffectData();
                 effectData.FromJSON(jObject.ToString());
                 BraceEffectsInit.effects.Add(effectData);
-                Mod.Log.Info?.Write($"EffectData statname: {effectData?.statisticData?.statName}");
+                Mod.Log.Info?.Log($"EffectData statname: {effectData?.statisticData?.statName}");
             }
         }
 

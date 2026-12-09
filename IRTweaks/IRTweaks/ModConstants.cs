@@ -26,17 +26,6 @@ namespace IRTweaks
 
     }
 
-    public class BraceEffects
-    {
-        public string ID = "";
-        public string Name = "";
-        public string Description = "";
-
-        [JsonIgnore]
-        public List<EffectData> effects = new List<EffectData>();
-        public List<JObject> effectDataJO = new List<JObject>();
-    }
-
     public enum DmgModType
     {
         NOT_SET,
@@ -46,20 +35,12 @@ namespace IRTweaks
         Standard
     }
 
-    public class ActiveDmgMod
+    public class ActiveDmgMod(string weaponGUID, DmgModType type, float mult, Text txt)
     {
-        public string WeaponGUID;
-        public DmgModType Type;
-        public float Mult;
-        public Text Txt;
-
-        public ActiveDmgMod(string weaponGUID, DmgModType type, float mult, Text txt)
-        {
-            this.WeaponGUID = weaponGUID;
-            this.Type = type;
-            this.Mult = mult;
-            this.Txt = txt;
-        }
+        public string WeaponGUID = weaponGUID;
+        public DmgModType Type = type;
+        public float Mult = mult;
+        public Text Txt = txt;
     }
 
     public class ToHitMod

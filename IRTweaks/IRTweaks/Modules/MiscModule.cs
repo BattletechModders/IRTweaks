@@ -8,35 +8,35 @@
         {
             if (!Initialized)
             {
-                Mod.Log.Info?.Write("-- Initializing Misc Fixes --");
+                Mod.Log.Info?.Log("-- Initializing Misc Fixes --");
 
                 // Update the pilot stats to have a maximum greater than 10
                 if (Mod.Config.Fixes.RandomStartByDifficulty)
-                    Mod.Log.Info?.Write("Activating Fix: RandomStartByDifficulty");
+                    Mod.Log.Info?.Log("Activating Fix: RandomStartByDifficulty");
 
                 if (Mod.Config.Fixes.DisableCampaign)
-                    Mod.Log.Info?.Write("Activating Fix: DisableCampaign");
+                    Mod.Log.Info?.Log("Activating Fix: DisableCampaign");
 
                 if (Mod.Config.Fixes.DisableLowFundsNotification)
-                    Mod.Log.Info?.Write("Activating Fix: DisableLowFundsNotification");
+                    Mod.Log.Info?.Log("Activating Fix: DisableLowFundsNotification");
 
                 if (Mod.Config.Fixes.DisableMPHashCalculation)
-                    Mod.Log.Info?.Write("Activating Fix: DisableMPHashCalculation");
+                    Mod.Log.Info?.Log("Activating Fix: DisableMPHashCalculation");
 
                 if (Mod.Config.Fixes.MultiTargetStat)
-                    Mod.Log.Info?.Write("Activating Fix: MultiTargetStat");
+                    Mod.Log.Info?.Log("Activating Fix: MultiTargetStat");
 
                 if (Mod.Config.Fixes.ReduceSaveCompression)
-                    Mod.Log.Info?.Write("Activating fix: ReduceSaveCompression.");
+                    Mod.Log.Info?.Log("Activating fix: ReduceSaveCompression.");
 
                 if (Mod.Config.Fixes.ShowAllArgoUpgrades)
-                    Mod.Log.Info?.Write("Activating fix: ShowAllArgoUpgrades.");
+                    Mod.Log.Info?.Log("Activating fix: ShowAllArgoUpgrades.");
 
                 if (Mod.Config.Fixes.SkipDeleteSavePopup)
-                    Mod.Log.Info?.Write("Activating fix: SkipDeleteSavePopup.");
+                    Mod.Log.Info?.Log("Activating fix: SkipDeleteSavePopup.");
 
                 if (Mod.Config.Fixes.SkirmishReset)
-                    Mod.Log.Info?.Write("Activating fix: SkirmishReset.");
+                    Mod.Log.Info?.Log("Activating fix: SkirmishReset.");
             }
             Initialized = true;
         }

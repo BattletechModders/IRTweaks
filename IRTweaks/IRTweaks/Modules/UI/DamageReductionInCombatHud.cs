@@ -17,7 +17,7 @@ namespace IRTweaks.Modules.UI
             if (actor == null)
             {
                 CombatHUDActorInfo actorInfo = pips.gameObject.transform.parent.gameObject.GetComponent<CombatHUDActorInfo>();
-                Mod.Log.Debug?.Write($"DRInCH: Locating actor for {pips} from parent actorInfo: {actorInfo}");
+                Mod.Log.Debug?.Log($"DRInCH: Locating actor for {pips} from parent actorInfo: {actorInfo}");
                 if (actorInfo != null)
                 {
                     actor = actorInfo.DisplayedCombatant as AbstractActor;
@@ -34,7 +34,7 @@ namespace IRTweaks.Modules.UI
             }
             else
             {
-                Mod.Log.Debug?.Write($"DRInCH: No actor for {pips}.");
+                Mod.Log.Debug?.Log($"DRInCH: No actor for {pips}.");
             }
         }
 
@@ -48,11 +48,11 @@ namespace IRTweaks.Modules.UI
 
             if (pips == null)
             {
-                Mod.Log.Trace?.Write($"DRInCH: Looking for actor for {actor} based on unity tree.");
+                Mod.Log.Trace?.Log($"DRInCH: Looking for actor for {actor} based on unity tree.");
                 foreach (CombatHUDActorInfo actorInfo in Resources.FindObjectsOfTypeAll(typeof(CombatHUDActorInfo)) as CombatHUDActorInfo[])
                 {
                     AbstractActor thisActor = actorInfo.DisplayedCombatant as AbstractActor;
-                    Mod.Log.Trace?.Write($"DRInCH: Checking thisActor {thisActor} == actor {actor}");
+                    Mod.Log.Trace?.Log($"DRInCH: Checking thisActor {thisActor} == actor {actor}");
                     if (thisActor == actor)
                     {
                         pips = actorInfo.EvasiveDisplay;
@@ -68,7 +68,7 @@ namespace IRTweaks.Modules.UI
             }
             else
             {
-                Mod.Log.Trace?.Write($"DRInCH: No pips for actor {actor} {actor.UnitName}");
+                Mod.Log.Trace?.Log($"DRInCH: No pips for actor {actor} {actor.UnitName}");
             }
         }
 
@@ -77,7 +77,7 @@ namespace IRTweaks.Modules.UI
             CombatHUDEvasivePipsText pipsText = pips.gameObject.GetComponent<CombatHUDEvasivePipsText>();
             if (pipsText == null)
             {
-                Mod.Log.Debug?.Write($"DRInCH: No pipsText for pips {pips}, actor {actor} {actor.UnitName}");
+                Mod.Log.Debug?.Log($"DRInCH: No pipsText for pips {pips}, actor {actor} {actor.UnitName}");
                 return;
             }
 

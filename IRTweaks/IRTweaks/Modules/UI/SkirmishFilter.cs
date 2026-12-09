@@ -9,10 +9,10 @@
 
         public static void Postfix(SkirmishSettings_Beta __instance)
         {
-            Mod.Log.Trace?.Write("SS_B:OLC - ENTERED!");
+            Mod.Log.Trace?.Log("SS_B:OLC - ENTERED!");
 
             __instance.InitializeLanceModules(3);
-            Mod.Log.Info?.Write("Set battlevalue to 3");
+            Mod.Log.Info?.Log("Set battlevalue to 3");
         }
     }
 }

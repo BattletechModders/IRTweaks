@@ -15,7 +15,7 @@ namespace IRTweaks.Modules.Misc
             if (!__runOriginal) return;
 
             // Always reset the skirmish lances after serialization. This prevents the ever-spinny from missing mod pieces.
-            Mod.Log.Info?.Write("Resetting used lances and custom units after PostDeserialize call.");
+            Mod.Log.Info?.Log("Resetting used lances and custom units after PostDeserialize call.");
             __instance.lastUsedLances = new LastUsedLances();
             __instance.customUnitsAndLances = new SkirmishUnitsAndLances();
         }
