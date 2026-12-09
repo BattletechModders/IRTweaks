@@ -14,7 +14,7 @@ namespace IRTweaks.Modules.Misc
         {
             if (actor == null || actor.GetPilot() == null)
             {
-                Mod.Log.Info?.Write("Actor or pilot is null, cannot check for multi-targeting, skipping.");
+                Mod.Log.Info?.Log("Actor or pilot is null, cannot check for multi-targeting, skipping.");
                 return;
             }
 
@@ -26,7 +26,7 @@ namespace IRTweaks.Modules.Misc
                 {
                     if (ability.Def.Targeting == AbilityDef.TargetingType.MultiFire)
                     {
-                        Mod.Log.Debug?.Write(" -- unit already has MultiFire ability, skipping.");
+                        Mod.Log.Debug?.Log(" -- unit already has MultiFire ability, skipping.");
                         hasMultiTargetAbility = true;
                         break;
                     }
@@ -34,7 +34,7 @@ namespace IRTweaks.Modules.Misc
 
                 if (!hasMultiTargetAbility)
                 {
-                    Mod.Log.Debug?.Write("  -- adding multi-target ability to pilot.");
+                    Mod.Log.Debug?.Log("  -- adding multi-target ability to pilot.");
                     AbilityDef abilityDef = SharedState.Combat.DataManager.AbilityDefs.Get(Mod.Config.Abilities.MultiTargetId);
                     Ability ability = new Ability(abilityDef);
                     ability.Init(SharedState.Combat);
@@ -43,7 +43,7 @@ namespace IRTweaks.Modules.Misc
                     pilot.Abilities.Add(ability);
                     pilot.ActiveAbilities.Add(ability);
                     pilot.StatCollection.ModifyStat("", -1, ModStats.HBS_MaxTargets, StatCollection.StatOperation.Set, 3);
-                    Mod.Log.Debug?.Write("  -- done.");
+                    Mod.Log.Debug?.Log("  -- done.");
                 }
             }
 
@@ -57,7 +57,7 @@ namespace IRTweaks.Modules.Misc
 
         static void Postfix(AbstractActor __instance)
         {
-            Mod.Log.Debug?.Write($"Adding statistic: {ModStats.EnableMultiTarget} to unit: {__instance.DistinctId()}");
+            Mod.Log.Debug?.Log($"Adding statistic: {ModStats.EnableMultiTarget} to unit: {__instance.DistinctId()}");
             __instance.StatCollection.AddStatistic<bool>(ModStats.EnableMultiTarget, false);
         }
     }

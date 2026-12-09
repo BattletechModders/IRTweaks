@@ -168,7 +168,7 @@ namespace IRTweaks.Modules.Combat
                 var selectionStack = HUD.SelectionHandler.SelectionStack;
                 if (!selectionStack.Any(x => x is SelectionStateDoneWithMech) && actor.HasMovedThisRound)
                 {
-                    Mod.Log.Info?.Write($"[CombatSelectionHandler_AddFireState] Adding SelectionStateDoneWithMech.");
+                    Mod.Log.Info?.Log($"[CombatSelectionHandler_AddFireState] Adding SelectionStateDoneWithMech.");
                     var doneState = new SelectionStateDoneWithMech(actor.Combat, HUD,
                         HUD.MechWarriorTray.DoneWithMechButton, actor);
                     HUD.SelectionHandler.addNewState(doneState);
@@ -241,7 +241,7 @@ namespace IRTweaks.Modules.Combat
                     if (selectedActor is Mech mech)
                     {
                         mech.GenerateAndPublishHeatSequence(-1, true, false, selectedActor.GUID);
-                        Mod.Log.Info?.Write($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
+                        Mod.Log.Info?.Log($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
                     }
 
                     selectedActor.DoneWithActor(); //need to to onactivationend too
@@ -281,7 +281,7 @@ namespace IRTweaks.Modules.Combat
                 HUD.MechWarriorTray.FireButton.DisableButton();
                 if (!selectionStack.Any(x => x is SelectionStateDoneWithMech) && selectedActor.HasMovedThisRound)
                 {
-                    Mod.Log.Info?.Write($"[CombatHUDActionButton_ActivateAbility_Confirmed] Adding SelectionStateDoneWithMech.");
+                    Mod.Log.Info?.Log($"[CombatHUDActionButton_ActivateAbility_Confirmed] Adding SelectionStateDoneWithMech.");
                     var doneState = new SelectionStateDoneWithMech(selectedActor.Combat, HUD,
                         HUD.MechWarriorTray.DoneWithMechButton, selectedActor);
                     HUD.SelectionHandler.addNewState(doneState);
@@ -300,7 +300,7 @@ namespace IRTweaks.Modules.Combat
                 if (selectedActor is Mech mech)
                 {
                     mech.GenerateAndPublishHeatSequence(-1, true, false, selectedActor.GUID);
-                    Mod.Log.Info?.Write($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
+                    Mod.Log.Info?.Log($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
                 }
 
                 selectedActor.DoneWithActor();//need to to onactivationend too
@@ -329,7 +329,7 @@ namespace IRTweaks.Modules.Combat
                     if (selectedActor is Mech mech)
                     {
                         mech.GenerateAndPublishHeatSequence(-1, true, false, selectedActor.GUID);
-                        Mod.Log.Info?.Write($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
+                        Mod.Log.Info?.Log($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
                     }
 
                     selectedActor.DoneWithActor(); //need to to onactivationend too
@@ -362,7 +362,7 @@ namespace IRTweaks.Modules.Combat
                 HUD.MechWarriorTray.FireButton.DisableButton();
                 if (!selectionStack.Any(x => x is SelectionStateDoneWithMech) && selectedActor.HasMovedThisRound)
                 {
-                    Mod.Log.Info?.Write($"[CombatHUDEquipmentSlot_ActivateAbility_Confirmed] Adding SelectionStateDoneWithMech.");
+                    Mod.Log.Info?.Log($"[CombatHUDEquipmentSlot_ActivateAbility_Confirmed] Adding SelectionStateDoneWithMech.");
                     var doneState = new SelectionStateDoneWithMech(selectedActor.Combat, HUD,
                         HUD.MechWarriorTray.DoneWithMechButton, selectedActor);
                     //addState.GetValue(doneState);
@@ -382,7 +382,7 @@ namespace IRTweaks.Modules.Combat
                 if (selectedActor is Mech mech)
                 {
                     mech.GenerateAndPublishHeatSequence(-1, true, false, selectedActor.GUID);
-                    Mod.Log.Info?.Write($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
+                    Mod.Log.Info?.Log($"Generated and Published Heat Sequence for {mech.Description.UIName}.");
                 }
 
                 selectedActor.DoneWithActor();//need to to onactivationend too
@@ -404,10 +404,10 @@ namespace IRTweaks.Modules.Combat
             var abilityButtons = __instance.AbilityButtons;
             foreach (var button in abilityButtons)
             {
-                Mod.Log.Trace?.Write($"Processing button for {button?.Ability?.Def?.Description?.Name}.");
+                Mod.Log.Trace?.Log($"Processing button for {button?.Ability?.Def?.Description?.Name}.");
                 if (button?.Ability?.Def?.Resource == AbilityDef.ResourceConsumed.ConsumesActivation && forceInactive)
                 {
-                    Mod.Log.Trace?.Write($"Disabling button for {button.Ability.Def.Description?.Name}.");
+                    Mod.Log.Trace?.Log($"Disabling button for {button.Ability.Def.Description?.Name}.");
                     button.DisableButton();
                 }
             }

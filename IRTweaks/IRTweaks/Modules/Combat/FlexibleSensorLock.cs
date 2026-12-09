@@ -19,7 +19,7 @@ namespace IRTweaks.Modules.Combat
                 return true;
 
             Pilot pilot = actor.GetPilot();
-            Mod.Log.Debug?.Write($"pilot = [{pilot}]\r\n"
+            Mod.Log.Debug?.Log($"pilot = [{pilot}]\r\n"
                           + $"abilities = [{string.Join(",", pilot?.Abilities.Select(ability => ability.Def.Id))}]");
             if (Mod.Config.Combat.FlexibleSensorLock.FreeActionWithAbility &&
                 (pilot?.Abilities?.Exists(ability => ability.Def.Id == Mod.Config.Abilities.FlexibleSensorLockId) ?? false))
@@ -75,14 +75,14 @@ namespace IRTweaks.Modules.Combat
         [HarmonyPostfix]
         static void Postfix(SelectionStateSensorLock __instance, AbstractActor actor, ref bool __result)
         {
-            Mod.Log.Trace?.Write("SSSL:CAUTS entered");
+            Mod.Log.Trace?.Log("SSSL:CAUTS entered");
 
             if (FlexibleSensorLockHelper.ActorHasFreeSensorLock(actor))
             {
                 Pilot pilot = actor?.GetPilot();
                 Ability activeAbility = pilot.GetActiveAbility(ActiveAbilityID.SensorLock);
                 bool flag = (activeAbility != null && activeAbility.IsAvailable);
-                Mod.Log.Debug?.Write($"  Pilot has sensorLock:{activeAbility} and abilityIsAvailable:{activeAbility.IsAvailable}");
+                Mod.Log.Debug?.Log($"  Pilot has sensorLock:{activeAbility} and abilityIsAvailable:{activeAbility.IsAvailable}");
                 __result = flag;
             }
         }
@@ -98,7 +98,7 @@ namespace IRTweaks.Modules.Combat
         [HarmonyPostfix]
         static void Postfix(SelectionStateSensorLock __instance, string button)
         {
-            Mod.Log.Trace?.Write("SSSL:CFO entered");
+            Mod.Log.Trace?.Log("SSSL:CFO entered");
 
             if (button == "BTN_FireConfirm" && __instance.HasTarget)
             {
@@ -148,24 +148,24 @@ namespace IRTweaks.Modules.Combat
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("SLS:CO entered, aborting invocation");
+            Mod.Log.Trace?.Log("SLS:CO entered, aborting invocation");
 
             // Force the ability to be on cooldown
             if (FlexibleSensorLockHelper.ActorHasFreeSensorLock(__instance.owningActor))
             {
                 //Pilot pilot = __instance.owningActor.GetPilot();
                 //Ability ability = pilot.GetActiveAbility(ActiveAbilityID.SensorLock);
-                //Mod.Log.Debug?.Write($"  On sensor lock complete, cooldown is:{ability.CurrentCooldown}");
+                //Mod.Log.Debug?.Log($"  On sensor lock complete, cooldown is:{ability.CurrentCooldown}");
                 //if (ability.CurrentCooldown < 1)
                 //{
                 //    ability.ActivateCooldown();
                 //}
 
-                Mod.Log.Debug?.Write($"  Clearing all sequences");
+                Mod.Log.Debug?.Log($"  Clearing all sequences");
 
                 if (ModState.SelectionStateSensorLock != null)
                 {
-                    Mod.Log.Debug?.Write($"  Calling clearTargetedActor");
+                    Mod.Log.Debug?.Log($"  Calling clearTargetedActor");
                     ModState.SelectionStateSensorLock.ClearTargetedActor();
                     //State.SelectionStateSensorLock.BackOut();
                     ModState.SelectionStateSensorLock = null;
@@ -193,19 +193,19 @@ namespace IRTweaks.Modules.Combat
                 (__instance is ActiveProbeSequence && Mod.Config.Combat.FlexibleSensorLock.AlsoAppliesToActiveProbe))
                 && FlexibleSensorLockHelper.ActorHasFreeSensorLock(__instance.owningActor))
             {
-                Mod.Log.Trace?.Write($"OS:OC entered, cm:{__instance.ConsumesMovement} cf:{__instance.ConsumesFiring}");
-                Mod.Log.Trace?.Write($"    oa:{__instance.owningActor.DisplayName}_{__instance.owningActor.GetPilot().Name} hasFired:{__instance.owningActor.HasFiredThisRound} " +
+                Mod.Log.Trace?.Log($"OS:OC entered, cm:{__instance.ConsumesMovement} cf:{__instance.ConsumesFiring}");
+                Mod.Log.Trace?.Log($"    oa:{__instance.owningActor.DisplayName}_{__instance.owningActor.GetPilot().Name} hasFired:{__instance.owningActor.HasFiredThisRound} " +
                     $"hasMoved:{__instance.owningActor.HasMovedThisRound} hasActivated:{__instance.owningActor.HasActivatedThisRound}");
-                Mod.Log.Trace?.Write($"    ca:{__instance.ConsumesActivation} fae:{__instance.ForceActivationEnd}");
+                Mod.Log.Trace?.Log($"    ca:{__instance.ConsumesActivation} fae:{__instance.ForceActivationEnd}");
 
-                Mod.Log.Trace?.Write(" SensorLockSequence, skipping.");
+                Mod.Log.Trace?.Log(" SensorLockSequence, skipping.");
 
                 __instance.ClearShownList();
                 __instance.ClearCamera();
                 __instance.ClearFocalPoint();
                 if (__instance.CompletedCallback != null)
                 {
-                    Mod.Log.Trace?.Write(" Getting SequenceFinished");
+                    Mod.Log.Trace?.Log(" Getting SequenceFinished");
                     __instance.CompletedCallback.Invoke();
                 }
             }
@@ -230,7 +230,7 @@ namespace IRTweaks.Modules.Combat
                 {
                     __result = false;
                 }
-                Mod.Log.Debug?.Write($" OrderSequence_ConsumesActivation_Postfix - returning [{__result}].");
+                Mod.Log.Debug?.Log($" OrderSequence_ConsumesActivation_Postfix - returning [{__result}].");
             }
         }
 
@@ -324,13 +324,13 @@ namespace IRTweaks.Modules.Combat
         [HarmonyPostfix]
         static void Postfix(SelectionStateActiveProbe __instance, AbstractActor actor, ref bool __result)
         {
-            Mod.Log.Trace?.Write("SSAP:CAUTS entered");
+            Mod.Log.Trace?.Log("SSAP:CAUTS entered");
 
             if (FlexibleSensorLockHelper.ActorHasFreeSensorLock(actor))
             {
                 Ability activeAbility = actor.ComponentAbilities.Find((Ability x) => x.Def.Targeting == AbilityDef.TargetingType.ActiveProbe);
                 bool flag = (activeAbility != null && activeAbility.IsAvailable);
-                Mod.Log.Debug?.Write($"  Pilot has sensorLock:{activeAbility} and abilityIsAvailable:{activeAbility.IsAvailable}");
+                Mod.Log.Debug?.Log($"  Pilot has sensorLock:{activeAbility} and abilityIsAvailable:{activeAbility.IsAvailable}");
                 __result = flag;
             }
         }
@@ -347,7 +347,7 @@ namespace IRTweaks.Modules.Combat
         [HarmonyPostfix]
         static void Postfix(SelectionStateActiveProbe __instance, string button)
         {
-            Mod.Log.Trace?.Write("SSSL:CFO entered");
+            Mod.Log.Trace?.Log("SSSL:CFO entered");
 
             if (button == "BTN_FireConfirm" && __instance.HasTarget)
             {
@@ -400,7 +400,7 @@ namespace IRTweaks.Modules.Combat
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("SLS:CO entered, aborting invocation");
+            Mod.Log.Trace?.Log("SLS:CO entered, aborting invocation");
 
             // Force the ability to be on cooldown
             if (FlexibleSensorLockHelper.ActorHasFreeSensorLock(__instance.owningActor))
@@ -412,11 +412,11 @@ namespace IRTweaks.Modules.Combat
                 }
                 WwiseManager.PostEvent(AudioEventList_activeProbe.activeProbe_stop, WwiseManager.GlobalAudioObject, null, null);
 
-                Mod.Log.Debug?.Write($"  Clearing all sequences");
+                Mod.Log.Debug?.Log($"  Clearing all sequences");
 
                 if (ModState.SelectionStateActiveProbe != null)
                 {
-                    Mod.Log.Debug?.Write($"  Calling clearTargetedActor");
+                    Mod.Log.Debug?.Log($"  Calling clearTargetedActor");
                     ModState.SelectionStateActiveProbe.RefreshPossibleTargets();
 
                     ModState.SelectionStateActiveProbe = null;

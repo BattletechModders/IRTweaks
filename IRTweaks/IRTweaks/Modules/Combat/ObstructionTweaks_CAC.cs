@@ -41,21 +41,21 @@ namespace IRTweaks.Modules.Combat
                     if (Mod.Config.Combat.ObstructionTweaks.QuadTags.Any(x =>
                         mech.MechDef.MechTags.Any(y => y == x)))
                     {
-                        Mod.Log.Debug?.Write($"Found mech Quad tag. Adding Arms to valid Locs.");
+                        Mod.Log.Debug?.Log($"Found mech Quad tag. Adding Arms to valid Locs.");
                         validLocs.Add(ArmorLocation.LeftArm);
                         validLocs.Add(ArmorLocation.RightArm);
-                        Mod.Log.Debug?.Write($"Valid hit locations for damage reduction: {validLocs.ToList()}.");
+                        Mod.Log.Debug?.Log($"Valid hit locations for damage reduction: {validLocs.ToList()}.");
                     }
 
                     if (validLocs.Contains((ArmorLocation)location))
                     {
-                        Mod.Log.Debug?.Write($"{(ArmorLocation)location} is valid hit location for damage reduction.");
+                        Mod.Log.Debug?.Log($"{(ArmorLocation)location} is valid hit location for damage reduction.");
                         var damageReductions = Mod.Config.Combat.ObstructionTweaks.ObstructionDRByTags
                             .Where(x => mech.MechDef.MechTags.Contains(x.Key)).Select(y => y.Value).ToList();
                         if (damageReductions.Count > 0)
                         {
                             var damageReduction = damageReductions.Min();
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 $"Applied {damageReduction} multiplier for armor damage reduction to {(ArmorLocation)location}.");
                             return damageReduction;
                         }
@@ -71,13 +71,13 @@ namespace IRTweaks.Modules.Combat
 
                     if (Mod.Config.Combat.ObstructionTweaks.DRVehicleLocs.Contains((VehicleChassisLocations)location))
                     {
-                        Mod.Log.Debug?.Write($"{(VehicleChassisLocations)location} is valid hit location for damage reduction.");
+                        Mod.Log.Debug?.Log($"{(VehicleChassisLocations)location} is valid hit location for damage reduction.");
                         var damageReductions = Mod.Config.Combat.ObstructionTweaks.ObstructionDRByTags
                             .Where(x => vehicle.VehicleDef.VehicleTags.Contains(x.Key)).Select(y => y.Value).ToList();
                         if (damageReductions.Count > 0)
                         {
                             var damageReduction = damageReductions.Min();
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 $"Applied {damageReduction} multiplier for armor damage reduction to {(VehicleChassisLocations)location}.");
                             return damageReduction;
                         }
@@ -89,14 +89,14 @@ namespace IRTweaks.Modules.Combat
                 var loc = (ChassisLocations)location;
                 if (Mod.Config.Combat.ObstructionTweaks.DRVehicleLocs.Contains(loc.toFakeVehicleChassis()))
                 {
-                    Mod.Log.Debug?.Write($"Location is int value {location}: {(VehicleChassisLocations)location} as VehicleChassisLocation; {loc.toFakeVehicleChassis()} after processing; is valid hit location for damage reduction.");
+                    Mod.Log.Debug?.Log($"Location is int value {location}: {(VehicleChassisLocations)location} as VehicleChassisLocation; {loc.toFakeVehicleChassis()} after processing; is valid hit location for damage reduction.");
                     var damageReductions = Mod.Config.Combat.ObstructionTweaks.ObstructionDRByTags
                         .Where(x => vmech.MechDef.MechTags.Contains(x.Key)).Select(y => y.Value).ToList();
 
                     if (damageReductions.Count > 0)
                     {
                         var damageReduction = damageReductions.Min();
-                        Mod.Log.Info?.Write(
+                        Mod.Log.Info?.Log(
                             $"Applied {damageReduction} multiplier for armor damage reduction to {(VehicleChassisLocations)location}.");
                         return damageReduction;
                     }

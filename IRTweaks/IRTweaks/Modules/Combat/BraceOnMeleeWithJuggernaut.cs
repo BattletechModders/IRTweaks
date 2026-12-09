@@ -29,7 +29,7 @@ namespace IRTweaks.Modules.Combat
                 {
                     if (ability.Def.Description.Id.Equals(Mod.Config.Abilities.JuggernautId, StringComparison.InvariantCultureIgnoreCase))
                     {
-                        Mod.Log.Info?.Write("Pilot has Juggernaut, bracing after melee attack using Mech.ApplyBraced.");
+                        Mod.Log.Info?.Log("Pilot has Juggernaut, bracing after melee attack using Mech.ApplyBraced.");
                         __instance.OwningMech.ApplyBraced();
                     }
                 }
@@ -60,7 +60,7 @@ namespace IRTweaks.Modules.Combat
                 {
                     if (ability.Def.Description.Id.Equals(Mod.Config.Abilities.JuggernautId, StringComparison.InvariantCultureIgnoreCase))
                     {
-                        Mod.Log.Info?.Write("Pilot has Juggernaut, bracing after DFA attack using Mech.ApplyBraced.");
+                        Mod.Log.Info?.Log("Pilot has Juggernaut, bracing after DFA attack using Mech.ApplyBraced.");
                         __instance.OwningMech.ApplyBraced();
                     }
                 }
@@ -95,7 +95,7 @@ namespace IRTweaks.Modules.Combat
                         if (ability.Def.Description.Id.Equals(Mod.Config.Abilities.JuggernautId,
                                 StringComparison.InvariantCultureIgnoreCase))
                         {
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 "[OrderSequence_OnComplete_Jugg] Pilot has Juggernaut, bracing after melee or DFA attack using Mech.ApplyBraced.");
                             __instance.owningActor.ApplyBraced();
                         }

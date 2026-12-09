@@ -50,8 +50,8 @@ namespace IRTweaks.Modules.Misc
                 var atlasImage = atlasSkull.gameObject.GetComponent<Image>();
                 var currentModifier = Mathf.Abs(Mathf.Max(0, num) - ModState.MaxDiffModifier);
                 var scaledModifier = Mathf.FloorToInt(currentModifier * 255 / ModState.MaxDiffModifier);
-                Mod.Log.Info?.Write($"COLOR SCORE MOD THING: real score {num} vs current {currentModifier} vs scaled {scaledModifier}");
-                Mod.Log.Info?.Write($"From UPDATEDIFFICULTYSCOREBAR: Atlas values: {atlasImage.color.r}, {atlasImage.color.g}, {atlasImage.color.b}, {atlasImage.color.a}");
+                Mod.Log.Info?.Log($"COLOR SCORE MOD THING: real score {num} vs current {currentModifier} vs scaled {scaledModifier}");
+                Mod.Log.Info?.Log($"From UPDATEDIFFICULTYSCOREBAR: Atlas values: {atlasImage.color.r}, {atlasImage.color.g}, {atlasImage.color.b}, {atlasImage.color.a}");
                 atlasImage.color = new Color32(255, (byte)scaledModifier, (byte)scaledModifier, 255); ;
             }
 
@@ -132,7 +132,7 @@ namespace IRTweaks.Modules.Misc
                 var currentModifier = Mathf.Abs(Mathf.Max(0, __instance.CalculateRawScoreMod()) - ModState.MaxDiffModifier);
                 var scaledModifier = Mathf.FloorToInt(currentModifier * 255 / ModState.MaxDiffModifier);
                 atlasImage.color = new Color32(255, (byte)scaledModifier, (byte)scaledModifier, 255);
-                Mod.Log.Info?.Write($"From INITSETTINGS: Atlas values: {atlasImage.color.r}, {atlasImage.color.g}, {atlasImage.color.b}, {atlasImage.color.a}");
+                Mod.Log.Info?.Log($"From INITSETTINGS: Atlas values: {atlasImage.color.r}, {atlasImage.color.g}, {atlasImage.color.b}, {atlasImage.color.a}");
             }
 
             var settings = __instance.cachedDiff.GetSettings();
@@ -304,7 +304,7 @@ namespace IRTweaks.Modules.Misc
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("SGS:ARSM entered.");
+            Mod.Log.Trace?.Log("SGS:ARSM entered.");
             SimGameConstantOverride sgco = __instance.ConstantOverrides;
 
             if (sgco.ConstantOverrides.ContainsKey("CareerMode"))
@@ -313,13 +313,13 @@ namespace IRTweaks.Modules.Misc
                 if (sgco.ConstantOverrides["CareerMode"].ContainsKey(ModStats.HBS_RandomMechs))
                 {
                     string startingMechsS = sgco.ConstantOverrides["CareerMode"][ModStats.HBS_RandomMechs];
-                    Mod.Log.Info?.Write($"Replacing starting random mechs with:{startingMechsS}");
+                    Mod.Log.Info?.Log($"Replacing starting random mechs with:{startingMechsS}");
                     string[] startingMechs = startingMechsS.Split(',');
                     __instance.Constants.CareerMode.StartingRandomMechLists = startingMechs;
                 }
                 else
                 {
-                    Mod.Log.Debug?.Write($"key: {ModStats.HBS_RandomMechs} not found");
+                    Mod.Log.Debug?.Log($"key: {ModStats.HBS_RandomMechs} not found");
                 }
 
                 // Patch faction reputation
@@ -332,20 +332,20 @@ namespace IRTweaks.Modules.Misc
                         string[] factionSplit = factionToken.Split(':');
                         string factionId = factionSplit[0];
                         int factionRep = int.Parse(factionSplit[1]);
-                        Mod.Log.Info?.Write($"Applying rep: {factionRep} to faction: ({factionId})");
+                        Mod.Log.Info?.Log($"Applying rep: {factionRep} to faction: ({factionId})");
                         FactionDef factionDef = FactionDef.GetFactionDefByEnum(__instance.DataManager, factionId);
                         __instance.AddReputation(factionDef.FactionValue, factionRep, false);
                     }
                 }
                 else
                 {
-                    Mod.Log.Debug?.Write($"key: {ModStats.HBS_RandomMechs} not found");
+                    Mod.Log.Debug?.Log($"key: {ModStats.HBS_RandomMechs} not found");
                 }
 
             }
             else if (!sgco.ConstantOverrides.ContainsKey("CareerMode"))
             {
-                Mod.Log.Debug?.Write("key:CareerMode not found");
+                Mod.Log.Debug?.Log("key:CareerMode not found");
             }
         }
     }
@@ -357,39 +357,39 @@ namespace IRTweaks.Modules.Misc
 
         static void Postfix(SimGameConstantOverride __instance, string constantType, string constantName)
         {
-            Mod.Log.Trace?.Write("SGCO:AO entered.");
+            Mod.Log.Trace?.Log("SGCO:AO entered.");
 
             if (constantName != null && constantName.ToLower().Equals(ModStats.HBS_StrayShotEnabler.ToLower()))
             {
                 bool value = Convert.ToBoolean(__instance.ConstantOverrides[constantType][constantName]);
-                Mod.Log.Debug?.Write($" Setting StrayShotsEnabled to {value} ");
+                Mod.Log.Debug?.Log($" Setting StrayShotsEnabled to {value} ");
                 ToHitConstantsDef thcd = __instance.simState.CombatConstants.ToHit;
                 thcd.StrayShotsEnabled = value;
 
                 __instance.simState.CombatConstants.ToHit = thcd;
-                Mod.Log.Debug?.Write($" Replaced ToHit");
+                Mod.Log.Debug?.Log($" Replaced ToHit");
             }
 
             if (constantName != null && constantName.ToLower().Equals(ModStats.HBS_StrayShotHitsUnits.ToLower()))
             {
                 bool value = Convert.ToBoolean(__instance.ConstantOverrides[constantType][constantName]);
-                Mod.Log.Debug?.Write($" Setting StrayShotsHitUnits to {value} ");
+                Mod.Log.Debug?.Log($" Setting StrayShotsHitUnits to {value} ");
                 ToHitConstantsDef thcd = __instance.simState.CombatConstants.ToHit;
                 thcd.StrayShotsHitUnits = value;
 
                 __instance.simState.CombatConstants.ToHit = thcd;
-                Mod.Log.Debug?.Write($" Replaced ToHit");
+                Mod.Log.Debug?.Log($" Replaced ToHit");
             }
 
             if (constantName != null && constantName.ToLower().Equals(ModStats.HBS_StrayShotValidTargets.ToLower()))
             {
                 string value = __instance.ConstantOverrides[constantType][constantName];
-                Mod.Log.Debug?.Write($" Setting StrayShotValidTargets to {value} ");
+                Mod.Log.Debug?.Log($" Setting StrayShotValidTargets to {value} ");
                 ToHitConstantsDef thcd = __instance.simState.CombatConstants.ToHit;
                 thcd.StrayShotValidTargets = (StrayShotValidTargets)Enum.Parse(typeof(StrayShotValidTargets), value);
 
                 __instance.simState.CombatConstants.ToHit = thcd;
-                Mod.Log.Debug?.Write($" Replaced ToHit");
+                Mod.Log.Debug?.Log($" Replaced ToHit");
             }
         }
     }
@@ -403,7 +403,7 @@ namespace IRTweaks.Modules.Misc
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("SGDSO:CCM entered.");
+            Mod.Log.Trace?.Log("SGDSO:CCM entered.");
 
             float careerScoreModifier = 0f;
             if (__instance != null && __instance.Setting != null && __instance.Setting.Options != null && __instance.Setting.Options.Count > __instance.curIdx)

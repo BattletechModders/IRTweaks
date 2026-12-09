@@ -31,7 +31,7 @@ namespace IRTweaks.Helper
                 if (!hasPilot)
                 {
                     // Calculate the modifiers for the pilot
-                    Mod.Log.Info?.Write($" Calculating calledShotModifier for actor: {actor.DistinctId()}");
+                    Mod.Log.Info?.Log($" Calculating calledShotModifier for actor: {actor.DistinctId()}");
                     int baseMod = Mod.Config.Combat.CalledShot.BaseModifier;
                     int tacticsMod = Mod.Config.Combat.CalledShot.EnableTacticsModifier ?
                         (-1 * SkillUtils.GetTacticsModifier(pilot)) : 0;
@@ -41,14 +41,14 @@ namespace IRTweaks.Helper
                     int actorMod = actor.StatCollection.GetValue<int>(ModStats.CalledShot_AttackMod);
 
                     int calledShotMod = baseMod + tacticsMod + tagsCSMod + actorMod;
-                    Mod.Log.Info?.Write($" -- calledShotMod: {calledShotMod} = defaultMod: {baseMod} + tacticsMod: {tacticsMod} + tagsCSMod: {tagsCSMod} + actorMod: {actorMod}");
+                    Mod.Log.Info?.Log($" -- calledShotMod: {calledShotMod} = defaultMod: {baseMod} + tacticsMod: {tacticsMod} + tagsCSMod: {tagsCSMod} + actorMod: {actorMod}");
 
                     ModState.PilotCalledShotModifiers[pilotKey] = calledShotMod;
                     mod = calledShotMod;
                 }
                 else
                 {
-                    Mod.Log.Debug?.Write($"CalledShotModifier: {mod} for actor: {actor.DistinctId()}");
+                    Mod.Log.Debug?.Log($"CalledShotModifier: {mod} for actor: {actor.DistinctId()}");
                 }
             }
 

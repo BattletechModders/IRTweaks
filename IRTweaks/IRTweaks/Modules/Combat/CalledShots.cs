@@ -13,7 +13,7 @@ namespace IRTweaks.Modules.Combat
 
         static void Postfix(AbstractActor __instance)
         {
-            Mod.Log.Trace?.Write("AA:IES entered.");
+            Mod.Log.Trace?.Log("AA:IES entered.");
             __instance.StatCollection.AddStatistic<Int32>(ModStats.CalledShot_AttackMod, 0);
             __instance.StatCollection.AddStatistic<bool>(ModStats.CalledShot_AlwaysAllow, false);
         }
@@ -32,22 +32,22 @@ namespace IRTweaks.Modules.Combat
 
             if (__instance.UseForCalledShots && location == ArmorLocation.Head)
             {
-                Mod.Log.Trace?.Write("HUDMAR:SHA entered");
+                Mod.Log.Trace?.Log("HUDMAR:SHA entered");
 
                 bool attackerCanAlwaysMakeCalledShot = __instance.HUD.SelectedActor.CanAlwaysUseCalledShot();
                 bool targetCanBeCalledShot = __instance.HUD.SelectedTarget.IsShutDown || __instance.HUD.SelectedTarget.IsProne || attackerCanAlwaysMakeCalledShot;
 
-                Mod.Log.Debug?.Write($"  Hover - target:({__instance.displayedMech.DistinctId()}) canBeTargeted:{targetCanBeCalledShot} by attacker:({__instance.HUD.SelectedActor.DistinctId()})");
-                Mod.Log.Debug?.Write($"      isShutdown:{__instance.displayedMech.IsShutDown} isProne:{__instance.displayedMech.IsProne} canAlwaysCalledShot:{attackerCanAlwaysMakeCalledShot}");
+                Mod.Log.Debug?.Log($"  Hover - target:({__instance.displayedMech.DistinctId()}) canBeTargeted:{targetCanBeCalledShot} by attacker:({__instance.HUD.SelectedActor.DistinctId()})");
+                Mod.Log.Debug?.Log($"      isShutdown:{__instance.displayedMech.IsShutDown} isProne:{__instance.displayedMech.IsProne} canAlwaysCalledShot:{attackerCanAlwaysMakeCalledShot}");
 
                 if (!targetCanBeCalledShot)
                 {
-                    Mod.Log.Debug?.Write("  preventing targeting of head.");
+                    Mod.Log.Debug?.Log("  preventing targeting of head.");
                     __instance.ClearHoveredArmor(ArmorLocation.Head);
                 }
                 else
                 {
-                    Mod.Log.Debug?.Write("  target head can be targeted.");
+                    Mod.Log.Debug?.Log("  target head can be targeted.");
                 }
             }
         }
@@ -61,24 +61,24 @@ namespace IRTweaks.Modules.Combat
 
         static void Postfix(SelectionStateFire __instance, ArmorLocation location)
         {
-            Mod.Log.Trace?.Write("SSF:SCS entered");
+            Mod.Log.Trace?.Log("SSF:SCS entered");
 
             bool attackerCanAlwaysMakeCalledShot = __instance.SelectedActor.CanAlwaysUseCalledShot();
             bool targetCanBeCalledShot = __instance.TargetedCombatant.IsShutDown || __instance.TargetedCombatant.IsProne || attackerCanAlwaysMakeCalledShot;
 
-            Mod.Log.Debug?.Write($"  Select - target:{__instance.TargetedCombatant.DistinctId()} canBeTargeted:{targetCanBeCalledShot} by attacker:{__instance.SelectedActor.DistinctId()}");
-            Mod.Log.Debug?.Write($"      isShutdown:{__instance.TargetedCombatant.IsShutDown} isProne:{__instance.TargetedCombatant.IsProne} canAlwaysCalledShot:{attackerCanAlwaysMakeCalledShot}");
+            Mod.Log.Debug?.Log($"  Select - target:{__instance.TargetedCombatant.DistinctId()} canBeTargeted:{targetCanBeCalledShot} by attacker:{__instance.SelectedActor.DistinctId()}");
+            Mod.Log.Debug?.Log($"      isShutdown:{__instance.TargetedCombatant.IsShutDown} isProne:{__instance.TargetedCombatant.IsProne} canAlwaysCalledShot:{attackerCanAlwaysMakeCalledShot}");
 
             if (!targetCanBeCalledShot)
             {
                 if (Mod.Config.Combat.CalledShot.DisableAllLocations)
                 {
-                    Mod.Log.Info?.Write($"  Disabling called shot from attacker: {__instance.SelectedActor.DistinctId()} against target: {__instance.TargetedCombatant.DistinctId()}");
+                    Mod.Log.Info?.Log($"  Disabling called shot from attacker: {__instance.SelectedActor.DistinctId()} against target: {__instance.TargetedCombatant.DistinctId()}");
                     __instance.ClearCalledShot();
                 }
                 else if (Mod.Config.Combat.CalledShot.DisableHeadshots && location == ArmorLocation.Head)
                 {
-                    Mod.Log.Info?.Write($"  Disabling headshot from attacker: {__instance.SelectedActor.DistinctId()} against target mech: {__instance.TargetedCombatant.DistinctId()}");
+                    Mod.Log.Info?.Log($"  Disabling headshot from attacker: {__instance.SelectedActor.DistinctId()} against target mech: {__instance.TargetedCombatant.DistinctId()}");
                     __instance.ClearCalledShot();
                 }
             }
@@ -93,13 +93,13 @@ namespace IRTweaks.Modules.Combat
 
         static void Postfix(SelectionStateFire __instance)
         {
-            Mod.Log.Trace?.Write("SSF:SCS entered");
+            Mod.Log.Trace?.Log("SSF:SCS entered");
 
             bool attackerCanAlwaysMakeCalledShot = __instance.SelectedActor.CanAlwaysUseCalledShot();
             bool targetCanBeCalledShot = __instance.TargetedCombatant.IsShutDown || __instance.TargetedCombatant.IsProne || attackerCanAlwaysMakeCalledShot;
             if (!targetCanBeCalledShot && Mod.Config.Combat.CalledShot.DisableAllLocations)
             {
-                Mod.Log.Info?.Write($"  Disabling called shot from attacker: {__instance.SelectedActor.DistinctId()} against target vehicle: {__instance.TargetedCombatant.DistinctId()}");
+                Mod.Log.Info?.Log($"  Disabling called shot from attacker: {__instance.SelectedActor.DistinctId()} against target vehicle: {__instance.TargetedCombatant.DistinctId()}");
                 __instance.ClearCalledShot();
             }
         }
@@ -112,7 +112,7 @@ namespace IRTweaks.Modules.Combat
 
         static void Postfix(SelectionStateFire __instance, ref bool __result)
         {
-            Mod.Log.Trace?.Write("SSF:NCS:GET entered");
+            Mod.Log.Trace?.Log("SSF:NCS:GET entered");
 
             if (__result == true)
             {
@@ -120,7 +120,7 @@ namespace IRTweaks.Modules.Combat
                 bool targetCanBeCalledShot = __instance.TargetedCombatant.IsShutDown || __instance.TargetedCombatant.IsProne || attackerCanAlwaysMakeCalledShot;
                 if (!targetCanBeCalledShot && Mod.Config.Combat.CalledShot.DisableAllLocations)
                 {
-                    Mod.Log.Debug?.Write($"  Disabling NeedsCalledShot from attacker: {__instance.SelectedActor.DistinctId()} against target vehicle: {__instance.TargetedCombatant.DistinctId()}");
+                    Mod.Log.Debug?.Log($"  Disabling NeedsCalledShot from attacker: {__instance.SelectedActor.DistinctId()} against target vehicle: {__instance.TargetedCombatant.DistinctId()}");
                     __result = false;
 
                 }
@@ -152,11 +152,11 @@ namespace IRTweaks.Modules.Combat
         {
             if (isCalledShot)
             {
-                Mod.Log.Trace?.Write("TH:GAM entered.");
+                Mod.Log.Trace?.Log("TH:GAM entered.");
 
                 // Calculate called shot modifier
                 int calledShotMod = ActorHelper.CalledShotModifier(attacker);
-                Mod.Log.Debug?.Write($"Actor: {attacker.DistinctId()} has calledShotMod: {calledShotMod}");
+                Mod.Log.Debug?.Log($"Actor: {attacker.DistinctId()} has calledShotMod: {calledShotMod}");
                 __result += calledShotMod;
             }
         }
@@ -171,7 +171,7 @@ namespace IRTweaks.Modules.Combat
         {
             if (isCalledShot)
             {
-                Mod.Log.Trace?.Write("TH:GAMD entered.");
+                Mod.Log.Trace?.Log("TH:GAMD entered.");
 
                 // Calculate called shot modifier
                 int calledShotMod = ActorHelper.CalledShotModifier(attacker);
@@ -194,7 +194,7 @@ namespace IRTweaks.Modules.Combat
         {
             if (__instance == null || __instance.displayedWeapon == null || __instance.HUD.SelectedActor == null || target == null) return;
 
-            Mod.Log.Trace?.Write("CHUDWS:SHC entered");
+            Mod.Log.Trace?.Log("CHUDWS:SHC entered");
 
             if (__instance.HUD.SelectionHandler.ActiveState.SelectionType == SelectionType.FireMorale)
             {
@@ -203,13 +203,13 @@ namespace IRTweaks.Modules.Combat
                 {
                     string localText = new Text(Mod.LocalizedText.Modifiers[ModText.Mod_CalledShot]).ToString();
                     __instance.AddToolTipDetail(localText, calledShotMod);
-                    Mod.Log.Debug?.Write($"Adding calledShot tooltip with text: {localText} and mod: {calledShotMod}");
+                    Mod.Log.Debug?.Log($"Adding calledShot tooltip with text: {localText} and mod: {calledShotMod}");
                 }
-                Mod.Log.Debug?.Write($"Updated TooltipsForFiring for actor: {__instance.HUD.SelectedActor} with mod: {calledShotMod}");
+                Mod.Log.Debug?.Log($"Updated TooltipsForFiring for actor: {__instance.HUD.SelectedActor} with mod: {calledShotMod}");
             }
             else
             {
-                Mod.Log.Trace?.Write("Not FireMorale, skipping!");
+                Mod.Log.Trace?.Log("Not FireMorale, skipping!");
             }
         }
     }
@@ -229,7 +229,7 @@ namespace IRTweaks.Modules.Combat
                 bool targetCanBeCalledShot = __instance.DisplayedActor.IsShutDown || __instance.DisplayedActor.IsProne || attackerCanAlwaysMakeCalledShot;
                 if (!targetCanBeCalledShot && Mod.Config.Combat.CalledShot.DisableAllLocations)
                 {
-                    Mod.Log.Info?.Write($"  Disabling called shot popup from attacker: {__instance.HUD.SelectedActor.DistinctId()} against target vehicle: {__instance.DisplayedActor.DistinctId()}");
+                    Mod.Log.Info?.Log($"  Disabling called shot popup from attacker: {__instance.HUD.SelectedActor.DistinctId()} against target vehicle: {__instance.DisplayedActor.DistinctId()}");
                     __instance.Visible = false;
                 }
             }

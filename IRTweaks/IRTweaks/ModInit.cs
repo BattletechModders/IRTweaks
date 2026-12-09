@@ -2,6 +2,8 @@
 using IRTweaks.Modules.Combat;
 using IRTweaks.Modules.Misc;
 using IRTweaks.Modules.Tooltip;
+using HBS.Logging;
+using ModTek.Public;
 using Newtonsoft.Json;
 using System;
 using System.Diagnostics;
@@ -15,54 +17,43 @@ namespace IRTweaks
     {
 
         public const string HarmonyPackage = "us.frostraptor.IRTweaks";
-        public const string LogName = "ir_tweaks";
 
-        public static DeferringLogger Log;
+        public static NullableLogger Log = NullableLogger.GetLogger("IRTweaks", NullableLogger.TraceLogLevel);
         public static string ModDir;
         public static ModConfig Config;
         public static ModText LocalizedText;
 
-        public static readonly Random Random = new Random();
+        public static readonly Random Random = new();
 
-        public static void Init(string modDirectory, string settingsJSON)
+        public static void Init(string modDirectory)
         {
             ModDir = modDirectory;
 
-            Exception settingsE = null;
             try
             {
-                Mod.Config = JsonConvert.DeserializeObject<ModConfig>(settingsJSON);
+                string settingsFile = Path.Combine(modDirectory, "settings.json");
+                using StreamReader reader = new(settingsFile);
+                string settingsText = reader.ReadToEnd();
+                Mod.Config = JsonConvert.DeserializeObject<ModConfig>(settingsText);
             }
             catch (Exception e)
             {
-                settingsE = e;
                 Mod.Config = new ModConfig();
+                Log.Warning?.Log($"Failed to read settings file!", e);
             }
 
-            Log = new DeferringLogger(modDirectory, LogName, Config.Debug, Config.Trace);
+            Log.Debug?.Log($"ModDir is:{modDirectory}");
 
             Assembly asm = Assembly.GetExecutingAssembly();
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(asm.Location);
-            Log.Info?.Write($"Assembly version: {fvi.FileVersion}");
-
-            Log.Debug?.Write($"ModDir is:{modDirectory}");
-            Log.Debug?.Write($"mod.json settings are:({settingsJSON})");
+            Log.Info?.Log($"Assembly version: {fvi.FileVersion}");
 
             // Initialize the mod settings
             Mod.Config.Init();
             Mod.Config.LogConfig();
 
-            if (settingsE != null)
-            {
-                Log.Info?.Write($"ERROR reading settings file! Error was: {settingsE}");
-            }
-            else
-            {
-                Log.Info?.Write($"INFO: No errors reading settings file.");
-            }
-
             // Read localization
-            string localizationPath = Path.Combine(ModDir, "./mod_localized_text.json");
+            string localizationPath = Path.Combine(ModDir, "./localization.json");
             try
             {
                 string jsonS = File.ReadAllText(localizationPath);
@@ -71,7 +62,7 @@ namespace IRTweaks
             catch (Exception e)
             {
                 Mod.LocalizedText = new ModText();
-                Log.Error?.Write(e, $"Failed to read localizations from: {localizationPath} due to error!");
+                Log.Error?.Log($"Failed to read localizations from: {localizationPath} due to error!", e);
             }
 
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), HarmonyPackage);

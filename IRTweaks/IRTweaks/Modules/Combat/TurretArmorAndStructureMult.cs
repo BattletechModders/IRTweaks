@@ -13,7 +13,7 @@
             if (!__runOriginal) return;
 
             __result = Mod.Config.Combat.TurretArmorAndStructure.ArmorMultiplierTurret;
-            Mod.Log.Debug?.Write($"Applying ArmorMultiplierTurret {__result} to {__instance.Description.UIName}");
+            Mod.Log.Debug?.Log($"Applying ArmorMultiplierTurret {__result} to {__instance.Description.UIName}");
             __runOriginal = false;
         }
     }
@@ -30,7 +30,7 @@
             if (!__runOriginal) return;
 
             __result = Mod.Config.Combat.TurretArmorAndStructure.StructureMultiplierTurret;
-            Mod.Log.Debug?.Write($"Applying StructureMultiplierTurret {__result} to {__instance.Description.UIName}");
+            Mod.Log.Debug?.Log($"Applying StructureMultiplierTurret {__result} to {__instance.Description.UIName}");
             __runOriginal = false;
         }
     }

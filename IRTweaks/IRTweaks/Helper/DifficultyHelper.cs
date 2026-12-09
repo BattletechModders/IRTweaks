@@ -12,12 +12,12 @@ namespace IRTweaks.Helper
             foreach (var setting in diffSettings)
             {
                 var ordered = setting.Options.OrderBy(x => x.CareerScoreModifier).ToList();
-                //Mod.Log.Info?.Write($"Sorted options: {setting.Options.First().Name} is first with {setting.Options.First().CareerScoreModifier}, {setting.Options.Last().Name} is last with {setting.Options.Last().CareerScoreModifier}");
+                //Mod.Log.Info?.Log($"Sorted options: {setting.Options.First().Name} is first with {setting.Options.First().CareerScoreModifier}, {setting.Options.Last().Name} is last with {setting.Options.Last().CareerScoreModifier}");
                 ModState.MinDiffModifier += ordered.First().CareerScoreModifier;
                 ModState.MaxDiffModifier += ordered.Last().CareerScoreModifier;
             }
 
-            Mod.Log.Info?.Write($"Min Difficulty Modifier: {ModState.MinDiffModifier}. Final Max Difficulty Modifier: {ModState.MaxDiffModifier}");
+            Mod.Log.Info?.Log($"Min Difficulty Modifier: {ModState.MinDiffModifier}. Final Max Difficulty Modifier: {ModState.MaxDiffModifier}");
         }
     }
 }

@@ -11,7 +11,7 @@ namespace IRTweaks.Modules.Misc
         public static void Postfix(MechDef __instance, ChassisDef chassis, string newGUID, MechDef stockMech)
         {
             __instance.MechTags = stockMech.MechTags;
-            Mod.Log.Trace?.Write($"Patched MechDef cctor to restore tags: {__instance.MechTags.ToJSON()}.");
+            Mod.Log.Trace?.Log($"Patched MechDef cctor to restore tags: {__instance.MechTags.ToJSON()}.");
         }
     }
 }

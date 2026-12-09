@@ -13,7 +13,7 @@ namespace IRTweaks.Modules.Combat
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("P:ISV entered.");
+            Mod.Log.Trace?.Log("P:ISV entered.");
 
             __instance.statCollection.SetValidator<int>("Piloting", new Statistic.Validator<int>(CustomPilotAttributeValidator<int>));
             __instance.statCollection.SetValidator<int>("Gunnery", new Statistic.Validator<int>(CustomPilotAttributeValidator<int>));

@@ -1,0 +1,367 @@
+{
+  "Fixes": {
+    "AbilityResourceFix": true,
+    "AlternateMechNamingStyle": false,
+    "BuildingDamageColorChange": false,
+    "BraceOnMeleeWithJuggernaut": true,
+    "BreachingShotIgnoresAllDR": true,
+    "BulkPurchasing": true,
+    "BulkScrapping": false,
+    "CombatLog": false,
+    "CTDestructInjuryFix": true,
+    "CalledShotTweaks": true,
+    "DamageReductionInCombatHud": true,
+    "DifficultyModsFromStats": false,
+    "DisableCampaign": true,
+    "DisableDebug": false,
+    "DisableCombatSaves": true,
+    "DisableCombatRestarts": true,
+    "DisableFiringStat": true,
+    "DisableLowFundsNotification": true,
+    "DisableMPHashCalculation": true,
+    "EventRequirementsScopeFix": true,
+    "ExplodingBuildingFix": true,
+    "ExtendedStats": false,
+    "FactionReputationFixes": true,
+    "FactionValueFix": true,
+    "FlexibleSensorLock": false,
+    "MaxArmorMaxesArmor": true,
+    "MechbayLayout": true,
+    "MechbayLayoutDisableStore": true,
+    "MechbayAdvancedStripping": true,
+    "MultiTargetStat": true,
+    "OnWeaponFireFix": true,
+    "PainTolerance": true,
+    "PathfinderTeamFix": true,
+    "PreventHeadShots": false,
+    "RandomStartByDifficulty": true,
+    "ReduceSaveCompression": true,
+    "ScaleObjectiveBuildingStructure": true,
+    "ShowAllArgoUpgrades": true,
+    "SimGameDifficultyLabelsReplacer": false,
+    "SkirmishAlwaysUnlimited": true,
+    "SkirmishReset": false,
+    "SkipDeleteSavePopup": true,
+    "SpawnProtection": true,
+    "StreamlinedMainMenu": true,
+    "TgtComputerTonnageDisplay": true,
+    "TurnDirectorStartFirstRoundFix": false,
+    "UrbanExplosionsFix": false,
+    "WeakAgainstMeleeFix": true,
+    "WeaponTooltip": true
+  },
+  "Abilities": {
+    "FlexibleSensorLockId": "AbilityDefT5A",
+    "JuggernautId": "AbilityDefGu8",
+    "MultiTargetId": "AbilityDefG5",
+    "BraceEffectConfig": {
+      "ID": "EffectsOnBrace",
+      "Name": "EffectsOnBracing",
+      "Description": "Effects happen on brace",
+      "effectDataJO": [
+        {
+          "durationData": {
+            "duration": 1,
+            "ticksOnMovements": true,
+            "useActivationsOfTarget": true,
+            "stackLimit": 1
+          },
+          "targetingData": {
+            "effectTriggerType": "Passive",
+            "effectTargetType": "Creator",
+            "showInStatusPanel": true
+          },
+          "effectType": "StatisticEffect",
+          "Description": {
+            "Id": "BraceAOE_DR",
+            "Name": "BRACED",
+            "Details": "Braced Units take 20% less damage from all conventional sources as well as 20% less AoE damage. It also takes 50% less stability damage.",
+            "Icon": "allied-star"
+          },
+          "nature": "Buff",
+          "statisticData": {
+            "statName": "CACAoEDamageMult",
+            "operation": "Float_Add",
+            "modValue": "-0.2",
+            "modType": "System.Single"
+          }
+        },
+        {
+          "durationData": {
+            "duration": 1,
+            "ticksOnMovements": true,
+            "useActivationsOfTarget": true,
+            "stackLimit": 1
+          },
+          "targetingData": {
+            "effectTriggerType": "Passive",
+            "effectTargetType": "Creator",
+            "showInStatusPanel": false
+          },
+          "effectType": "StatisticEffect",
+          "Description": {
+            "Id": "Brace_StandardDR",
+            "Name": "AOE DR",
+            "Details": "Braced Units take 20% less AOE damage.",
+            "Icon": "allied-star"
+          },
+          "nature": "Buff",
+          "statisticData": {
+            "statName": "DamageReductionMultiplierAll",
+            "operation": "Float_Multiply",
+            "modValue": "0.8",
+            "modType": "System.Single"
+          }
+        },
+        {
+          "durationData": {
+            "duration": 1,
+            "ticksOnMovements": true,
+            "useActivationsOfTarget": true,
+            "stackLimit": 1
+          },
+          "targetingData": {
+            "effectTriggerType": "Passive",
+            "effectTargetType": "Creator",
+            "showInStatusPanel": false
+          },
+          "effectType": "StatisticEffect",
+          "Description": {
+            "Id": "Brace_StabilityDR",
+            "Name": "Stability DR",
+            "Details": "Braced Units take 50% less stability damage.",
+            "Icon": "allied-star"
+          },
+          "nature": "Buff",
+          "statisticData": {
+            "statName": "ReceivedInstabilityMultiplier",
+            "operation": "Float_Multiply",
+            "modValue": "0.5",
+            "modType": "System.Single"
+          }
+        }
+      ]
+    }
+  },
+  "CheatDetection": {
+    "CheatDetection": false,
+    "CheatDetectionNotify": false,
+    "CheatDetectionStat": "CheatFoundS2"
+  },
+  "Combat": {
+    "PilotAttributesMax": 13,
+    "DisableCTMaxInjureTags": [
+      "ProtoMech"
+    ],
+    "TorsoMountStatName": "isTorsoMount",
+    "CalledShot": {
+      "DisableAllLocations": true,
+      "DisableHeadshots": true,
+      "EnableTacticsModifier": true,
+      "BaseModifier": -1,
+      "PilotTags": {}
+    },
+    "ToHitProneMods": {
+      "ProneToHitBrackets": [],
+      "ProneToHitMods": []
+    },
+    "ToHitStatMods": {
+      "WeaponToHitMods": [
+        {
+          "SourceStatName": "WeaponIgnoreEVASIVE_AeroUnit",
+          "TargetStatName": "AeroUnit",
+          "Multi": false,
+          "Type": "EVASIVE"
+        }
+      ],
+      "ActorToHitMods": [
+        {
+          "SourceStatName": "ActorIgnoreDEFENSE_AeroUnit",
+          "TargetStatName": "AeroUnit",
+          "Multi": false,
+          "Type": "DEFENSE"
+        },
+        {
+          "SourceStatName": "ActorABSOLUTE_AeroUnit",
+          "TargetStatName": "AeroUnit",
+          "Multi": false,
+          "Type": "ABSOLUTE"
+        }
+      ]
+    },
+    "DamageModsBySkill": {
+      "DisplayFloatiesOnTrigger": true,
+      "StabilityMods": [
+        {
+          "StatName": "GunneryStabBonus1",
+          "Probability": 0.15,
+          "Multiplier": 1.15
+        }
+      ],
+      "HeatMods": [
+        {
+          "StatName": "GunneryHeatBonus1",
+          "Probability": 0.15,
+          "Multiplier": 1.15
+        }
+      ],
+      "APDmgMods": [],
+      "StdDmgMods": [
+        {
+          "StatName": "GunneryDmgBonus1",
+          "Probability": 0.15,
+          "Multiplier": 1.15
+        }
+      ]
+    },
+    "FlexibleSensorLock": {
+      "FreeActionWithAbility": false,
+      "FreeActionWithStat": false,
+      "FreeActionStatName": "IR_FreeSensorLock",
+      "AlsoAppliesToActiveProbe": false
+    },
+    "ObstructionTweaks": {
+      "DRMechLocs": [
+        "LeftLeg",
+        "RightLeg"
+      ],
+      "DRVehicleLocs": [
+        "Front",
+        "Rear",
+        "Left",
+        "Right"
+      ],
+      "QuadTags": [
+        "unit_quad"
+      ],
+      "ObstructionDRByTags": {
+        "unit_mech": 0.5,
+        "unit_vehicle": 0.5,
+        "unit_quad": 0.25
+      }
+    },
+    "OnWeaponFireOpts": {
+      "SelfKnockdownCheckStatName": "SelfknockdownCheck_OnFire",
+      "SelfKnockdownPilotingFactor": 0.01,
+      "SelfKnockdownBracedFactor": 100,
+      "SelfKnockdownTonnageFactor": 0.01,
+      "SelfKnockdownTonnageBonusThreshold": 100,
+      "SelfKnockdownTonnageBonusFactor": 0.05,
+      "IgnoreSelfKnockdownTag": "Ignore_SelfKnockdown",
+      "SelfInstabilityStatName": "SelfInstability_OnFire",
+      "SelfInstabilityPilotingFactor": 1.5,
+      "SelfInstabilityBracedFactor": 100,
+      "SelfInstabilityTonnageFactor": 0.25,
+      "SelfInstabilityTonnageBonusThreshold": 100,
+      "SelfInstabilityTonnageBonusFactor": 0.05,
+      "IgnoreSelfInstabilityTag": "Ignore_SelfInstability"
+    },
+    "OnWeaponHitOpts": {
+      "ForceShutdownOnHitStat": "OnHitShutdownChance",
+      "IgnoreShutdownTag": "DontTazeMeBro",
+      "ResistShutdownGutsFactor": 0.0325
+    },
+    "PainTolerance": {
+      "ResistPerGuts": 15,
+      "HeadDamageResistPenaltyPerArmorPoint": 2,
+      "HeadHitArmorOnlyResistPenaltyMulti": 0.3,
+      "AmmoExplosionResistPenaltyPerCapacityPercentile": 1,
+      "OverheatResistPenaltyPerHeatPercentile": 1,
+      "KnockdownResistPenalty": 6,
+      "SideLocationDestroyedResistPenalty": 10,
+      "CTLocationDestroyedResistPenalty": 10
+    },
+    "ScaledStructure": {
+      "DefaultScale": {
+        "Mod": 0,
+        "Multi": 1
+      },
+      "ContractScaling": {},
+      "StoryScale": {
+        "Mod": 0,
+        "Multi": 1
+      },
+      "UseStoryScale": false,
+      "MinDifficulty": 1,
+      "MaxDifficulty": 10,
+      "DifficultyScaling": {
+        "1": {
+          "Mod": 5,
+          "Multi": 1
+        },
+        "2": {
+          "Mod": 10,
+          "Multi": 1.25
+        },
+        "3": {
+          "Mod": 15,
+          "Multi": 1.5
+        },
+        "4": {
+          "Mod": 20,
+          "Multi": 2
+        },
+        "5": {
+          "Mod": 25,
+          "Multi": 2.5
+        },
+        "6": {
+          "Mod": 30,
+          "Multi": 3
+        },
+        "7": {
+          "Mod": 35,
+          "Multi": 3.5
+        },
+        "8": {
+          "Mod": 40,
+          "Multi": 4
+        },
+        "9": {
+          "Mod": 45,
+          "Multi": 4.5
+        },
+        "10": {
+          "Mod": 50,
+          "Multi": 5
+        },
+        "11": {
+          "Mod": 55,
+          "Multi": 5.5
+        },
+        "12": {
+          "Mod": 60,
+          "Multi": 6
+        }
+      }
+    },
+    "SpawnProtection": {
+      "ApplyGuard": true,
+      "EvasionPips": 8,
+      "ApplyToEnemies": true,
+      "ApplyToAllies": true,
+      "ApplyToNeutrals": true,
+      "ApplyToReinforcements": true
+    },
+    "TurretArmorAndStructure": {
+      "StructureMultiplierTurret": 0,
+      "ArmorMultiplierTurret": 0
+    }
+  },
+  "Misc": {
+    "DifficultyUIScaling": {
+      "StartOnlyScalar": 40,
+      "StartOnlyPositionY": 40,
+      "RegularPositionY": 40
+    },
+    "MechLabRefitReqs": {
+      "MechLabRefitReqs": {
+        "requires_refitHarness": "argoUpgrade_mechBay_refitHarness"
+      }
+    }
+  },
+  "Store": {
+    "QuantityOnShift": 5,
+    "QuantityOnControl": 20
+  }
+}

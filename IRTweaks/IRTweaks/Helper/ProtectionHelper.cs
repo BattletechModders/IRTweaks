@@ -11,22 +11,22 @@ namespace IRTweaks.Helper
         {
             if (actor is Turret turret)
             {
-                Mod.Log.Info?.Write($" Spawn protection skipping turret:{CombatantUtils.Label(actor)}");
+                Mod.Log.Info?.Log($" Spawn protection skipping turret:{CombatantUtils.Label(actor)}");
                 return;
             }
 
             if (!ModState.SpawnProtectedUnits.Contains(actor.GUID))
             {
-                Mod.Log.Info?.Write($" Spawn protecting actor: {actor.DistinctId()}");
+                Mod.Log.Info?.Log($" Spawn protecting actor: {actor.DistinctId()}");
                 if (Mod.Config.Combat.SpawnProtection.ApplyGuard)
                 {
-                    Mod.Log.Info?.Write($" -- applying Braced state");
+                    Mod.Log.Info?.Log($" -- applying Braced state");
                     actor.ApplyBraced();
                 }
 
                 if (Mod.Config.Combat.SpawnProtection.EvasionPips > 0)
                 {
-                    Mod.Log.Info?.Write($" -- setting evasion pips to: {Mod.Config.Combat.SpawnProtection.EvasionPips}");
+                    Mod.Log.Info?.Log($" -- setting evasion pips to: {Mod.Config.Combat.SpawnProtection.EvasionPips}");
                     actor.EvasivePipsCurrent = Mod.Config.Combat.SpawnProtection.EvasionPips;
                     actor.EvasivePipsTotal = actor.EvasivePipsCurrent;
                     SharedState.Combat.MessageCenter.PublishMessage(new EvasiveChangedMessage(actor.GUID, actor.EvasivePipsCurrent));
@@ -36,34 +36,34 @@ namespace IRTweaks.Helper
             }
             else
             {
-                Mod.Log.Info?.Write($"Actor: {actor.DistinctId()} already protected, skipping.");
+                Mod.Log.Info?.Log($"Actor: {actor.DistinctId()} already protected, skipping.");
             }
 
         }
 
         public static void ProtectActors(List<AbstractActor> actorsToProtect)
         {
-            Mod.Log.Info?.Write($"Applying spawn protection to {actorsToProtect.Count} units");
+            Mod.Log.Info?.Log($"Applying spawn protection to {actorsToProtect.Count} units");
             foreach (AbstractActor actor in actorsToProtect)
             {
                 if (actor is Turret turret)
                 {
-                    Mod.Log.Info?.Write($" Spawn protection skipping turret:{CombatantUtils.Label(actor)}");
+                    Mod.Log.Info?.Log($" Spawn protection skipping turret:{CombatantUtils.Label(actor)}");
                     continue;
                 }
 
                 if (!ModState.SpawnProtectedUnits.Contains(actor.GUID))
                 {
-                    Mod.Log.Info?.Write($" Spawn protecting actor: {actor.DistinctId()}");
+                    Mod.Log.Info?.Log($" Spawn protecting actor: {actor.DistinctId()}");
                     if (Mod.Config.Combat.SpawnProtection.ApplyGuard)
                     {
-                        Mod.Log.Info?.Write($" -- applying Braced state");
+                        Mod.Log.Info?.Log($" -- applying Braced state");
                         actor.ApplyBraced();
                     }
 
                     if (Mod.Config.Combat.SpawnProtection.EvasionPips > 0)
                     {
-                        Mod.Log.Info?.Write($" -- setting evasion pips to: {Mod.Config.Combat.SpawnProtection.EvasionPips}");
+                        Mod.Log.Info?.Log($" -- setting evasion pips to: {Mod.Config.Combat.SpawnProtection.EvasionPips}");
                         actor.EvasivePipsCurrent = Mod.Config.Combat.SpawnProtection.EvasionPips;
                         actor.EvasivePipsTotal = actor.EvasivePipsCurrent;
                         SharedState.Combat.MessageCenter.PublishMessage(new EvasiveChangedMessage(actor.GUID, actor.EvasivePipsCurrent));
@@ -73,7 +73,7 @@ namespace IRTweaks.Helper
                 }
                 else
                 {
-                    Mod.Log.Info?.Write($"Actor: {actor.DistinctId()} already protected, skipping.");
+                    Mod.Log.Info?.Log($"Actor: {actor.DistinctId()} already protected, skipping.");
                 }
             }
         }

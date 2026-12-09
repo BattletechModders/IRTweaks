@@ -33,27 +33,27 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.UnitStartingArmor.ContainsKey(__instance.GUID))
             {
                 ModState.UnitStartingArmor.Add(__instance.GUID, __instance.CurrentArmor);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to UnitStartingArmor with CurrentArmor... this should have been done already though.");
             }
 
             if (!ModState.UnitCurrentArmor.ContainsKey(__instance.GUID))
             {
                 ModState.UnitCurrentArmor.Add(__instance.GUID, __instance.CurrentArmor);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to UnitStartingArmor with CurrentArmor... this should have been done already though.");
             }
 
             if (__instance.CurrentArmor > ModState.UnitCurrentArmor[__instance.GUID])
             {
                 sim.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat, true);
-                Mod.Log.Info?.Write($"CHEATDETECTION: Caught you, you little shit. Cheated armor.");
+                Mod.Log.Info?.Log($"CHEATDETECTION: Caught you, you little shit. Cheated armor.");
             }
 
             if (__instance.CurrentArmor > ModState.UnitStartingArmor[__instance.GUID])
             {
                 sim.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat, true);
-                Mod.Log.Info?.Write($"CHEATDETECTION: Caught you, you little shit. Cheated armor.");
+                Mod.Log.Info?.Log($"CHEATDETECTION: Caught you, you little shit. Cheated armor.");
             }
 
             ModState.UnitCurrentArmor[__instance.GUID] = __instance.CurrentArmor;
@@ -71,7 +71,7 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.UnitCurrentHeat.ContainsKey(__instance.GUID))
             {
                 ModState.UnitCurrentHeat.Add(__instance.GUID, __instance.CurrentHeat);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to UnitCurrentHeat with CurrentHeat value... this should have been done already though.");
             }
 
@@ -97,14 +97,14 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.UnitCurrentHeat.ContainsKey(__instance.GUID))
             {
                 ModState.UnitCurrentHeat.Add(__instance.GUID, __instance.CurrentHeat);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to UnitCurrentHeat with CurrentHeat value... this should have been done already though.");
             }
 
             if (__instance.CurrentHeat != ModState.UnitCurrentHeat[__instance.GUID])
             {
                 sim.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat, true);
-                Mod.Log.Info?.Write($"CHEATDETECTION: Caught you, you little shit. Cheated heat.");
+                Mod.Log.Info?.Log($"CHEATDETECTION: Caught you, you little shit. Cheated heat.");
             }
         }
     }
@@ -164,7 +164,7 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.PilotDefCurrentFreeXP.ContainsKey(__instance.Description.Id))
             {
                 ModState.PilotDefCurrentFreeXP.Add(__instance.Description.Id, __instance.ExperienceUnspent);
-                Mod.Log.Info?.Write($"CHEATDETECTION: Added key to PilotCurrentXP with ExperienceUnspent value.");
+                Mod.Log.Info?.Log($"CHEATDETECTION: Added key to PilotCurrentXP with ExperienceUnspent value.");
             }
         }
     }
@@ -184,12 +184,12 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.PilotCurrentFreeXP.ContainsKey(__instance.GUID))
             {
                 ModState.PilotCurrentFreeXP.Add(__instance.GUID, __instance.UnspentXP);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: {__instance.Description.Id}: Added key {__instance.GUID} for {__instance.Callsign} Set ExperienceUnspent to UnspentXP value {__instance.UnspentXP} at FromPilotDef.");
             }
 
             ModState.PilotCurrentFreeXP[__instance.GUID] = __instance.pilotDef.ExperienceUnspent;
-            Mod.Log.Info?.Write(
+            Mod.Log.Info?.Log(
                 $"CHEATDETECTION: {__instance.Description.Id}: key {__instance.GUID} for {__instance.Callsign}  PilotCurrentXP for now {ModState.PilotCurrentFreeXP[__instance.GUID]} after setting to {__instance.pilotDef.ExperienceUnspent} at FromPilotDef, Post.");
         }
     }
@@ -208,13 +208,13 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.PilotCurrentFreeXP.ContainsKey(__instance.GUID))
             {
                 ModState.PilotCurrentFreeXP.Add(__instance.GUID, __instance.UnspentXP);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: {__instance.Description.Id}: Added key {__instance.GUID} to PilotCurrentXP with {__instance.UnspentXP} UnspentXP value at AddExperience, Post.");
                 return;
             }
 
             ModState.PilotCurrentFreeXP[__instance.GUID] += value;
-            Mod.Log.Info?.Write(
+            Mod.Log.Info?.Log(
                 $"CHEATDETECTION: {__instance.Description.Id}: {__instance.GUID} PilotCurrentXP now {ModState.PilotCurrentFreeXP[__instance.GUID]} after adding {value} at AddExperience, Post.");
         }
     }
@@ -237,7 +237,7 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.PilotCurrentFreeXP.ContainsKey(__instance.GUID))
             {
                 ModState.PilotCurrentFreeXP.Add(__instance.GUID, __instance.UnspentXP);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: {__instance.Description.Id}: Added key {__instance.GUID} for {__instance.Callsign} to PilotCurrentXP with {__instance.UnspentXP} UnspentXP value at SpendExperience, Pre.");
             }
         }
@@ -249,15 +249,15 @@ namespace IRTweaks.Modules.Misc
             if (String.IsNullOrEmpty(__instance.GUID)) return;
 
             ModState.PilotCurrentFreeXP[__instance.GUID] -= (int)value;
-            Mod.Log.Info?.Write(
+            Mod.Log.Info?.Log(
                 $"CHEATDETECTION: {__instance.Description.Id}: {__instance.GUID} pilot UnspentXP was {__instance.UnspentXP} after subtracting {value} at SpendExperience, Post.");
             if (__instance.UnspentXP != ModState.PilotCurrentFreeXP[__instance.GUID])
             {
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: {__instance.Description.Id}:  {__instance.GUID} pilot UnspentXP was {__instance.UnspentXP} but state variable was {ModState.PilotCurrentFreeXP[__instance.GUID]}.");
                 sim.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat,
                     "XP: at Pilot.SpendExperience");
-                Mod.Log.Info?.Write($"CHEATDETECTION: Caught you, you little shit. Cheated experience.");
+                Mod.Log.Info?.Log($"CHEATDETECTION: Caught you, you little shit. Cheated experience.");
 
                 if (Mod.Config.CheatDetection.CheatDetectionNotify)
                     GenericPopupBuilder
@@ -284,12 +284,12 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.PilotCurrentFreeXP.ContainsKey(__instance.curPilot.GUID))
             {
                 ModState.PilotCurrentFreeXP.Add(__instance.curPilot.GUID, __instance.curPilot.UnspentXP);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: {__instance.curPilot.Description.Id}: Added key  {__instance.curPilot.GUID}  to PilotCurrentXP with UnspentXP {__instance.curPilot.UnspentXP} but should have been done already. At OnPilotReset, Post.");
             }
 
             ModState.PilotCurrentFreeXP[__instance.curPilot.GUID] = __instance.curPilot.UnspentXP;
-            Mod.Log.Info?.Write(
+            Mod.Log.Info?.Log(
                 $"CHEATDETECTION: {__instance.curPilot.Description.Id}:  {__instance.curPilot.GUID} Free XP state was {ModState.PilotCurrentFreeXP[__instance.curPilot.GUID]} after changing to basePilot {__instance.curPilot.UnspentXP} at OnPilotReset, Post.");
         }
     }
@@ -310,12 +310,12 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.PilotCurrentFreeXP.ContainsKey(curPilot.GUID))
             {
                 ModState.PilotCurrentFreeXP.Add(curPilot.GUID, curPilot.UnspentXP);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: {curPilot.Description.Id}: Added key  {curPilot.GUID} to PilotCurrentXP with UnspentXP {curPilot.UnspentXP} but should have been done already. At SGBarracksWidget.ReceiveButtonPress, Post.");
             }
 
             ModState.PilotCurrentFreeXP[curPilot.GUID] = curPilot.UnspentXP;
-            Mod.Log.Info?.Write(
+            Mod.Log.Info?.Log(
                 $"CHEATDETECTION: {curPilot.Description.Id}:  {curPilot.GUID} Free XP state was {ModState.PilotCurrentFreeXP[curPilot.GUID]} after changing to basePilot {curPilot.UnspentXP} At SGBarracksWidget.ReceiveButtonPress, Post.");
         }
     }
@@ -338,12 +338,12 @@ namespace IRTweaks.Modules.Misc
                 if (!ModState.PilotCurrentFreeXP.ContainsKey(__instance.curPilot.GUID))
                 {
                     ModState.PilotCurrentFreeXP.Add(__instance.curPilot.GUID, __instance.curPilot.UnspentXP);
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"CHEATDETECTION: {__instance.curPilot.Description.Id}: Added key  {__instance.curPilot.GUID} to PilotCurrentXP with UnspentXP {__instance.curPilot.UnspentXP} but should have been done already. At SGBarracksAdvancementPanel.OnValueClick, Pre.");
                 }
 
                 ModState.PilotCurrentFreeXP[__instance.curPilot.GUID] = __instance.basePilot.UnspentXP;
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: {__instance.curPilot.Description.Id}:  {__instance.curPilot.GUID} Free XP state was {ModState.PilotCurrentFreeXP[__instance.curPilot.GUID]} after changing to basePilot {__instance.curPilot.UnspentXP} At SGBarracksAdvancementPanel.OnValueClick, Pre.");
             }
         }
@@ -365,13 +365,13 @@ namespace IRTweaks.Modules.Misc
                 if (!ModState.PilotCurrentFreeXP.ContainsKey(pilot.GUID))
                 {
                     ModState.PilotCurrentFreeXP.Add(pilot.GUID, pilot.UnspentXP);
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"CHEATDETECTION: {pilot.Description.Id}: Added {pilot.GUID}  key to PilotCurrentXP with UnspentXP {pilot.UnspentXP} on SGBarracksAdvancementPanel Close, post.");
                 }
                 else
                 {
                     ModState.PilotCurrentFreeXP[pilot.GUID] = pilot.UnspentXP;
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"CHEATDETECTION: {pilot.Description.Id}: Set tracker {pilot.GUID} PilotCurrentXP with UnspentXP {pilot.UnspentXP} on SGBarracksAdvancementPanel Close, post.");
                 }
             }
@@ -392,7 +392,7 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.SimGameFunds.ContainsKey(__instance.InstanceGUID))
             {
                 ModState.SimGameFunds.Add(__instance.InstanceGUID, __instance.Funds);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to SimGameFunds with Funds {__instance.Funds}; this should have been done already...WTF. At AddFunds, Pre.");
             }
 
@@ -400,7 +400,7 @@ namespace IRTweaks.Modules.Misc
             {
                 __instance.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat,
                     "FUNDS: SGS.AddFunds - Pre");
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Caught you, you little shit. Cheated money. SGS Funds: {__instance.Funds} while tracker funds {ModState.SimGameFunds[__instance.InstanceGUID]} at AddFunds, Pre");
             }
         }
@@ -410,7 +410,7 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.SimGameFunds.ContainsKey(__instance.InstanceGUID))
             {
                 ModState.SimGameFunds.Add(__instance.InstanceGUID, __instance.Funds);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to SimGameFunds with Funds {__instance.Funds}; this should have been done already...WTF. At Addfunds, Post");
             }
 
@@ -419,7 +419,7 @@ namespace IRTweaks.Modules.Misc
             {
                 __instance.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat,
                     "FUNDS: SGS.AddFunds - Post");
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Caught you, you little shit. Cheated money. SGS Funds: {__instance.Funds} while tracker funds {ModState.SimGameFunds[__instance.InstanceGUID]} after adding {val} at AddFunds, Post");
 
                 if (Mod.Config.CheatDetection.CheatDetectionNotify)
@@ -458,7 +458,7 @@ namespace IRTweaks.Modules.Misc
                         if (!ModState.PilotCurrentFreeXP.ContainsKey(pilot.GUID))
                         {
                             ModState.PilotCurrentFreeXP.Add(pilot.GUID, pilot.UnspentXP);
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 $"CHEATDETECTION: Added key  {pilot.GUID}  to ExperienceUnspent with ExperienceUnspent {pilot.UnspentXP}; this should have been done already...WTF. At SetSimGameStat, Post.");
                         }
 
@@ -472,11 +472,11 @@ namespace IRTweaks.Modules.Misc
                             ModState.PilotCurrentFreeXP[pilot.GUID] += val;
                             if (pilot.UnspentXP != ModState.PilotCurrentFreeXP[pilot.GUID])
                             {
-                                Mod.Log.Info?.Write(
+                                Mod.Log.Info?.Log(
                                     $"CHEATDETECTION: {pilot.Description.Id}: {pilot.GUID} pilot UnspentXP was {pilot.UnspentXP} but state variable was {ModState.PilotCurrentFreeXP[pilot.GUID]}. At SetSimGameStat, Post.");
                                 sim.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat,
                                     "XP: at SGS.SetSimGameStat");
-                                Mod.Log.Info?.Write(
+                                Mod.Log.Info?.Log(
                                     $"CHEATDETECTION: Caught you, you little shit. Cheated experience.");
 
                                 if (Mod.Config.CheatDetection.CheatDetectionNotify)
@@ -501,7 +501,7 @@ namespace IRTweaks.Modules.Misc
                     if (!ModState.SimGameFunds.ContainsKey(sim.InstanceGUID))
                     {
                         ModState.SimGameFunds.Add(sim.InstanceGUID, sim.Funds);
-                        Mod.Log.Info?.Write(
+                        Mod.Log.Info?.Log(
                             $"CHEATDETECTION: Added key to SimGameFunds with Funds {sim.Funds}; this should have been done already...WTF, At SetSimGameStat, Post.");
                     }
 
@@ -517,7 +517,7 @@ namespace IRTweaks.Modules.Misc
                         {
                             sim.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat,
                                 "FUNDS: At SGS.SetSimGameStat");
-                            Mod.Log.Info?.Write(
+                            Mod.Log.Info?.Log(
                                 $"CHEATDETECTION: Caught you, you little shit. Cheated money. SGS Funds: {sim.Funds} while tracker funds {ModState.SimGameFunds[sim.InstanceGUID]} after adding {stat}. At SetSimGameStat, Post.");
 
                             if (Mod.Config.CheatDetection.CheatDetectionNotify)
@@ -555,13 +555,13 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.SimGameFunds.ContainsKey(__instance.InstanceGUID))
             {
                 ModState.SimGameFunds.Add(__instance.InstanceGUID, __instance.Funds);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to SimGameFunds with Funds {__instance.Funds} on rehydrate, post.");
             }
             else
             {
                 ModState.SimGameFunds[__instance.InstanceGUID] = __instance.Funds;
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Set ModState.SimGameFunds to {__instance.Funds} on rehydrate, post.");
             }
 
@@ -573,13 +573,13 @@ namespace IRTweaks.Modules.Misc
                 if (!ModState.PilotCurrentFreeXP.ContainsKey(pilot.GUID))
                 {
                     ModState.PilotCurrentFreeXP.Add(pilot.GUID, pilot.UnspentXP);
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"CHEATDETECTION: {pilot.Description.Id}: Added {pilot.GUID}  key to PilotCurrentXP with UnspentXP {pilot.UnspentXP} on rehydrate, post.");
                 }
                 else
                 {
                     ModState.PilotCurrentFreeXP[pilot.GUID] = pilot.UnspentXP;
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"CHEATDETECTION: {pilot.Description.Id}: Set tracker {pilot.GUID} PilotCurrentXP with UnspentXP {pilot.UnspentXP} on rehydrate, post.");
                 }
             }
@@ -601,7 +601,7 @@ namespace IRTweaks.Modules.Misc
             if (!ModState.SimGameFunds.ContainsKey(__instance.InstanceGUID))
             {
                 ModState.SimGameFunds.Add(__instance.InstanceGUID, __instance.Funds);
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Added key to SimGameFunds with Funds {__instance.Funds} on dehydrate, pre.");
             }
 
@@ -609,7 +609,7 @@ namespace IRTweaks.Modules.Misc
             {
                 __instance.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat,
                     "FUNDS: At SGS.Dehydrate");
-                Mod.Log.Info?.Write(
+                Mod.Log.Info?.Log(
                     $"CHEATDETECTION: Caught you, you little shit. Cheated money. SGS Funds: {__instance.Funds} while tracker funds {ModState.SimGameFunds[__instance.InstanceGUID]} on dehydrate, pre");
 
                 if (Mod.Config.CheatDetection.CheatDetectionNotify)
@@ -632,17 +632,17 @@ namespace IRTweaks.Modules.Misc
                 if (!ModState.PilotCurrentFreeXP.ContainsKey(pilot.GUID))
                 {
                     ModState.PilotCurrentFreeXP.Add(pilot.GUID, pilot.UnspentXP);
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"CHEATDETECTION: {pilot.Description.Id}: Added key {pilot.GUID} to PilotCurrentXP with UnspentXP {pilot.UnspentXP} on dehydrate, pre.");
                 }
 
                 if (pilot.UnspentXP != ModState.PilotCurrentFreeXP[pilot.GUID])
                 {
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"CHEATDETECTION: {pilot.Description.Id}: {pilot.GUID} pilot UnspentXP was {pilot.UnspentXP} but state variable was {ModState.PilotCurrentFreeXP[pilot.GUID]} on dehydrate, pre.");
                     __instance.CompanyStats.AddStatistic(Mod.Config.CheatDetection.CheatDetectionStat,
                         "XP: At SGS.Dehydrate");
-                    Mod.Log.Info?.Write($"CHEATDETECTION: Caught you, you little shit. Cheated experience.");
+                    Mod.Log.Info?.Log($"CHEATDETECTION: Caught you, you little shit. Cheated experience.");
 
                     if (Mod.Config.CheatDetection.CheatDetectionNotify)
                         GenericPopupBuilder

@@ -24,13 +24,13 @@ namespace IRTweaks.Modules.Misc
                             var sim = UnityGameInstance.BattleTechGame.Simulation;
                             if (!sim.CompanyStats.ContainsStatistic(simGameStat.name))
                             {
-                                Mod.Log.Info?.Write(
+                                Mod.Log.Info?.Log(
                                     $"DiffMods: Something wrong here, we should have added the stat 'IRTweaks_DiffMod' to company stats already.");
                             }
                             else
                             {
                                 sim.DifficultySettings.RefreshCareerScoreMultiplier();
-                                Mod.Log.Info?.Write(
+                                Mod.Log.Info?.Log(
                                     $"DiffMods: Found IRTweaks_DiffMod in stat results, refreshing difficulty modifier.");
                             }
                         }
@@ -79,7 +79,7 @@ namespace IRTweaks.Modules.Misc
             var irMod = sim.CompanyStats.GetValue<float>("IRTweaks_DiffMod");
 
             __instance.curCareerModifier += irMod;
-            Mod.Log.Info?.Write(
+            Mod.Log.Info?.Log(
                 $"DiffMods: Adding IRMod {irMod} to current career mod {curMod} for final career difficulty modifier {__instance.curCareerModifier}.");
 
             __runOriginal = false;

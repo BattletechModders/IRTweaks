@@ -16,7 +16,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGContractsWidget __instance)
             {
-                Mod.Log.Trace?.Write($"SGCW:I - entered.");
+                Mod.Log.Trace?.Log($"SGCW:I - entered.");
 
                 RectTransform clRT = __instance.ContractList.GetComponent<RectTransform>();
                 if (clRT != null)
@@ -27,7 +27,7 @@ namespace IRTweaks.Modules.UI
                 }
                 else
                 {
-                    Mod.Log.Info?.Write("ContractList rectTransform is null!");
+                    Mod.Log.Info?.Log("ContractList rectTransform is null!");
                 }
             }
         }
@@ -39,7 +39,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance)
             {
-                Mod.Log.Trace?.Write($"SGNB:RFTP - entered button {__instance.text.GetParsedText()} with {__instance.flyoutButtonCount} flyout buttons for ID: {__instance.ID}");
+                Mod.Log.Trace?.Log($"SGNB:RFTP - entered button {__instance.text.GetParsedText()} with {__instance.flyoutButtonCount} flyout buttons for ID: {__instance.ID}");
                 if (__instance.ID != DropshipLocation.CPT_QUARTER && !__instance.text.text.Contains("CMD Staff"))
                 {
                     foreach (SGNavFlyoutButton flyoutButton in __instance.FlyoutButtonList)
@@ -57,7 +57,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance, DropshipType shipType)
             {
-                Mod.Log.Trace?.Write($"SGNB:SSATSD - entered shipType:{shipType} for ID: {__instance.ID}");
+                Mod.Log.Trace?.Log($"SGNB:SSATSD - entered shipType:{shipType} for ID: {__instance.ID}");
                 if (__instance.ID != DropshipLocation.CPT_QUARTER && !__instance.text.text.Contains("CMD Staff"))
                 {
                     foreach (SGNavFlyoutButton flyoutButton in __instance.FlyoutButtonList)
@@ -75,7 +75,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance, PointerEventData eventData)
             {
-                Mod.Log.Trace?.Write($"SGNB:OPE - entered.");
+                Mod.Log.Trace?.Log($"SGNB:OPE - entered.");
                 if (__instance.ID != DropshipLocation.CPT_QUARTER && !__instance.text.text.Contains("CMD Staff"))
                 {
                     foreach (SGNavFlyoutButton flyoutButton in __instance.FlyoutButtonList)
@@ -93,7 +93,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance)
             {
-                Mod.Log.Debug?.Write($"SGNB:OC - button clicked for ID: {__instance.ID}");
+                Mod.Log.Debug?.Log($"SGNB:OC - button clicked for ID: {__instance.ID}");
                 SimGameState simulation = UnityGameInstance.BattleTechGame.Simulation;
 
                 switch (__instance.ID)
@@ -169,14 +169,14 @@ namespace IRTweaks.Modules.UI
                 if (sgs.CameraController.betweenRoomTransitionTime == 0f && sgs.CameraController.inRoomTransitionTime == 0f)
                 {
                     // Check for a 0 animation time on SGRoomManager; if set, BTPerfFix is active and we need to force a transition
-                    Mod.Log.Info?.Write($"DEBUG - calling SetSubroom for location:{location} and menuType:{menuType}!");
+                    Mod.Log.Info?.Log($"DEBUG - calling SetSubroom for location:{location} and menuType:{menuType}!");
                     sgs.RoomManager.ChangeRoom(location);
                     sgs.RoomManager.SetSubRoom(location, menuType);
                 }
                 else
                 {
                     // Let the animation happen via the queued activation
-                    Mod.Log.Info?.Write("DEBUG - calling SetQueuedUIActivationID!");
+                    Mod.Log.Info?.Log("DEBUG - calling SetQueuedUIActivationID!");
                     sgnwl.SetQueuedUIActivationID(menuType, location);
                 }
             }
@@ -190,7 +190,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationWidgetLeft __instance)
             {
-                Mod.Log.Info?.Write($"SGNWL:I - entered with instanceType: {__instance.GetType()}.");
+                Mod.Log.Info?.Log($"SGNWL:I - entered with instanceType: {__instance.GetType()}.");
 
                 __instance.shipMap.gameObject.SetActive(false);
 
@@ -211,7 +211,7 @@ namespace IRTweaks.Modules.UI
             {
                 if (!__runOriginal) return;
 
-                Mod.Log.Debug?.Write($"SGNB:FC - button clicked for ID: {__instance.ID} for menuType:{buttonID} with transition:{SimGameCameraController.TransitionInProgress}");
+                Mod.Log.Debug?.Log($"SGNB:FC - button clicked for ID: {__instance.ID} for menuType:{buttonID} with transition:{SimGameCameraController.TransitionInProgress}");
                 // Skip if there's already a transition in progress
                 if (SimGameCameraController.TransitionInProgress) { return; }
 
@@ -240,7 +240,7 @@ namespace IRTweaks.Modules.UI
                 {
                     if (!IsShopActive(simState))
                     {
-                        Mod.Log.Info?.Write("Faction reputation too low, disabling store button.");
+                        Mod.Log.Info?.Log("Faction reputation too low, disabling store button.");
                         SGNavigationList_Start.storeButton.SetState(ButtonState.Disabled);
                     }
                 }
@@ -261,13 +261,13 @@ namespace IRTweaks.Modules.UI
             {
                 if (__instance.navParent != null)
                 {
-                    Mod.Log.Info?.Write($"SGNL:Start - adding new button.");
+                    Mod.Log.Info?.Log($"SGNL:Start - adding new button.");
                     SimGameState simulation = UnityGameInstance.BattleTechGame.Simulation;
 
                     try
                     {
                         // Create the store button
-                        Mod.Log.Info?.Write(" - Creating store button");
+                        Mod.Log.Info?.Log(" - Creating store button");
                         GameObject storeButtonGO = GameObject.Instantiate(__instance.argoButton.gameObject);
                         storeButtonGO.SetActive(true);
                         storeButtonGO.transform.position = __instance.argoButton.gameObject.transform.position;
@@ -281,7 +281,7 @@ namespace IRTweaks.Modules.UI
                             LazySingletonBehavior<UIManager>.Instance.UILookAndColorConstants.DropshipRoomCaptainsQuartersIcon, simulation);
 
                         // Create the staff button
-                        Mod.Log.Info?.Write(" - Creating staff button");
+                        Mod.Log.Info?.Log(" - Creating staff button");
                         GameObject staffButtonGO = GameObject.Instantiate(__instance.argoButton.gameObject);
                         staffButtonGO.SetActive(true);
                         staffButtonGO.transform.position = __instance.argoButton.gameObject.transform.position;
@@ -304,7 +304,7 @@ namespace IRTweaks.Modules.UI
                         }
 
                         // Create the memorial button
-                        Mod.Log.Info?.Write(" - Creating memorial button");
+                        Mod.Log.Info?.Log(" - Creating memorial button");
                         GameObject memorialButtonGO = GameObject.Instantiate(__instance.argoButton.gameObject);
                         memorialButtonGO.SetActive(true);
                         memorialButtonGO.transform.position = __instance.argoButton.gameObject.transform.position;
@@ -321,7 +321,7 @@ namespace IRTweaks.Modules.UI
                     }
                     catch (Exception e)
                     {
-                        Mod.Log.Info?.Write("Error: " + e.Message);
+                        Mod.Log.Info?.Log("Error: " + e.Message);
                     }
 
                 }
