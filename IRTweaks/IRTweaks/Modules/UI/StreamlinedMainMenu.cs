@@ -9,14 +9,14 @@ namespace IRTweaks.Modules.UI
     {
 
         [HarmonyPatch(typeof(SGContractsWidget), "Init")]
-        [HarmonyPatch(new Type[] { typeof(SimGameState), typeof(Action<bool>) })]
+        [HarmonyPatch([typeof(SimGameState), typeof(Action<bool>)])]
         public static class SGContractsWidget_Init
         {
             static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu; }
 
             static void Postfix(SGContractsWidget __instance)
             {
-                Mod.Log.Trace?.Log($"SGCW:I - entered.");
+                Mod.Log.Trace?.Log("SGContractsWidget:Init - entered.");
 
                 RectTransform clRT = __instance.ContractList.GetComponent<RectTransform>();
                 if (clRT != null)
@@ -39,7 +39,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance)
             {
-                Mod.Log.Trace?.Log($"SGNB:RFTP - entered button {__instance.text.GetParsedText()} with {__instance.flyoutButtonCount} flyout buttons for ID: {__instance.ID}");
+                Mod.Log.Trace?.Log($"SGNavigationButton:ResetFlyoutsToPrefab - entered button {__instance?.text?.GetParsedText()} with {__instance?.flyoutButtonCount} flyout buttons for ID: {__instance?.ID}");
                 if (__instance.ID != DropshipLocation.CPT_QUARTER && !__instance.text.text.Contains("CMD Staff"))
                 {
                     foreach (SGNavFlyoutButton flyoutButton in __instance.FlyoutButtonList)
@@ -57,7 +57,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance, DropshipType shipType)
             {
-                Mod.Log.Trace?.Log($"SGNB:SSATSD - entered shipType:{shipType} for ID: {__instance.ID}");
+                Mod.Log.Trace?.Log($"SGNavigationButton:SetStateAccordingToSimDropship - entered shipType:{shipType} for ID: {__instance?.ID}");
                 if (__instance.ID != DropshipLocation.CPT_QUARTER && !__instance.text.text.Contains("CMD Staff"))
                 {
                     foreach (SGNavFlyoutButton flyoutButton in __instance.FlyoutButtonList)
@@ -75,7 +75,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance, PointerEventData eventData)
             {
-                Mod.Log.Trace?.Log($"SGNB:OPE - entered.");
+                Mod.Log.Trace?.Log($"SGNavigationButton:OnPointerEnter - entered.");
                 if (__instance.ID != DropshipLocation.CPT_QUARTER && !__instance.text.text.Contains("CMD Staff"))
                 {
                     foreach (SGNavFlyoutButton flyoutButton in __instance.FlyoutButtonList)
@@ -93,7 +93,7 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationButton __instance)
             {
-                Mod.Log.Debug?.Log($"SGNB:OC - button clicked for ID: {__instance.ID}");
+                Mod.Log.Trace?.Log($"SGNavigationButton:OnClick - button clicked for ID: {__instance?.ID}  text: '{__instance?.text?.text}'");
                 SimGameState simulation = UnityGameInstance.BattleTechGame.Simulation;
 
                 switch (__instance.ID)
@@ -102,65 +102,76 @@ namespace IRTweaks.Modules.UI
                         QueueOrForceActivation(DropshipMenuType.Contract, __instance.ID, __instance.buttonParent.navParent, simulation);
                         if (SGNavigationButton_FlyoutClicked.ClickedID != DropshipMenuType.INVALID_UNSET)
                         {
-                            if (__instance.text.text.Contains("CMD Staff"))
+                            if (String.Equals(__instance.text.text, ModConsts.BUTTON_CMD_STAFF_LABEL, StringComparison.InvariantCulture))
                             {
                                 switch (SGNavigationButton_FlyoutClicked.ClickedID)
                                 {
                                     case DropshipMenuType.Darius:
                                     case DropshipMenuType.Alexander:
-                                        QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.CMD_CENTER, __instance.buttonParent.navParent, simulation);
+                                        if (simulation.CurRoomState != DropshipLocation.CMD_CENTER)
+                                        {
+                                            Mod.Log.Debug?.Log("Queuing transiton to CMD Center screen.");
+                                            QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.CMD_CENTER, __instance.buttonParent.navParent, simulation);
+                                        }
                                         break;
                                     case DropshipMenuType.Yang:
-                                        QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.MECH_BAY, __instance.buttonParent.navParent, simulation);
+                                        if (simulation.CurRoomState != DropshipLocation.MECH_BAY)
+                                        {
+                                            Mod.Log.Debug?.Log("Queuing transiton to Mech Bay screen.");
+                                            QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.MECH_BAY, __instance.buttonParent.navParent, simulation);
+                                        }
                                         break;
                                     case DropshipMenuType.Sumire:
-                                        QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.NAVIGATION, __instance.buttonParent.navParent, simulation);
+                                        if (simulation.CurRoomState != DropshipLocation.NAVIGATION)
+                                        {
+                                            Mod.Log.Debug?.Log("Queuing transiton to Navigation screen.");
+                                            QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.NAVIGATION, __instance.buttonParent.navParent, simulation);
+                                        }
                                         break;
                                     case DropshipMenuType.Farah:
-                                        QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.ENGINEERING, __instance.buttonParent.navParent, simulation);
+                                        if (simulation.CurRoomState != DropshipLocation.ENGINEERING)
+                                        {
+                                            Mod.Log.Debug?.Log("Queuing transiton to Engineering screen.");
+                                            QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.ENGINEERING, __instance.buttonParent.navParent, simulation);
+                                        }
                                         break;
                                     default:
                                         break;
                                 }
                             }
-                            else if (__instance.text.text.Contains("Memorial"))
-                            {
-                                QueueOrForceActivation(SGNavigationButton_FlyoutClicked.ClickedID, DropshipLocation.BARRACKS, __instance.buttonParent.navParent, simulation);
-                            }
                             SGNavigationButton_FlyoutClicked.ClickedID = DropshipMenuType.INVALID_UNSET;
                         }
                         break;
                     case DropshipLocation.BARRACKS:
-                        QueueOrForceActivation(DropshipMenuType.Mechwarrior, __instance.ID, __instance.buttonParent.navParent, simulation);
+                        Mod.Log.Debug?.Log("Queuing transiton to BARRACKS screen.");
+                        DropshipMenuType menuType = DropshipMenuType.Mechwarrior;
+                        if (String.Equals(__instance.text.text, ModConsts.BUTTON_MEMORIAL_LABEL))
+                        {
+                            menuType = DropshipMenuType.MemorialWall;
+                        }
+                        QueueOrForceActivation(menuType, __instance.ID, __instance.buttonParent.navParent, simulation);
                         break;
                     case DropshipLocation.ENGINEERING:
+                        Mod.Log.Debug?.Log("Queuing transiton to ENGINEERING screen.");
                         QueueOrForceActivation(DropshipMenuType.ShipUpgrade, __instance.ID, __instance.buttonParent.navParent, simulation);
                         break;
                     case DropshipLocation.MECH_BAY:
+                        Mod.Log.Debug?.Log("Queuing transiton to MECH_BAY screen.");
                         QueueOrForceActivation(DropshipMenuType.MechBay, __instance.ID, __instance.buttonParent.navParent, simulation);
                         break;
                     case DropshipLocation.NAVIGATION:
+                        Mod.Log.Debug?.Log("Queuing transiton to NAVIGATION screen.");
                         QueueOrForceActivation(DropshipMenuType.Navigation, __instance.ID, __instance.buttonParent.navParent, simulation);
                         break;
+                    case DropshipLocation.HIRING:
+                        Mod.Log.Debug?.Log("Queuing transiton to HIRING_HALL screen.");
+                        QueueOrForceActivation(DropshipMenuType.HiringHall, __instance.ID, __instance.buttonParent.navParent, simulation);
+                        break;
+                    case DropshipLocation.SHOP:
+                        Mod.Log.Debug?.Log("Queuing transiton to SHOP screen.");
+                        QueueOrForceActivation(DropshipMenuType.Shop, __instance.ID, __instance.buttonParent.navParent, simulation); break;
                     default:
                         break;
-                }
-
-                if (__instance.text.text.Contains("Store"))
-                {
-                    if (simulation.CurRoomState != DropshipLocation.SHOP)
-                    {
-                        __instance.buttonParent.ArgoButtonFlyoutChangeRoom(DropshipLocation.SHOP);
-                    }
-                    QueueOrForceActivation(DropshipMenuType.Shop, DropshipLocation.SHOP, __instance.buttonParent.navParent, simulation);
-                }
-                else if (__instance.text.text.Contains("Memorial"))
-                {
-                    if (simulation.CurRoomState != DropshipLocation.BARRACKS)
-                    {
-                        __instance.buttonParent.ArgoButtonFlyoutChangeRoom(DropshipLocation.BARRACKS);
-                    }
-                    QueueOrForceActivation(DropshipMenuType.MemorialWall, DropshipLocation.BARRACKS, __instance.buttonParent.navParent, simulation);
                 }
             }
 
@@ -183,19 +194,37 @@ namespace IRTweaks.Modules.UI
         }
 
         [HarmonyPatch(typeof(SGNavigationWidgetLeft), "Init")]
-        [HarmonyPatch(new Type[] { typeof(SimGameState), typeof(SGRoomManager) })]
+        [HarmonyPatch([typeof(SimGameState), typeof(SGRoomManager)])]
         public static class SGNavigationWidgetLeft_Init
         {
             static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu; }
 
             static void Postfix(SGNavigationWidgetLeft __instance)
             {
-                Mod.Log.Info?.Log($"SGNWL:I - entered with instanceType: {__instance.GetType()}.");
+                Mod.Log.Trace?.Log($"SGNavigationWidgetLeft:Init:Postfix entered with instanceType: {__instance.GetType()}.");
 
                 __instance.shipMap.gameObject.SetActive(false);
 
-                Vector3 startPos = __instance.locationList.transform.position;
-                startPos.y += 200;
+                Mod.Log.Debug?.Log(" - Shifting Left Menu Elements");
+
+                Vector3 startPos = __instance.financialForecast.transform.position;
+                startPos.y += 10;
+                __instance.financialForecast.transform.position = startPos;
+
+                startPos = __instance.theMoraleBar.transform.position;
+                startPos.y += 12;
+                __instance.theMoraleBar.transform.position = startPos;
+
+                startPos = __instance.theMedTechs.transform.position;
+                startPos.y += 10;
+                __instance.theMedTechs.transform.position = startPos;
+
+                startPos = __instance.theMechTechs.transform.position;
+                startPos.y += 10;
+                __instance.theMechTechs.transform.position = startPos;
+
+                startPos = __instance.locationList.transform.position;
+                startPos.y += 245;
                 __instance.locationList.transform.position = startPos;
             }
         }
@@ -211,6 +240,8 @@ namespace IRTweaks.Modules.UI
             {
                 if (!__runOriginal) return;
 
+                Mod.Log.Trace?.Log("SGNavigationButton::FlyoutClicked::Prefix - entered.");
+
                 Mod.Log.Debug?.Log($"SGNB:FC - button clicked for ID: {__instance.ID} for menuType:{buttonID} with transition:{SimGameCameraController.TransitionInProgress}");
                 // Skip if there's already a transition in progress
                 if (SimGameCameraController.TransitionInProgress) { return; }
@@ -223,27 +254,28 @@ namespace IRTweaks.Modules.UI
         [HarmonyPatch(typeof(SGNavigationList), "RefreshButtonStates")]
         public static class SGNavigationList_RefreshButtonStates
         {
-
+            // WARNING: CustomShops DIRECTLY looks at this method for some reason
+            [Obsolete("Calculate loathed status directly")]
             public static bool IsShopActive(SimGameState simState)
             {
                 FactionValue owner = simState.CurSystem.OwnerValue;
                 int reputation = (int)simState.GetReputation(owner);
-                return reputation > -3;
+                Mod.Log.Debug?.Log($"For system: '{simState.CurSystem}' current reputation is: {reputation}. If LOATHED (-3) store and hiring hall are disabled.");
+                return reputation > (int)SimGameReputation.LOATHED;
             }
 
             static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu; }
 
-            static void Postfix(SGNavigationList __instance, SimGameState simState)
+            static void Postfix(SimGameState simState)
             {
+                Mod.Log.Trace?.Log("SGNavigationList::RefreshButtonStates::Postfix - entered.");
 
-                if (SGNavigationList_Start.storeButton != null)
-                {
-                    if (!IsShopActive(simState))
-                    {
-                        Mod.Log.Info?.Log("Faction reputation too low, disabling store button.");
-                        SGNavigationList_Start.storeButton.SetState(ButtonState.Disabled);
-                    }
-                }
+                if (simState == null || simState.CurSystem == null) return; // Nothing to do
+                if (SGNavigationList_Start.storeButton == null || SGNavigationList_Start.hiringHallButton == null) return; // Should not happen
+
+                bool isBlacklisted = IsShopActive(simState); 
+                SGNavigationList_Start.storeButton.SetState(isBlacklisted ? ButtonState.Disabled : ButtonState.Enabled);
+                SGNavigationList_Start.hiringHallButton.SetState(isBlacklisted ? ButtonState.Disabled : ButtonState.Enabled);
             }
         }
 
@@ -252,6 +284,7 @@ namespace IRTweaks.Modules.UI
         {
 
             public static SGNavigationButton storeButton;
+            public static SGNavigationButton hiringHallButton;
             public static SGNavigationButton staffButton;
             public static SGNavigationButton memorialButton;
 
@@ -259,6 +292,8 @@ namespace IRTweaks.Modules.UI
 
             static void Postfix(SGNavigationList __instance)
             {
+                Mod.Log.Trace?.Log("SGNavigationList::Start::Postfix - entered.");
+
                 if (__instance.navParent != null)
                 {
                     Mod.Log.Info?.Log($"SGNL:Start - adding new button.");
@@ -267,7 +302,7 @@ namespace IRTweaks.Modules.UI
                     try
                     {
                         // Create the store button
-                        Mod.Log.Info?.Log(" - Creating store button");
+                        Mod.Log.Debug?.Log(" - Creating store button");
                         GameObject storeButtonGO = GameObject.Instantiate(__instance.argoButton.gameObject);
                         storeButtonGO.SetActive(true);
                         storeButtonGO.transform.position = __instance.argoButton.gameObject.transform.position;
@@ -276,23 +311,37 @@ namespace IRTweaks.Modules.UI
                         storeButtonGO.transform.SetSiblingIndex(1);
 
                         storeButton = storeButtonGO.GetComponent<SGNavigationButton>();
-                        storeButton.id = DropshipLocation.SHIP;
-                        storeButton.SetupElement(__instance, __instance.radioSet, "Store",
+                        storeButton.id = DropshipLocation.SHOP;
+                        storeButton.SetupElement(__instance, __instance.radioSet, ModConsts.BUTTON_STORE_LABEL,
                             LazySingletonBehavior<UIManager>.Instance.UILookAndColorConstants.DropshipRoomCaptainsQuartersIcon, simulation);
 
+                        // Create the hiringHall button
+                        Mod.Log.Debug?.Log(" - Creating hiring hall button");
+                        GameObject hiringHallButtonGO = GameObject.Instantiate(__instance.argoButton.gameObject);
+                        hiringHallButtonGO.SetActive(true);
+                        hiringHallButtonGO.transform.position = __instance.argoButton.gameObject.transform.position;
+                        hiringHallButtonGO.transform.SetParent(__instance.argoButton.gameObject.transform.parent);
+                        hiringHallButtonGO.transform.localScale = Vector3.one;
+                        hiringHallButtonGO.transform.SetSiblingIndex(2);
+
+                        hiringHallButton = hiringHallButtonGO.GetComponent<SGNavigationButton>();
+                        hiringHallButton.id = DropshipLocation.HIRING;
+                        hiringHallButton.SetupElement(__instance, __instance.radioSet, ModConsts.BUTTON_HIRING_HALL_LABEL,
+                            LazySingletonBehavior<UIManager>.Instance.UILookAndColorConstants.DropshipRoomBarracksIcon, simulation);
+
                         // Create the staff button
-                        Mod.Log.Info?.Log(" - Creating staff button");
+                        Mod.Log.Debug?.Log(" - Creating staff button");
                         GameObject staffButtonGO = GameObject.Instantiate(__instance.argoButton.gameObject);
                         staffButtonGO.SetActive(true);
                         staffButtonGO.transform.position = __instance.argoButton.gameObject.transform.position;
                         staffButtonGO.transform.SetParent(__instance.argoButton.gameObject.transform.parent);
                         staffButtonGO.transform.localScale = Vector3.one;
-                        staffButtonGO.transform.SetSiblingIndex(7);
+                        staffButtonGO.transform.SetSiblingIndex(8);
 
                         staffButton = staffButtonGO.GetComponent<SGNavigationButton>();
                         staffButton.id = DropshipLocation.CMD_CENTER;
 
-                        staffButton.SetupElement(__instance, __instance.radioSet, "CMD Staff",
+                        staffButton.SetupElement(__instance, __instance.radioSet, ModConsts.BUTTON_CMD_STAFF_LABEL,
                             LazySingletonBehavior<UIManager>.Instance.UILookAndColorConstants.DropshipRoomCommandCenterIcon, simulation);
                         staffButton.AddFlyoutButton("Darius", DropshipMenuType.Darius);
                         staffButton.AddFlyoutButton("Yang", DropshipMenuType.Yang);
@@ -304,7 +353,7 @@ namespace IRTweaks.Modules.UI
                         }
 
                         // Create the memorial button
-                        Mod.Log.Info?.Log(" - Creating memorial button");
+                        Mod.Log.Debug?.Log(" - Creating memorial button");
                         GameObject memorialButtonGO = GameObject.Instantiate(__instance.argoButton.gameObject);
                         memorialButtonGO.SetActive(true);
                         memorialButtonGO.transform.position = __instance.argoButton.gameObject.transform.position;
@@ -315,18 +364,35 @@ namespace IRTweaks.Modules.UI
                         memorialButton = memorialButtonGO.GetComponent<SGNavigationButton>();
                         memorialButton.id = DropshipLocation.BARRACKS;
 
-                        memorialButton.SetupElement(__instance, __instance.radioSet, "Memorial",
+                        memorialButton.SetupElement(__instance, __instance.radioSet, ModConsts.BUTTON_MEMORIAL_LABEL,
                             LazySingletonBehavior<UIManager>.Instance.UILookAndColorConstants.DropshipRoomBarracksIcon, simulation);
 
                     }
                     catch (Exception e)
                     {
-                        Mod.Log.Info?.Log("Error: " + e.Message);
+                        Mod.Log.Warning?.Log("Error constructing new button, ", e);
                     }
 
                 }
             }
         }
 
+        [HarmonyPatch(typeof(SGLocationWidget), "RefreshLocation")]
+        public static class SGLocationWidget_RefreshLocation
+        {
+
+            static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu; }
+
+            static void Postfix(SGLocationWidget __instance)
+            {
+                Mod.Log.Trace?.Log("SGLocationWidget::RefreshLocation::Postfix - entered.");
+
+                if (__instance.simState == null) return; // nothing to do
+                __instance.storeButton.gameObject.SetActive(false);
+                __instance.hiringButton.gameObject.SetActive(false);
+                GameObject locationActionsGO = __instance.storeButton.transform.parent.gameObject;
+                locationActionsGO.SetActive(false);
+            }
+        }
     }
 }

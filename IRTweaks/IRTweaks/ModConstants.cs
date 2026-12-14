@@ -5,6 +5,15 @@ using System.Collections.Generic;
 
 namespace IRTweaks
 {
+
+    public static class ModConsts
+    {
+        public const string BUTTON_STORE_LABEL = "Store";
+        public const string BUTTON_HIRING_HALL_LABEL = "Hiring Hall";
+        public const string BUTTON_CMD_STAFF_LABEL = "CMD Staff";
+        public const string BUTTON_MEMORIAL_LABEL = "Memorial";
+    }
+
     public static class ModStats
     {
         public const string CalledShot_AlwaysAllow = "IRTCalledShotAlwaysAllow";
@@ -41,42 +50,6 @@ namespace IRTweaks
         public DmgModType Type = type;
         public float Mult = mult;
         public Text Txt = txt;
-    }
-
-    public class ToHitMod
-    {
-        public string SourceStatName;
-        public string TargetStatName;
-        public bool Multi;
-        public string Type; //options are EVASIVE (mod on existing evasive pips modifier), ABSOLUTE (straight accuracy buff/debuff), DEFENSE (mod on existing ToHitThisActor of target) 
-    }
-
-    public class StabilityMod
-    {
-        public string StatName;
-        public float Probability;
-        public float Multiplier;
-    }
-
-    public class HeatMod
-    {
-        public string StatName;
-        public float Probability;
-        public float Multiplier;
-    }
-
-    public class APDmgMod
-    {
-        public string StatName;
-        public float Probability;
-        public float Multiplier;
-    }
-
-    public class StdDmgMod
-    {
-        public string StatName;
-        public float Probability;
-        public float Multiplier;
     }
 
 }
