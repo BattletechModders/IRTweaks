@@ -315,6 +315,7 @@ namespace IRTweaks
         public bool SkirmishAlwaysUnlimited = true;
         public bool SimGameDifficultyLabelsReplacer = true;
         public bool StreamlinedMainMenu = true;
+        public bool StreamlinedMainMenu_DisableRightNavStores = false;
         public bool WeaponTooltip = true;
         public bool DamageReductionInCombatHud = false;
 
@@ -374,6 +375,7 @@ namespace IRTweaks
             Mod.Log.Info?.Log($"  SimGameDifficultyLabelsReplacer:    {this.Fixes.SimGameDifficultyLabelsReplacer}");
             Mod.Log.Info?.Log($"  SpawnProtection:                    {this.Fixes.SpawnProtection}");
             Mod.Log.Info?.Log($"  StreamlinedMainMenu:                {this.Fixes.StreamlinedMainMenu}");
+            Mod.Log.Info?.Log($"   --| DisableRightNavStores:         {this.Fixes.StreamlinedMainMenu_DisableRightNavStores}");
             Mod.Log.Info?.Log($"  TurnDirectorStartFirstRoundFix:     {this.Fixes.TurnDirectorStartFirstRoundFix}");
             Mod.Log.Info?.Log($"  TgtComputerTonnageDisplay:          {this.Fixes.TgtComputerTonnageDisplay}");
             Mod.Log.Info?.Log($"  UrbanExplosionsFix:                 {this.Fixes.UrbanExplosionsFix}");

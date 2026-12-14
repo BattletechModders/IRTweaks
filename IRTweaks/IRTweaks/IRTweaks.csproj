@@ -25,9 +25,9 @@
     <DebugType>none</DebugType>
     <AssemblyTitle>IRTweaks</AssemblyTitle>
     <Product>IRTweaks</Product>
-    <Copyright>Copyright © 2023</Copyright>
-    <AssemblyVersion>2.4.1</AssemblyVersion>
-    <FileVersion>2.4.1</FileVersion>
+    <Copyright>Copyright © 2026</Copyright>
+    <AssemblyVersion>2.4.2</AssemblyVersion>
+    <FileVersion>2.4.2</FileVersion>
     <LangVersion>12</LangVersion>
   </PropertyGroup>
 

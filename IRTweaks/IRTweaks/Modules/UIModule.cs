@@ -32,7 +32,12 @@ namespace IRTweaks.Modules.Tooltip
 
                 // Makes the main menu a smoother as there are fewer
                 if (Mod.Config.Fixes.StreamlinedMainMenu)
+                {
                     Mod.Log.Info?.Log("Activating Fix: StreamlinedMainMenu");
+                    if (Mod.Config.Fixes.StreamlinedMainMenu_DisableRightNavStores)
+                        Mod.Log.Info?.Log("Activating Fix: treamlinedMainMenu_DisableRightNavStores");
+                }
+                    
 
                 // Update the weapon tooltip to support CAC behaviors
                 if (Mod.Config.Fixes.WeaponTooltip)

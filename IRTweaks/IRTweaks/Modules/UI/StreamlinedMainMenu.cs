@@ -254,8 +254,7 @@ namespace IRTweaks.Modules.UI
         [HarmonyPatch(typeof(SGNavigationList), "RefreshButtonStates")]
         public static class SGNavigationList_RefreshButtonStates
         {
-            // WARNING: CustomShops DIRECTLY looks at this method for some reason
-            [Obsolete("Calculate loathed status directly")]
+            // WARNING: CustomShops patches this method to override it for RTO and other uses. 
             public static bool IsShopActive(SimGameState simState)
             {
                 FactionValue owner = simState.CurSystem.OwnerValue;
@@ -273,9 +272,22 @@ namespace IRTweaks.Modules.UI
                 if (simState == null || simState.CurSystem == null) return; // Nothing to do
                 if (SGNavigationList_Start.storeButton == null || SGNavigationList_Start.hiringHallButton == null) return; // Should not happen
 
-                bool isBlacklisted = IsShopActive(simState); 
-                SGNavigationList_Start.storeButton.SetState(isBlacklisted ? ButtonState.Disabled : ButtonState.Enabled);
-                SGNavigationList_Start.hiringHallButton.SetState(isBlacklisted ? ButtonState.Disabled : ButtonState.Enabled);
+                bool isActive = IsShopActive(simState);
+                Mod.Log.Debug?.Log($"For system: '{simState.CurSystem}' spending money isActive: {isActive}");
+                if (isActive)
+                {
+                    SGNavigationList_Start.storeButton.SetState(ButtonState.Enabled);
+                    SGNavigationList_Start.storeButton.text.color = Color.white;
+                    SGNavigationList_Start.hiringHallButton.SetState(ButtonState.Enabled);
+                    SGNavigationList_Start.hiringHallButton.text.color = Color.white;
+                }
+                else
+                {
+                    SGNavigationList_Start.storeButton.SetState(ButtonState.Unavailable);
+                    SGNavigationList_Start.storeButton.text.color = Color.gray;
+                    SGNavigationList_Start.hiringHallButton.SetState(ButtonState.Unavailable);
+                    SGNavigationList_Start.hiringHallButton.text.color = Color.gray;
+                }
             }
         }
 
@@ -381,7 +393,7 @@ namespace IRTweaks.Modules.UI
         public static class SGLocationWidget_RefreshLocation
         {
 
-            static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu; }
+            static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu && Mod.Config.Fixes.StreamlinedMainMenu_DisableRightNavStores; }
 
             static void Postfix(SGLocationWidget __instance)
             {
@@ -392,6 +404,62 @@ namespace IRTweaks.Modules.UI
                 __instance.hiringButton.gameObject.SetActive(false);
                 GameObject locationActionsGO = __instance.storeButton.transform.parent.gameObject;
                 locationActionsGO.SetActive(false);
+            }
+        }
+
+        [HarmonyPatch(typeof(SGLocationWidget), "ManageHiringButtonState")]
+        public static class SGLocationWidget_ManageHiringButtonState
+        {
+
+            static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu; }
+
+            static void Postfix(SGLocationWidget __instance)
+            {
+                Mod.Log.Trace?.Log("SGLocationWidget::ManageHiringButtonState::Postfix - entered.");
+
+                if (__instance.simState == null) return; // nothing to do
+
+                if (SGNavigationList_RefreshButtonStates.IsShopActive(__instance.simState))
+                {
+                    __instance.LowRepHiringOverlay.SetActive(value: false);
+                    __instance.NothingToBuyHiringOverlay.SetActive(value: false);
+                    __instance.hiringButton.SetState(ButtonState.Enabled);
+                }
+                else
+                {
+                    __instance.LowRepHiringOverlay.SetActive(value: true);
+                    __instance.NothingToBuyHiringOverlay.SetActive(value: false);
+                    __instance.hiringButton.SetState(ButtonState.Disabled);
+                }
+                
+            }
+        }
+
+        [HarmonyPatch(typeof(SGLocationWidget), "ManageShopButtonState")]
+        public static class SGLocationWidget_ManageShopButtonState
+        {
+
+            static bool Prepare() { return Mod.Config.Fixes.StreamlinedMainMenu; }
+
+            static void Postfix(SGLocationWidget __instance)
+            {
+                Mod.Log.Trace?.Log("SGLocationWidget::ManageShopButtonState::Postfix - entered.");
+
+                if (__instance.simState == null) return; // nothing to do
+
+                if (SGNavigationList_RefreshButtonStates.IsShopActive(__instance.simState))
+                {
+                    __instance.LowRepStoreOverlay.SetActive(value: false);
+                    __instance.NothingToBuyStoreOverlay.SetActive(value: false);
+                    __instance.storeButton.SetState(ButtonState.Enabled);
+                }
+                else
+                {
+                    __instance.LowRepStoreOverlay.SetActive(value: true);
+                    __instance.NothingToBuyStoreOverlay.SetActive(value: false);
+                    __instance.storeButton.SetState(ButtonState.Disabled);
+                }
+
             }
         }
     }
