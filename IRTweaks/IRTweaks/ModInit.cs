@@ -53,7 +53,7 @@ namespace IRTweaks
             Mod.Config.LogConfig();
 
             // Read localization
-            string localizationPath = Path.Combine(ModDir, "./localization.json");
+            string localizationPath = Path.Combine(ModDir, "./localized_text.json");
             try
             {
                 string jsonS = File.ReadAllText(localizationPath);
