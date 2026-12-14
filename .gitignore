@@ -245,5 +245,8 @@ ModelManifest.xml
 .fake/
 IRTweaks/IRTweaks/IRTweaks.csproj
 
+# ModTek loading state
+modstate.json
+
 # Ignore the VS Directory.build.props file
 Directory.Build.props 
