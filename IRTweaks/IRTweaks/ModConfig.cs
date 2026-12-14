@@ -57,6 +57,42 @@ namespace IRTweaks
         }
     }
 
+    public class ToHitMod
+    {
+        public string SourceStatName;
+        public string TargetStatName;
+        public bool Multi;
+        public string Type; //options are EVASIVE (mod on existing evasive pips modifier), ABSOLUTE (straight accuracy buff/debuff), DEFENSE (mod on existing ToHitThisActor of target) 
+    }
+
+    public class StabilityMod
+    {
+        public string StatName;
+        public float Probability;
+        public float Multiplier;
+    }
+
+    public class HeatMod
+    {
+        public string StatName;
+        public float Probability;
+        public float Multiplier;
+    }
+
+    public class APDmgMod
+    {
+        public string StatName;
+        public float Probability;
+        public float Multiplier;
+    }
+
+    public class StdDmgMod
+    {
+        public string StatName;
+        public float Probability;
+        public float Multiplier;
+    }
+
     public class CombatOpts
     {
         public int PilotAttributesMax = 13;
@@ -72,6 +108,8 @@ namespace IRTweaks
             public int BaseModifier = 6;
             public Dictionary<string, int> PilotTags = [];
         }
+
+
 
         public TTProneToHitOpts ToHitProneMods = new();
         public class TTProneToHitOpts
