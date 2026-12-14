@@ -255,6 +255,7 @@ namespace IRTweaks.Modules.UI
         public static class SGNavigationList_RefreshButtonStates
         {
             // WARNING: CustomShops patches this method to override it for RTO and other uses. 
+            // TODO: Create an API for this instead of forcing it through.
             public static bool IsShopActive(SimGameState simState)
             {
                 FactionValue owner = simState.CurSystem.OwnerValue;
